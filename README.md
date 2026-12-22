@@ -1,2 +1,0 @@
-# simsekolahterpadu
-SIM Sekolah Terpadu
