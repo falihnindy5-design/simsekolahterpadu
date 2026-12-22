@@ -808,6 +808,7 @@
   .tr-in input:disabled{background:#F6F8FB;color:var(--ink);opacity:1}
   .tr-ket{margin:8px 0 0 18px;line-height:1.7}
   .tr-ang{min-width:160px}
+  .tp-kunci{background:#F3F6FA!important;color:#5B6478!important;cursor:not-allowed;box-shadow:none!important}
   .cr-nk.tg{color:#C0392B;border-color:#F3B6B6;background:#FFF4F4;font-weight:700}
   .nk-tb td{vertical-align:middle}.nk-tb .nk-tg{display:block;font-size:11.5px;color:#C0392B;margin-top:3px;max-width:320px}.nk-tb .nk-tgn{color:#C0392B}.nk-tb .nk-to{min-width:200px}
   @media (max-width:640px){.tr-rb{width:100%;flex-wrap:wrap}.tr-rb select{flex:1;min-width:0;width:100%}.tr-card .tr-top>.btn{flex:1;justify-content:center}.tr-tools .btn{flex:1 1 46%;justify-content:center}.tr-tools #trDirty{width:100%}.tr-card .tr-top .sp{display:none}}
@@ -2646,7 +2647,7 @@ async function tpRec(kelas, mapel, create) {
   if (!rs && create) [rs] = await dbInsert('rapor_setting', [{ kelas_id: kelas, mapel_id: mapel, tahun_ajaran_id: ta ? ta.id : null, pengaturan: {} }]);
   return rs;
 }
-const tpPatch = (p, t) => ({ ...(p || {}), jtp: t.list.length, tp_desc: Array.from({ length: TP_MAX }, (_, k) => String(t.list[k] || '').trim()), tmpl_capai: t.capai.trim() || RP_DEF.tmpl_capai, tmpl_belum: t.belum.trim() || RP_DEF.tmpl_belum });
+const tpPatch = (p, t) => ({ ...(p || {}), jtp: t.list.length, tp_desc: Array.from({ length: TP_MAX }, (_, k) => String(t.list[k] || '').trim()), tmpl_capai: RP_DEF.tmpl_capai, tmpl_belum: RP_DEF.tmpl_belum });
 async function tpSimpan(kelas, mapel, t) { const rs = await tpRec(kelas, mapel, true); await dbUpdate('rapor_setting', rs.id, { pengaturan: tpPatch(rs.pengaturan, t) }); }
 const tpSnap = t => JSON.stringify({ l: t.list.map(x => String(x).trim()), c: t.capai.trim(), b: t.belum.trim() });
 const tpListHTML = () => S._tpEdit.list.map((x, k) => `<div class="tp-row"><b>TP ${k + 1}</b><input class="inp" data-in="tpIn" data-k="${k}" value="${esc(x)}" maxlength="300" placeholder="mis. memahami konsep pecahan senilai"></div>`).join('');
@@ -2676,19 +2677,18 @@ async function tpGuru(tabs) {
     <div class="toolbar"><span class="tp-lbl">Jumlah TP</span><select class="inp" data-ch="tpJml" style="min-width:90px;max-width:110px">${optHTML(Array.from({ length: TP_MAX }, (_, k) => ({ v: k + 1, l: k + 1 })), c.jtp)}</select><span class="muted" id="tpDirty">Belum ada perubahan</span><span class="sp"></span>${lain.length ? `<button class="btn" data-act="tpSalin">${ic('file', 16)} Simpan & salin ke ${lain.map(k => esc(k.nama)).join(', ')}</button>` : ''}<button class="btn pri" data-act="tpSave">${ic('ok', 16)} Simpan TP</button></div>
     <p class="muted rp-desc">Tulis tujuan pembelajaran semester ini. Jumlah TP menentukan kolom <b>TP 1–n</b> di Buku Nilai → Input Nilai, dan teks TP dipakai untuk deskripsi capaian rapor (TP dengan nilai ≥ KKTP ${c.kktp} = tercapai). Mengurangi jumlah TP tidak menghapus nilai yang sudah diinput.</p>
     <div class="tp-list" id="tpList">${tpListHTML()}</div>
-    <h3 class="an-h" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Kalimat Deskripsi Capaian <button class="btn sm ghost" data-act="tpStd" title="Kalimat seperti pada e-Rapor">Pakai kalimat standar e-Rapor</button></h3>
-    <div class="frm"><div class="fld"><label>Kalimat awal untuk TP tercapai</label><input class="inp" data-in="tpIn" data-f="capai" value="${esc(c.tmpl_capai)}"></div><div class="fld"><label>Kalimat awal untuk TP belum tercapai</label><input class="inp" data-in="tpIn" data-f="belum" value="${esc(c.tmpl_belum)}"></div></div>
+    <h3 class="an-h" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Kalimat Deskripsi Capaian ${roTag('Dikunci: kalimat standar e-Rapor')}</h3>
+    <div class="frm"><div class="fld"><label>Kalimat awal untuk TP tercapai</label><input class="inp tp-kunci" value="${esc(c.tmpl_capai)}" readonly aria-readonly="true" title="Kalimat standar e-Rapor, tidak dapat diubah"></div><div class="fld"><label>Kalimat awal untuk TP belum tercapai</label><input class="inp tp-kunci" value="${esc(c.tmpl_belum)}" readonly aria-readonly="true" title="Kalimat standar e-Rapor, tidak dapat diubah"></div></div>
     <div class="tp-prev" id="tpPrev">${tpPrevHTML()}</div>
   </div>`;
 }
-INP.tpIn = el => { const t = S._tpEdit; if (!t) return; if (el.dataset.f) t[el.dataset.f] = el.value; else t.list[Number(el.dataset.k)] = el.value; tpRefresh(false); };
+INP.tpIn = el => { const t = S._tpEdit; if (!t || el.dataset.k == null) return; t.list[Number(el.dataset.k)] = el.value; tpRefresh(false); };
 CH.tpJml = async el => {
   const t = S._tpEdit; if (!t) return;
   const n = Math.max(1, Math.min(TP_MAX, Number(el.value) || 1)), buang = t.list.slice(n).filter(x => String(x).trim());
   if (buang.length && !await confirmBox(`Teks TP ${n + 1}–${t.list.length} akan dihapus dari daftar. Lanjutkan?`)) { el.value = t.list.length; return; }
   t.list = Array.from({ length: n }, (_, k) => t.list[k] || ''); tpRefresh(true);
 };
-ACT.tpStd = () => { const t = S._tpEdit; if (!t) return; t.capai = RP_DEF.tmpl_capai; t.belum = RP_DEF.tmpl_belum; $$('[data-in=tpIn][data-f]').forEach(i => { i.value = t[i.dataset.f]; }); tpRefresh(false); };
 ACT.tpSave = async el => {
   const t = S._tpEdit, { kelas, mapel } = S.tp; if (!t || isAdmin() || !kelas || !mapel) return;
   el.disabled = true;
@@ -3018,7 +3018,7 @@ const rpCfg = r => {
   Object.keys(RP_DEF).forEach(k => { if (!RP_TXT.includes(k)) c[k] = Number(c[k]) || 0; });
   c.jtp = Math.min(12, Math.max(1, c.jtp || 12));
   c.tp_desc = Array.isArray(p.tp_desc) ? p.tp_desc.map(x => String(x == null ? '' : x)) : [];
-  if (!c.tmpl_capai) c.tmpl_capai = RP_DEF.tmpl_capai; if (!c.tmpl_belum) c.tmpl_belum = RP_DEF.tmpl_belum;
+  c.tmpl_capai = RP_DEF.tmpl_capai; c.tmpl_belum = RP_DEF.tmpl_belum;   // dikunci: kalimat standar e-Rapor untuk semua guru (isian lama diabaikan)
   if (!c.dari || !c.sampai) [c.dari, c.sampai] = rpPeriode();
   if (p.asas_src === undefined && r.analisis_id) c.asas_src = r.analisis_id;   // kompatibel versi sebelumnya
   return c;
