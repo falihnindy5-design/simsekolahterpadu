@@ -810,8 +810,8 @@
   .tr-in input:disabled{background:#F6F8FB;color:var(--ink);opacity:1}
   .tr-ket{margin:8px 0 0 18px;line-height:1.7}
   .tr-ang{min-width:160px}
-  .slot.keg{background:linear-gradient(145deg,#6B7A99,#4B5873)}.slot.keg.k-upacara{background:linear-gradient(145deg,#C0392B,#8E2A20)}.slot.keg.k-kokurikuler{background:linear-gradient(145deg,#2E9E6B,#1F7550)}
-  .slot.keg b{display:flex;align-items:center;gap:5px}
+  .slot.keg{background:linear-gradient(145deg,#6B7A99,#4B5873)}.slot.keg.k-upacara{background:linear-gradient(145deg,#C0392B,#8E2A20)}.slot.keg.k-kokurikuler{background:linear-gradient(145deg,#2E9E6B,#1F7550)}.slot.keg.k-pagi{background:linear-gradient(145deg,#E08A1E,#B5651D)}.slot.keg.k-senam{background:linear-gradient(145deg,#1BA3B8,#137A8A)}.slot.keg.k-keagamaan{background:linear-gradient(145deg,#7B4FC9,#5A35A0)}
+  .slot.keg b{display:flex;align-items:flex-start;gap:5px;line-height:1.25}.slot.keg b svg{flex:none;margin-top:1px}
   .jgrid tr.jist td{height:auto}.ist{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;border-radius:12px;background:repeating-linear-gradient(135deg,#FFF6E6,#FFF6E6 10px,#FFEFD2 10px,#FFEFD2 20px);color:#9A5B00;font-weight:700;font-size:12.5px;border:1px dashed #F0C27A}
   .ist small{font-weight:600;opacity:.85}.ist-m{margin:0 0 8px}
   .jk-kelas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;max-height:190px;overflow:auto}
@@ -912,7 +912,9 @@ const jamOf = n => D.jam_pelajaran.find(j => j.jam_ke === n);
 /* Jam pelajaran bernomor saja (tanpa baris Istirahat) & semua baris urut waktu (untuk tampilan jadwal) */
 const jamPel = () => D.jam_pelajaran.filter(j => j.jam_ke != null && j.jenis !== 'istirahat').sort((a, b) => a.jam_ke - b.jam_ke);
 const jamUrut = () => [...D.jam_pelajaran].sort((a, b) => hm(a.mulai).localeCompare(hm(b.mulai)) || (a.jam_ke || 0) - (b.jam_ke || 0));
-const KEG_L = { upacara: 'Upacara', kokurikuler: 'Kokurikuler' };
+/* Kegiatan sekolah di jadwal (jadwal.kegiatan); urutan = urutan di pilihan & di kotak jadwal */
+const KEG_L = { upacara: 'Upacara', pagi: 'Kegiatan Pagi / Literasi Numerasi', senam: 'Senam Ceria', keagamaan: 'Kegiatan Keagamaan', kokurikuler: 'Kokurikuler' };
+const KEG_IC = { upacara: 'flag', pagi: 'book', senam: 'heart', keagamaan: 'star', kokurikuler: 'sprout' };
 const jdNama = x => x.kegiatan ? (KEG_L[x.kegiatan] || x.kegiatan) : (M(x.mapel_id)?.nama || '-');
 let TA_PAKSA = null;   // diisi sebentar saat Transkrip menghitung rata-rata rapor semester lain di tahun ajaran yang sama
 const taAktif = () => TA_PAKSA || D.tahun_ajaran.find(t => t.aktif) || D.tahun_ajaran[0];
@@ -1025,6 +1027,7 @@ const IC = {
   print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
   coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  star: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
   trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
@@ -2559,10 +2562,10 @@ PAGES.jadwal = {
       const inner = `<b>${esc(K(e.kelas_id)?.nama)}</b><span>${esc(mp?.nama || 'Mapel lain')}</span>${adm ? `<em>${esc(guruShort(guruIdOf(e.mapel_id, e.kelas_id)))}</em>` : mine ? '' : '<em>Guru mapel</em>'}<i>${esc(e.ruang || '')}</i>`;
       return ed ? `<button class="slot c${colorIdx(e.kelas_id)}" data-act="edit" data-t="jadwal" data-id="${e.id}">${inner}</button>` : `<div class="slot c${colorIdx(e.kelas_id)} ${mine ? '' : 'other'}" title="${mine ? 'Jam mengajar Anda' : 'Diajar guru mapel'}">${inner}</div>`;
     };
-    /* Upacara / Kokurikuler: satu kotak per kegiatan berisi daftar kelasnya ("Semua kelas" bila seluruh kelas) */
+    /* Kegiatan sekolah (Upacara, Kegiatan Pagi, Senam, Keagamaan, Kokurikuler): satu kotak per kegiatan berisi daftar kelasnya ("Semua kelas" bila seluruh kelas) */
     const slotKeg = (kg, rows) => {
       const semua = isAdmin() && !f.kelas && D.kelas.length > 1 && rows.length === D.kelas.length, nm = rows.map(r => K(r.kelas_id)?.nama).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), 'id'));
-      const inner = `<b>${ic(kg === 'upacara' ? 'flag' : 'sprout', 13)} ${esc(KEG_L[kg] || kg)}</b><span>${semua ? 'Semua kelas' : esc(nm.join(', '))}</span>`;
+      const inner = `<b>${ic(KEG_IC[kg] || 'flag', 13)} ${esc(KEG_L[kg] || kg)}</b><span>${semua ? 'Semua kelas' : esc(nm.join(', '))}</span>`;
       return ed ? `<button class="slot keg k-${kg}" data-act="jdKeg" data-ids="${rows.map(r => r.id).join(',')}" title="Ubah ${esc(KEG_L[kg] || kg)}">${inner}</button>` : `<div class="slot keg k-${kg}">${inner}</div>`;
     };
     const cell = (h, jk) => {
@@ -2577,7 +2580,7 @@ PAGES.jadwal = {
     const list = `<div class="jlist"><div class="tabs">${[1, 2, 3, 4, 5, 6].map(h => `<button class="tab ${f.hari === h ? 'on' : ''}" data-act="jHari" data-h="${h}">${HARI[h].slice(0, 3)}</button>`).join('')}</div>
     ${JR.map(j => j.jam_ke == null ? `<div class="ist ist-m">${ist(j)}</div>` : `<div class="jrow"><div class="jt"><b>${j.jam_ke}</b><small>${hm(j.mulai)}</small></div>${cell(f.hari, j.jam_ke)}</div>`).join('')}</div>`;
     const nMp = D.jadwal.filter(x => !x.kegiatan).length, tot = adm ? nMp : saya.size, lain = adm ? 0 : nMp - saya.size;
-    return `${phead('Jadwal Pelajaran', adm ? `${tot} jam mengajar/minggu` : `${tot} jam mengajar Anda/minggu${lain ? ` \u2022 ${lain} jam mapel lain di kelas Anda` : ''}`, ed ? `<button class="btn" data-act="jdKeg">${ic('flag', 16)} Upacara / Kokurikuler</button><button class="btn pri" data-act="edit" data-t="jadwal">${ic('plus', 16)} Tambah Jadwal</button>` : roTag('Diatur oleh Admin'))}
+    return `${phead('Jadwal Pelajaran', adm ? `${tot} jam mengajar/minggu` : `${tot} jam mengajar Anda/minggu${lain ? ` \u2022 ${lain} jam mapel lain di kelas Anda` : ''}`, ed ? `<button class="btn" data-act="jdKeg">${ic('flag', 16)} Kegiatan Sekolah</button><button class="btn pri" data-act="edit" data-t="jadwal">${ic('plus', 16)} Tambah Jadwal</button>` : roTag('Diatur oleh Admin'))}
     <div class="card"><div class="toolbar"><select class="inp" data-ch="set" data-p="jf.kelas">${optHTML(kOpts(), f.kelas, 'Semua kelas')}</select><span class="muted">${ed ? 'Klik kotak untuk mengubah, atau tanda + untuk menambah. Guru pengampu tampil di tiap kotak.' : adm ? 'Jadwal seluruh kelas. Guru pengampu tampil di tiap kotak.' : (lain ? 'Jadwal lengkap kelas Anda: kotak biasa = jam mengajar Anda, kotak pudar = mapel yang diajar guru mapel.' : 'Jadwal mengajar Anda sesuai mapel & kelas yang ditugaskan Admin.')}</span></div>${grid}${list}</div>`;
   }
 };
@@ -2591,15 +2594,15 @@ ACT.jdKeg = el => {
   const kg = r0 ? r0.kegiatan : 'upacara', hari = r0 ? r0.hari : 1, jam = r0 ? r0.jam_ke : jamPel()[0].jam_ke;
   const pilih = new Set(r0 ? lama.map(x => x.kelas_id) : (S.jf.kelas ? [S.jf.kelas] : D.kelas.map(k => k.id)));
   S._jdKeg = lama.map(x => x.id);
-  openModal(`${ic('flag', 20)} ${r0 ? 'Ubah' : 'Tambah'} Upacara / Kokurikuler`, `<div class="frm">
-    <div class="fld"><label>Kegiatan</label><select class="inp" id="jkJenis">${optHTML(Object.entries(KEG_L).map(([v, l]) => ({ v, l })), kg)}</select></div>
+  openModal(`${ic('flag', 20)} ${r0 ? 'Ubah' : 'Tambah'} Kegiatan Sekolah`, `<div class="frm">
+    <div class="fld full"><label>Kegiatan</label><select class="inp" id="jkJenis">${optHTML(Object.entries(KEG_L).map(([v, l]) => ({ v, l })), kg)}</select></div>
     <div class="fld"><label>Hari</label><select class="inp" id="jkHari">${optHTML([1, 2, 3, 4, 5, 6].map(h => ({ v: h, l: HARI[h] })), hari)}</select></div>
     <div class="fld"><label>Mulai jam ke-</label><select class="inp" id="jkJam">${optHTML(jamPel().map(j => ({ v: j.jam_ke, l: `${j.jam_ke} (${hm(j.mulai)}-${hm(j.selesai)})` })), jam)}</select></div>
     <div class="fld"><label>Jumlah jam berurutan</label><input class="inp" type="number" id="jkJml" min="1" max="6" value="1"></div>
     <div class="fld full"><label style="display:flex;align-items:center;gap:10px">Kelas <button type="button" class="btn sm ghost" data-act="jkSemua">Pilih semua</button><button type="button" class="btn sm ghost" data-act="jkKosong">Kosongkan</button></label>
       <div class="jk-kelas">${[...D.kelas].sort(kSort).map(k => `<label class="sw"><input type="checkbox" class="jk-k" value="${k.id}" ${pilih.has(k.id) ? 'checked' : ''}> ${esc(kelasLabel(k.id))}</label>`).join('')}</div></div>
     <div class="fld full"><label class="sw"><input type="checkbox" id="jkGanti"> Ganti jadwal mapel yang sudah ada di jam tersebut</label></div></div>
-    <div class="note" style="margin-top:6px">Upacara biasanya Senin jam ke-1 untuk semua kelas. Kokurikuler diisi di hari & jam yang ditetapkan sekolah untuk kelas yang mengikutinya.</div>
+    <div class="note" style="margin-top:6px">Contoh: Upacara Senin jam ke-1, Senam Ceria Jumat jam ke-1, Kegiatan Pagi / Literasi Numerasi Selasa\u2013Kamis jam ke-1 untuk semua kelas. Kegiatan Keagamaan dan Kokurikuler diisi di hari & jam yang ditetapkan sekolah untuk kelas yang mengikutinya.</div>
     <div class="m-f" style="padding:16px 0 6px">${r0 ? `<button type="button" class="btn bad" data-act="jkHapus">${ic('trash', 16)} Hapus</button>` : ''}<span class="sp"></span><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn pri" data-act="jkSimpan">${ic('check', 16)} Simpan</button></div>`);
 };
 ACT.jkSemua = () => $$('.jk-k').forEach(i => { i.checked = true; });
