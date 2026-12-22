@@ -793,12 +793,14 @@
   @media (max-width:860px){.sv-meta{grid-template-columns:1fr 1fr}}
 }
 /* Mode pantau (Kepala Sekolah / Pengawas): tombol tulis data master & input guru disembunyikan */
-#ag.pim :is(.btn,.ib,.slot-add,label.btn):is([data-act=edit],[data-act=del],[data-act=mfDelete],[data-act=kdKeg],[data-act=kdKode],[data-act=kdBuat],[data-act=kdKodeDel],[data-act=kdKegDel],[data-act=impOpen],[data-act=pengampu],[data-act=mapelGeser],[data-act=tpStd],[data-act=tpSave],[data-act=tpSalin],[data-act=taAktif],[data-act=rpSave],[data-act=nlSave],[data-act=nlDelPen],[data-act=nlDelExtra],[data-act=kkSave],[data-act=kkDel],[data-act=kkDSave],[data-act=kkAuto],[data-act=crSave],[data-act=crQuick],[data-act=cpSave],[data-act=cpAutoAll],[data-act=cpAuto],[data-act=anSaveKunci],[data-act=anSaveJw],[data-act=abSave],[data-act=abAll],[data-act=plKeSiswa],[data-act=trSave],[data-act=trCepat],[data-act=trRapor]){display:none!important}
+#ag.pim :is(.btn,.ib,.slot-add,label.btn):is([data-act=edit],[data-act=del],[data-act=mfDelete],[data-act=kdKeg],[data-act=kdKode],[data-act=kdBuat],[data-act=kdKodeDel],[data-act=kdKegDel],[data-act=impOpen],[data-act=pengampu],[data-act=mapelGeser],[data-act=tpStd],[data-act=tpSave],[data-act=tpSalin],[data-act=taAktif],[data-act=rpSave],[data-act=nlSave],[data-act=nlDelPen],[data-act=nlDelExtra],[data-act=kkSave],[data-act=kkDel],[data-act=kkDSave],[data-act=kkAuto],[data-act=crSave],[data-act=crQuick],[data-act=cpSave],[data-act=cpAutoAll],[data-act=cpAuto],[data-act=anSaveKunci],[data-act=anSaveJw],[data-act=abSave],[data-act=abAll],[data-act=plKeSiswa],[data-act=trSave],[data-act=trCepat],[data-act=trRapor],[data-act=jdKeg]){display:none!important}
 
+/* Tambahan: transkrip, kenaikan kelas, kalimat TP terkunci, jadwal kegiatan & istirahat (dibungkus #ag agar mengalahkan gaya dasar) */
+#ag{
   /* Transkrip Ijazah kelas 6 */
   .tr-card .tr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
   .tr-rb{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);font-size:15px}.tr-rb svg{color:#A61B1B}.tr-rb span{white-space:nowrap}.tr-rb select{min-width:180px}
-  #ag .tr-card .btn.tr-save{background:linear-gradient(145deg,#B42323,#8E1919);color:#fff;border-color:transparent;box-shadow:0 8px 16px -10px rgba(142,25,25,.8)}#ag .tr-card .btn.tr-save:hover{filter:brightness(1.07)}#ag .tr-card .btn.tr-save svg{color:#fff}
+  .tr-card .btn.tr-save{background:linear-gradient(145deg,#B42323,#8E1919);color:#fff;border-color:transparent;box-shadow:0 8px 16px -10px rgba(142,25,25,.8)}.tr-card .btn.tr-save:hover{filter:brightness(1.07)}.tr-card .btn.tr-save svg{color:#fff}
   .tr-tools{margin:0 0 12px}
   .tr-set{margin:0 0 12px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#F7FAFF}.tr-set summary{cursor:pointer;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;list-style:none}.tr-set summary::-webkit-details-marker{display:none}
   .tr-setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}.tr-setg label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink)}.tr-setg label.sw{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;font-weight:600}
@@ -808,10 +810,17 @@
   .tr-in input:disabled{background:#F6F8FB;color:var(--ink);opacity:1}
   .tr-ket{margin:8px 0 0 18px;line-height:1.7}
   .tr-ang{min-width:160px}
+  .slot.keg{background:linear-gradient(145deg,#6B7A99,#4B5873)}.slot.keg.k-upacara{background:linear-gradient(145deg,#C0392B,#8E2A20)}.slot.keg.k-kokurikuler{background:linear-gradient(145deg,#2E9E6B,#1F7550)}
+  .slot.keg b{display:flex;align-items:center;gap:5px}
+  .jgrid tr.jist td{height:auto}.ist{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;border-radius:12px;background:repeating-linear-gradient(135deg,#FFF6E6,#FFF6E6 10px,#FFEFD2 10px,#FFEFD2 20px);color:#9A5B00;font-weight:700;font-size:12.5px;border:1px dashed #F0C27A}
+  .ist small{font-weight:600;opacity:.85}.ist-m{margin:0 0 8px}
+  .jk-kelas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;max-height:190px;overflow:auto}
+  tr.jt-ist td{background:#FFFAF0}
   .tp-kunci{background:#F3F6FA!important;color:#5B6478!important;cursor:not-allowed;box-shadow:none!important}
   .cr-nk.tg{color:#C0392B;border-color:#F3B6B6;background:#FFF4F4;font-weight:700}
   .nk-tb td{vertical-align:middle}.nk-tb .nk-tg{display:block;font-size:11.5px;color:#C0392B;margin-top:3px;max-width:320px}.nk-tb .nk-tgn{color:#C0392B}.nk-tb .nk-to{min-width:200px}
   @media (max-width:640px){.tr-rb{width:100%;flex-wrap:wrap}.tr-rb select{flex:1;min-width:0;width:100%}.tr-card .tr-top>.btn{flex:1;justify-content:center}.tr-tools .btn{flex:1 1 46%;justify-content:center}.tr-tools #trDirty{width:100%}.tr-card .tr-top .sp{display:none}}
+}
 </style>
 </head>
 <body>
@@ -900,6 +909,11 @@ const K = id => D.kelas.find(k => k.id === id);
 const M = id => D.mapel.find(m => m.id === id);
 const SW = id => D.siswa.find(s => s.id === id);
 const jamOf = n => D.jam_pelajaran.find(j => j.jam_ke === n);
+/* Jam pelajaran bernomor saja (tanpa baris Istirahat) & semua baris urut waktu (untuk tampilan jadwal) */
+const jamPel = () => D.jam_pelajaran.filter(j => j.jam_ke != null && j.jenis !== 'istirahat').sort((a, b) => a.jam_ke - b.jam_ke);
+const jamUrut = () => [...D.jam_pelajaran].sort((a, b) => hm(a.mulai).localeCompare(hm(b.mulai)) || (a.jam_ke || 0) - (b.jam_ke || 0));
+const KEG_L = { upacara: 'Upacara', kokurikuler: 'Kokurikuler' };
+const jdNama = x => x.kegiatan ? (KEG_L[x.kegiatan] || x.kegiatan) : (M(x.mapel_id)?.nama || '-');
 let TA_PAKSA = null;   // diisi sebentar saat Transkrip menghitung rata-rata rapor semester lain di tahun ajaran yang sama
 const taAktif = () => TA_PAKSA || D.tahun_ajaran.find(t => t.aktif) || D.tahun_ajaran[0];
 const colorIdx = id => Math.max(0, D.kelas.findIndex(k => k.id === id)) % 4;
@@ -1009,6 +1023,8 @@ const IC = {
   cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/>',
   ul: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
   print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
   trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
@@ -1520,7 +1536,7 @@ function pvSiapkan(sid) {
   if (!sid) return;
   const ad = (t, rows) => { MEM[t] = (MEM[t] || []).concat(rows.map(r => ({ id: uid(), created_at: new Date().toISOString(), sekolah_id: sid, ...r }))); };
   if (!(MEM.mapel || []).some(m => m.sekolah_id === sid)) ad('mapel', [['PAI', 'Pendidikan Agama', 'mapel', 'wajib', 1], ['PKN', 'Pendidikan Pancasila', 'kelas', 'wajib', 2], ['BIN', 'Bahasa Indonesia', 'kelas', 'wajib', 3], ['MTK', 'Matematika', 'kelas', 'wajib', 4], ['IPAS', 'IPAS', 'kelas', 'wajib', 5], ['PJK', 'PJOK', 'mapel', 'wajib', 6], ['SBD', 'Seni Budaya', 'kelas', 'wajib', 7], ['BIG', 'Bahasa Inggris', 'mapel', 'pilihan', 1], ['MLK', 'Muatan Lokal', 'kelas', 'pilihan', 2]].map(([kode, nama, pengampu, kelompok, urutan]) => ({ kode, nama, kkm: 70, pengampu, kelompok, urutan })));
-  if (!(MEM.jam_pelajaran || []).some(j => j.sekolah_id === sid)) ad('jam_pelajaran', [[1, '07:00', '07:35'], [2, '07:35', '08:10'], [3, '08:10', '08:45'], [4, '09:00', '09:35'], [5, '09:35', '10:10'], [6, '10:10', '10:45'], [7, '10:45', '11:20'], [8, '11:20', '11:55']].map(([jam_ke, mulai, selesai]) => ({ jam_ke, mulai, selesai, keterangan: jam_ke === 4 ? 'Setelah istirahat' : null })));
+  if (!(MEM.jam_pelajaran || []).some(j => j.sekolah_id === sid)) ad('jam_pelajaran', [...[[1, '07:00', '07:35'], [2, '07:35', '08:10'], [3, '08:10', '08:45'], [4, '09:00', '09:35'], [5, '09:35', '10:10'], [6, '10:10', '10:45'], [7, '10:45', '11:20'], [8, '11:20', '11:55']].map(([jam_ke, mulai, selesai]) => ({ jenis: 'pelajaran', jam_ke, mulai, selesai, keterangan: jam_ke === 4 ? 'Setelah istirahat' : null })), { jenis: 'istirahat', jam_ke: null, mulai: '08:45', selesai: '09:00', keterangan: 'Istirahat' }]);
 }
 const ORD = { guru: [['nama']], kelas: [['nama']], siswa: [['nama']], mapel: [['nama']], jam_pelajaran: [['jam_ke']], jadwal: [['hari'], ['jam_ke']], tahun_ajaran: [['tahun', false], ['semester']] };
 async function reload(...ns) {
@@ -1568,7 +1584,7 @@ function seedPreview() {
   mk('pengawas_binaan', [{ pengawas_id: pw1.id, gugus_id: gg[0].id }]);   // pengawas membina Gugus I Banggae (sekolah 1 & 2), bukan sekolah 3
   MEM.pengguna.forEach(u => { u.peran = u.peran || 'guru'; });
   const mp = mk('mapel', [['PAI', 'Pendidikan Agama Islam', 'mapel', 'wajib', 1], ['PKN', 'Pendidikan Pancasila', 'kelas', 'wajib', 2], ['BIN', 'Bahasa Indonesia', 'kelas', 'wajib', 3], ['MTK', 'Matematika', 'kelas', 'wajib', 4], ['IPAS', 'IPAS', 'kelas', 'wajib', 5], ['PJK', 'PJOK', 'mapel', 'wajib', 6], ['SBD', 'Seni Budaya', 'kelas', 'wajib', 7], ['BIG', 'Bahasa Inggris', 'mapel', 'pilihan', 1], ['MLK', 'Muatan Lokal', 'kelas', 'pilihan', 2]].map(([kode, nama, pengampu, kelompok, urutan]) => ({ kode, nama, pengampu, kelompok, urutan })));
-  mk('jam_pelajaran', [[1, '07:00', '07:35'], [2, '07:35', '08:10'], [3, '08:10', '08:45'], [4, '09:00', '09:35'], [5, '09:35', '10:10'], [6, '10:10', '10:45'], [7, '10:45', '11:20'], [8, '11:20', '11:55']].map(([jam_ke, mulai, selesai]) => ({ jam_ke, mulai, selesai, keterangan: jam_ke === 4 ? 'Setelah istirahat' : null })));
+  mk('jam_pelajaran', [...[[1, '07:00', '07:35'], [2, '07:35', '08:10'], [3, '08:10', '08:45'], [4, '09:00', '09:35'], [5, '09:35', '10:10'], [6, '10:10', '10:45'], [7, '10:45', '11:20'], [8, '11:20', '11:55']].map(([jam_ke, mulai, selesai]) => ({ jenis: 'pelajaran', jam_ke, mulai, selesai, keterangan: jam_ke === 4 ? 'Setelah istirahat' : null })), { jenis: 'istirahat', jam_ke: null, mulai: '08:45', selesai: '09:00', keterangan: 'Istirahat' }]);
   const kl = mk('kelas', [['6A', g1.id], ['4B', g2.id], ['5A', null]].map(([nama, guru_kelas_id]) => ({ nama, guru_kelas_id, tahun_ajaran_id: ta.id })));
   const mpid = nm => mp.find(m => m.nama === nm).id, ipa = mpid('IPAS'), pjk = mpid('PJOK');
   const pgs = [];
@@ -2086,7 +2102,7 @@ function sessionsOf(hi, jur = [], abs = [], har = []) {
    (tombolnya juga disembunyikan lewat CSS #ag.pim). Di Supabase asli, RLS tetap menolak penulisan tersebut. */
 const PIM_BLOK = new Set(['edit', 'del', 'mfDelete', 'kdKeg', 'kdKode', 'kdHari', 'kdBuat', 'kdKodeDel', 'kdKegDel', 'impOpen', 'impGo', 'pkAll', 'pgAll', 'pengampu', 'mapelGeser', 'tpStd', 'tpSave', 'tpSalin', 'taAktif',
   'rpSave', 'pengAktif', 'nlSave', 'nlDelPen', 'nlDelExtra', 'kkSave', 'kkDel', 'kkDSave', 'kkAuto', 'fotoGuru', 'crSave', 'crQuick', 'cpSave', 'cpAutoAll', 'cpAuto', 'bulkKelas', 'bulkDel', 'selRow', 'selAll',
-  'anSaveKunci', 'anSaveJw', 'anQuick', 'anQuickSk', 'anQuickMx', 'abSave', 'abAll', 'abSet', 'plKeSiswa', 'akunDel', 'naikOpen', 'naikGo', 'trSave', 'trCepat', 'trCepatGo', 'trRapor', 'trRaporGo']);
+  'anSaveKunci', 'anSaveJw', 'anQuick', 'anQuickSk', 'anQuickMx', 'abSave', 'abAll', 'abSet', 'plKeSiswa', 'akunDel', 'naikOpen', 'naikGo', 'jdKeg', 'jkSimpan', 'jkHapus', 'trSave', 'trCepat', 'trCepatGo', 'trRapor', 'trRaporGo']);
 const PIM_BLOK_F = new Set(['pengampu', 'rpAtur', 'kdTeks', 'profil']);
 const pimTolak = () => { toast('Mode pantau: ' + (PERAN_L[S.role] || '') + ' hanya dapat melihat data ini.', 'bad'); };
 /* delegasi event */
@@ -2505,7 +2521,7 @@ EDIT.jadwal = (id, ds = {}) => {
   if (rec && !opts.some(o => o.v === recKm)) opts.push({ v: recKm, l: `${(K(rec.kelas_id) || {}).nama || '-'} \u2014 ${(M(rec.mapel_id) || {}).nama || '-'} (tanpa pengampu)` });
   const fields = [
     { k: 'hari', l: 'Hari', t: 'select', req: 1, num: 1, o: [1, 2, 3, 4, 5, 6].map(h => ({ v: h, l: HARI[h] })) },
-    { k: 'jam_ke', l: 'Jam ke-', t: 'select', req: 1, num: 1, o: D.jam_pelajaran.map(j => ({ v: j.jam_ke, l: `${j.jam_ke} (${hm(j.mulai)}-${hm(j.selesai)})` })) },
+    { k: 'jam_ke', l: 'Jam ke-', t: 'select', req: 1, num: 1, o: jamPel().map(j => ({ v: j.jam_ke, l: `${j.jam_ke} (${hm(j.mulai)}-${hm(j.selesai)})` })) },
     { k: 'km', l: 'Kelas \u2014 Mata Pelajaran (Guru)', t: 'select', req: 1, o: opts, ph: '\u2014 Pilih \u2014', w: 'full' },
     { k: 'ruang', l: 'Ruang', ph: 'mis. R. 101' }
   ];
@@ -2514,16 +2530,16 @@ EDIT.jadwal = (id, ds = {}) => {
   openForm({
     title: rec ? 'Ubah Jadwal' : 'Tambah Jadwal', fields,
     note: '<div class="note">Guru pengampu mengikuti pengaturan di menu <b>Mapel & TP</b>. Satu guru tidak bisa mengajar di dua kelas pada jam yang sama.</div>',
-    values: rec ? { ...rec, km: recKm } : { hari: Number(ds.hari) || S.jf.hari || 1, jam_ke: Number(ds.jam) || D.jam_pelajaran[0]?.jam_ke, km: pre, jumlah: 1 },
+    values: rec ? { ...rec, km: recKm } : { hari: Number(ds.hari) || S.jf.hari || 1, jam_ke: Number(ds.jam) || jamPel()[0]?.jam_ke, km: pre, jumlah: 1 },
     onSubmit: async v => {
-      if (!D.jam_pelajaran.length) throw new Error('Atur jam pelajaran dulu di Pengaturan');
+      if (!jamPel().length) throw new Error('Atur jam pelajaran dulu di Pengaturan');
       const [kelas_id, mapel_id] = kmSplit(v.km), gid = guruIdOf(mapel_id, kelas_id);
       const n = rec ? 1 : Math.max(1, Math.min(4, v.jumlah || 1)), rows = [];
       for (let i = 0; i < n; i++) {
         const jk = v.jam_ke + i;
         if (!jamOf(jk)) { if (i === 0) throw new Error(`Jam ke-${jk} belum ada di Pengaturan`); break; }
         const ex = D.jadwal.find(x => x.hari === v.hari && x.jam_ke === jk && x.kelas_id === kelas_id && (!rec || x.id !== rec.id));
-        if (ex) throw new Error(`Kelas ${K(kelas_id)?.nama} pada ${HARI[v.hari]} jam ke-${jk} sudah terisi (${M(ex.mapel_id)?.nama || '-'})`);
+        if (ex) throw new Error(`Kelas ${K(kelas_id)?.nama} pada ${HARI[v.hari]} jam ke-${jk} sudah terisi (${jdNama(ex)})`);
         const bt = gid && D.jadwal.find(x => x.hari === v.hari && x.jam_ke === jk && x.kelas_id !== kelas_id && guruIdOf(x.mapel_id, x.kelas_id) === gid && (!rec || x.id !== rec.id));
         if (bt) throw new Error(`${guruNama(gid)} sudah mengajar di kelas ${K(bt.kelas_id)?.nama} pada ${HARI[v.hari]} jam ke-${jk}`);
         rows.push({ hari: v.hari, jam_ke: jk, kelas_id, mapel_id, ruang: v.ruang });
@@ -2543,21 +2559,74 @@ PAGES.jadwal = {
       const inner = `<b>${esc(K(e.kelas_id)?.nama)}</b><span>${esc(mp?.nama || 'Mapel lain')}</span>${adm ? `<em>${esc(guruShort(guruIdOf(e.mapel_id, e.kelas_id)))}</em>` : mine ? '' : '<em>Guru mapel</em>'}<i>${esc(e.ruang || '')}</i>`;
       return ed ? `<button class="slot c${colorIdx(e.kelas_id)}" data-act="edit" data-t="jadwal" data-id="${e.id}">${inner}</button>` : `<div class="slot c${colorIdx(e.kelas_id)} ${mine ? '' : 'other'}" title="${mine ? 'Jam mengajar Anda' : 'Diajar guru mapel'}">${inner}</div>`;
     };
-    const cell = (h, jk) => {
-      const l = list4(h, jk), add = `<button class="slot-add ${l.length ? 'mini' : ''}" data-act="edit" data-t="jadwal" data-hari="${h}" data-jam="${jk}" title="Tambah">${ic('plus', l.length ? 12 : 16)}</button>`;
-      return `<div class="cellw">${l.map(slot).join('')}${ed && !(f.kelas && l.length) ? add : ''}${!ed && !l.length ? '<div class="slot-add" style="pointer-events:none;opacity:.4"></div>' : ''}</div>`;
+    /* Upacara / Kokurikuler: satu kotak per kegiatan berisi daftar kelasnya ("Semua kelas" bila seluruh kelas) */
+    const slotKeg = (kg, rows) => {
+      const semua = isAdmin() && !f.kelas && D.kelas.length > 1 && rows.length === D.kelas.length, nm = rows.map(r => K(r.kelas_id)?.nama).filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), 'id'));
+      const inner = `<b>${ic(kg === 'upacara' ? 'flag' : 'sprout', 13)} ${esc(KEG_L[kg] || kg)}</b><span>${semua ? 'Semua kelas' : esc(nm.join(', '))}</span>`;
+      return ed ? `<button class="slot keg k-${kg}" data-act="jdKeg" data-ids="${rows.map(r => r.id).join(',')}" title="Ubah ${esc(KEG_L[kg] || kg)}">${inner}</button>` : `<div class="slot keg k-${kg}">${inner}</div>`;
     };
-    if (!D.jam_pelajaran.length) return `${phead('Jadwal Pelajaran')}<div class="card">${empty('clock', 'Jam pelajaran belum diatur', ed ? 'Atur jam pelajaran terlebih dahulu.' : 'Admin belum mengatur jam pelajaran.', ed ? `<button class="btn pri" data-go="pengaturan" data-tab="jam">Atur Jam Pelajaran</button>` : '')}</div>`;
+    const cell = (h, jk) => {
+      const l = list4(h, jk), mp = l.filter(x => !x.kegiatan), kg = Object.keys(KEG_L).map(k => [k, l.filter(x => x.kegiatan === k)]).filter(([, r]) => r.length);
+      const add = `<button class="slot-add ${l.length ? 'mini' : ''}" data-act="edit" data-t="jadwal" data-hari="${h}" data-jam="${jk}" title="Tambah">${ic('plus', l.length ? 12 : 16)}</button>`;
+      return `<div class="cellw">${kg.map(([k, r]) => slotKeg(k, r)).join('')}${mp.map(slot).join('')}${ed && !(f.kelas && l.length) ? add : ''}${!ed && !l.length ? '<div class="slot-add" style="pointer-events:none;opacity:.4"></div>' : ''}</div>`;
+    };
+    const JR = jamUrut(), ist = j => `${ic('coffee', 15)} ${esc(j.keterangan || 'Istirahat')} <small>${hm(j.mulai)}\u2013${hm(j.selesai)}</small>`;
+    if (!jamPel().length) return `${phead('Jadwal Pelajaran')}<div class="card">${empty('clock', 'Jam pelajaran belum diatur', ed ? 'Atur jam pelajaran terlebih dahulu.' : 'Admin belum mengatur jam pelajaran.', ed ? `<button class="btn pri" data-go="pengaturan" data-tab="jam">Atur Jam Pelajaran</button>` : '')}</div>`;
     const grid = `<div class="jgrid"><table><thead><tr><th style="width:78px">Jam</th>${[1, 2, 3, 4, 5, 6].map(h => `<th class="${h === tdy ? 'today' : ''}">${HARI[h]}</th>`).join('')}</tr></thead><tbody>
-    ${D.jam_pelajaran.map(j => `<tr><td class="jt"><b>${j.jam_ke}</b><small>${hm(j.mulai)}\u2013${hm(j.selesai)}</small></td>${[1, 2, 3, 4, 5, 6].map(h => `<td>${cell(h, j.jam_ke)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    ${JR.map(j => j.jam_ke == null ? `<tr class="jist"><td class="jt"></td><td colspan="6"><div class="ist">${ist(j)}</div></td></tr>` : `<tr><td class="jt"><b>${j.jam_ke}</b><small>${hm(j.mulai)}\u2013${hm(j.selesai)}</small></td>${[1, 2, 3, 4, 5, 6].map(h => `<td>${cell(h, j.jam_ke)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const list = `<div class="jlist"><div class="tabs">${[1, 2, 3, 4, 5, 6].map(h => `<button class="tab ${f.hari === h ? 'on' : ''}" data-act="jHari" data-h="${h}">${HARI[h].slice(0, 3)}</button>`).join('')}</div>
-    ${D.jam_pelajaran.map(j => `<div class="jrow"><div class="jt"><b>${j.jam_ke}</b><small>${hm(j.mulai)}</small></div>${cell(f.hari, j.jam_ke)}</div>`).join('')}</div>`;
-    const tot = adm ? D.jadwal.length : saya.size, lain = adm ? 0 : D.jadwal.length - saya.size;
-    return `${phead('Jadwal Pelajaran', adm ? `${tot} jam mengajar/minggu` : `${tot} jam mengajar Anda/minggu${lain ? ` \u2022 ${lain} jam mapel lain di kelas Anda` : ''}`, ed ? `<button class="btn pri" data-act="edit" data-t="jadwal">${ic('plus', 16)} Tambah Jadwal</button>` : roTag('Diatur oleh Admin'))}
+    ${JR.map(j => j.jam_ke == null ? `<div class="ist ist-m">${ist(j)}</div>` : `<div class="jrow"><div class="jt"><b>${j.jam_ke}</b><small>${hm(j.mulai)}</small></div>${cell(f.hari, j.jam_ke)}</div>`).join('')}</div>`;
+    const nMp = D.jadwal.filter(x => !x.kegiatan).length, tot = adm ? nMp : saya.size, lain = adm ? 0 : nMp - saya.size;
+    return `${phead('Jadwal Pelajaran', adm ? `${tot} jam mengajar/minggu` : `${tot} jam mengajar Anda/minggu${lain ? ` \u2022 ${lain} jam mapel lain di kelas Anda` : ''}`, ed ? `<button class="btn" data-act="jdKeg">${ic('flag', 16)} Upacara / Kokurikuler</button><button class="btn pri" data-act="edit" data-t="jadwal">${ic('plus', 16)} Tambah Jadwal</button>` : roTag('Diatur oleh Admin'))}
     <div class="card"><div class="toolbar"><select class="inp" data-ch="set" data-p="jf.kelas">${optHTML(kOpts(), f.kelas, 'Semua kelas')}</select><span class="muted">${ed ? 'Klik kotak untuk mengubah, atau tanda + untuk menambah. Guru pengampu tampil di tiap kotak.' : adm ? 'Jadwal seluruh kelas. Guru pengampu tampil di tiap kotak.' : (lain ? 'Jadwal lengkap kelas Anda: kotak biasa = jam mengajar Anda, kotak pudar = mapel yang diajar guru mapel.' : 'Jadwal mengajar Anda sesuai mapel & kelas yang ditugaskan Admin.')}</span></div>${grid}${list}</div>`;
   }
 };
 ACT.jHari = el => { S.jf.hari = Number(el.dataset.h); renderView(true); };
+
+/* ---- Upacara & Kokurikuler di jadwal: kegiatan tanpa mapel untuk kelas-kelas terpilih (jadwal.kegiatan) ---- */
+ACT.jdKeg = el => {
+  if (!adminOnly()) return;
+  if (!jamPel().length) { toast('Atur jam pelajaran dulu di Pengaturan', 'bad'); return; }
+  const ids = (el.dataset.ids || '').split(',').filter(Boolean), lama = D.jadwal.filter(x => ids.includes(x.id) && x.kegiatan), r0 = lama[0];
+  const kg = r0 ? r0.kegiatan : 'upacara', hari = r0 ? r0.hari : 1, jam = r0 ? r0.jam_ke : jamPel()[0].jam_ke;
+  const pilih = new Set(r0 ? lama.map(x => x.kelas_id) : (S.jf.kelas ? [S.jf.kelas] : D.kelas.map(k => k.id)));
+  S._jdKeg = lama.map(x => x.id);
+  openModal(`${ic('flag', 20)} ${r0 ? 'Ubah' : 'Tambah'} Upacara / Kokurikuler`, `<div class="frm">
+    <div class="fld"><label>Kegiatan</label><select class="inp" id="jkJenis">${optHTML(Object.entries(KEG_L).map(([v, l]) => ({ v, l })), kg)}</select></div>
+    <div class="fld"><label>Hari</label><select class="inp" id="jkHari">${optHTML([1, 2, 3, 4, 5, 6].map(h => ({ v: h, l: HARI[h] })), hari)}</select></div>
+    <div class="fld"><label>Mulai jam ke-</label><select class="inp" id="jkJam">${optHTML(jamPel().map(j => ({ v: j.jam_ke, l: `${j.jam_ke} (${hm(j.mulai)}-${hm(j.selesai)})` })), jam)}</select></div>
+    <div class="fld"><label>Jumlah jam berurutan</label><input class="inp" type="number" id="jkJml" min="1" max="6" value="1"></div>
+    <div class="fld full"><label style="display:flex;align-items:center;gap:10px">Kelas <button type="button" class="btn sm ghost" data-act="jkSemua">Pilih semua</button><button type="button" class="btn sm ghost" data-act="jkKosong">Kosongkan</button></label>
+      <div class="jk-kelas">${[...D.kelas].sort(kSort).map(k => `<label class="sw"><input type="checkbox" class="jk-k" value="${k.id}" ${pilih.has(k.id) ? 'checked' : ''}> ${esc(kelasLabel(k.id))}</label>`).join('')}</div></div>
+    <div class="fld full"><label class="sw"><input type="checkbox" id="jkGanti"> Ganti jadwal mapel yang sudah ada di jam tersebut</label></div></div>
+    <div class="note" style="margin-top:6px">Upacara biasanya Senin jam ke-1 untuk semua kelas. Kokurikuler diisi di hari & jam yang ditetapkan sekolah untuk kelas yang mengikutinya.</div>
+    <div class="m-f" style="padding:16px 0 6px">${r0 ? `<button type="button" class="btn bad" data-act="jkHapus">${ic('trash', 16)} Hapus</button>` : ''}<span class="sp"></span><button class="btn ghost" data-act="closeModal">Batal</button><button class="btn pri" data-act="jkSimpan">${ic('check', 16)} Simpan</button></div>`);
+};
+ACT.jkSemua = () => $$('.jk-k').forEach(i => { i.checked = true; });
+ACT.jkKosong = () => $$('.jk-k').forEach(i => { i.checked = false; });
+ACT.jkSimpan = async el => {
+  if (!adminOnly()) return;
+  const kg = $('#jkJenis').value, hari = Number($('#jkHari').value), jam = Number($('#jkJam').value), n = Math.max(1, Math.min(6, Math.round(Number($('#jkJml').value) || 1)));
+  const kelas = $$('.jk-k').filter(i => i.checked).map(i => i.value), ganti = $('#jkGanti').checked, lama = S._jdKeg || [];
+  if (!kelas.length) { toast('Pilih minimal satu kelas', 'bad'); return; }
+  const rows = [];
+  for (let i = 0; i < n; i++) { const jk = jam + i; if (!jamOf(jk)) { if (i === 0) { toast(`Jam ke-${jk} belum ada di Pengaturan`, 'bad'); return; } break; } kelas.forEach(k => rows.push({ hari, jam_ke: jk, kelas_id: k, kegiatan: kg })); }
+  const bentrok = D.jadwal.filter(x => !lama.includes(x.id) && rows.some(r => r.hari === x.hari && r.jam_ke === x.jam_ke && r.kelas_id === x.kelas_id));
+  if (bentrok.length && !ganti) { toast(`Bentrok dengan ${bentrok.length} jadwal, mis. ${K(bentrok[0].kelas_id)?.nama || '-'} ${HARI[bentrok[0].hari]} jam ke-${bentrok[0].jam_ke} (${jdNama(bentrok[0])}). Centang "Ganti jadwal mapel" untuk menggantinya.`, 'bad'); return; }
+  el.disabled = true;
+  const hapus = D.jadwal.filter(x => lama.includes(x.id) || bentrok.includes(x));
+  try {
+    if (hapus.length) await dbDelete('jadwal', [['id', 'in', hapus.map(x => x.id)]]);
+    try { await dbInsert('jadwal', rows); }
+    catch (e) { if (hapus.length) await dbInsert('jadwal', hapus.map(({ hari, jam_ke, kelas_id, mapel_id, kegiatan, ruang }) => ({ hari, jam_ke, kelas_id, mapel_id, kegiatan, ruang }))).catch(() => null); throw e; }
+    await reload('jadwal'); closeModal(); toast(`${KEG_L[kg]} tersimpan untuk ${kelas.length} kelas${bentrok.length ? ` (${bentrok.length} jadwal mapel diganti)` : ''}`); renderView(true);
+  } catch (e) { toastErr(e); el.disabled = false; }
+};
+ACT.jkHapus = async () => {
+  if (!adminOnly()) return; const lama = S._jdKeg || []; if (!lama.length) return;
+  if (!await confirmBox('Hapus kegiatan ini dari jadwal semua kelas yang dipilih?')) return;
+  try { await dbDelete('jadwal', [['id', 'in', lama]]); await reload('jadwal'); closeModal(); toast('Kegiatan dihapus dari jadwal'); renderView(true); } catch (e) { toastErr(e); }
+};
 
 
 /* ====================== MAPEL & TP (mata pelajaran, pengampu, kelompok & urutan rapor, TP & deskripsi) ====================== */
@@ -5490,10 +5559,15 @@ ACT.taAktif = async el => {
   if (!dinasOnly()) return;
   try { for (const t of D.tahun_ajaran.filter(t => t.aktif && t.id !== el.dataset.id)) await dbUpdate('tahun_ajaran', t.id, { aktif: false }); await dbUpdate('tahun_ajaran', el.dataset.id, { aktif: true }); await reload('tahun_ajaran'); toast('Tahun ajaran aktif diubah'); renderShell(); go('pengaturan'); } catch (e) { toastErr(e); }
 };
-EDIT.jam = id => {
+EDIT.jam = (id, ds = {}) => {
   if (!adminOnly()) return;
-  const rec = id ? D.jam_pelajaran.find(j => j.id === id) : null;
-  crudForm({ table: 'jam_pelajaran', title: 'Jam Pelajaran', rec, rl: ['jam_pelajaran', 'jadwal'], defaults: { jam_ke: (D.jam_pelajaran.length ? Math.max(...D.jam_pelajaran.map(j => j.jam_ke)) : 0) + 1 },
+  const rec = id ? D.jam_pelajaran.find(j => j.id === id) : null, isti = rec ? rec.jenis === 'istirahat' || rec.jam_ke == null : ds.jenis === 'istirahat';
+  const cekWaktu = v => { if (hm(v.selesai) <= hm(v.mulai)) throw new Error('Jam selesai harus setelah jam mulai'); return v; };
+  if (isti) return crudForm({ table: 'jam_pelajaran', title: 'Istirahat', rec, rl: ['jam_pelajaran', 'jadwal'], defaults: { keterangan: 'Istirahat' },
+    map: v => ({ ...cekWaktu(v), jenis: 'istirahat', jam_ke: null }),
+    fields: [{ k: 'mulai', l: 'Mulai', t: 'time', req: 1 }, { k: 'selesai', l: 'Selesai', t: 'time', req: 1 }, { k: 'keterangan', l: 'Nama', ph: 'mis. Istirahat 1', w: 'full' }] });
+  crudForm({ table: 'jam_pelajaran', title: 'Jam Pelajaran', rec, rl: ['jam_pelajaran', 'jadwal'], defaults: { jam_ke: (jamPel().length ? Math.max(...jamPel().map(j => j.jam_ke)) : 0) + 1 },
+    map: v => ({ ...cekWaktu(v), jenis: 'pelajaran' }),
     fields: [{ k: 'jam_ke', l: 'Jam ke-', t: 'number', req: 1, min: 1 }, { k: 'mulai', l: 'Mulai', t: 'time', req: 1 }, { k: 'selesai', l: 'Selesai', t: 'time', req: 1 }, { k: 'keterangan', l: 'Keterangan', ph: 'mis. Setelah istirahat' }] });
 };
 EDIT.mapel = id => {
@@ -5601,7 +5675,7 @@ PAGES.pengaturan = {
     if (t === 'profil') body = `<div class="card">${isOp() ? `<div class="note" style="margin:0 0 14px">${ic('lock', 14)} <b>Nama sekolah</b> dan <b>NPSN</b> mengikuti data resmi Dinas dan hanya dapat diubah oleh Admin Dinas.</div>` : ''}${roForm('profil', profilFields(), D.sekolah, 'Simpan Profil')}</div>${await profilLogoHTML()}`;
     else if (t === 'ta') body = `<div class="card">${dn ? `<div class="toolbar"><button class="btn pri" data-act="edit" data-t="ta">${ic('plus', 16)} Tambah Tahun Ajaran</button><span class="muted" style="font-size:12.5px">Berlaku untuk semua sekolah di Kab. Majene.</span></div>` : '<div class="note" style="margin:0 0 12px">Tahun ajaran berlaku se-kabupaten dan diatur oleh Admin Dinas.</div>'}
       ${D.tahun_ajaran.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tahun Ajaran</th><th>Semester</th><th>Status</th><th></th></tr></thead><tbody>${D.tahun_ajaran.map(x => `<tr><td><b>${esc(x.tahun)}</b></td><td>${esc(x.semester)}</td><td>${x.aktif ? '<span class="badge b-ok">\u2713 Aktif</span>' : '<span class="badge">Tidak aktif</span>'}</td><td class="r">${dn ? `${x.aktif ? '' : `<button class="btn sm" data-act="taAktif" data-id="${x.id}">Jadikan aktif</button>`}<button class="ib" data-act="edit" data-t="ta" data-id="${x.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="del" data-t="tahun_ajaran" data-id="${x.id}" data-msg="Hapus tahun ajaran ini?">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('cal', 'Belum ada tahun ajaran', '')}</div>`;
-    else if (t === 'jam') body = `<div class="card">${adm ? `<div class="toolbar"><button class="btn pri" data-act="edit" data-t="jam">${ic('plus', 16)} Tambah Jam</button></div>` : '<div class="note" style="margin:0 0 12px">Jam pelajaran diatur oleh Operator Sekolah.</div>'}${D.jam_pelajaran.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">Jam ke-</th><th>Mulai</th><th>Selesai</th><th>Keterangan</th><th></th></tr></thead><tbody>${D.jam_pelajaran.map(j => `<tr><td class="c"><b>${j.jam_ke}</b></td><td>${hm(j.mulai)}</td><td>${hm(j.selesai)}</td><td class="muted">${esc(j.keterangan || '')}</td><td class="r">${adm ? `<button class="ib" data-act="edit" data-t="jam" data-id="${j.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="del" data-t="jam_pelajaran" data-id="${j.id}" data-rl="jam_pelajaran" data-msg="Hapus jam ke-${j.jam_ke}?">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('clock', 'Belum ada jam pelajaran', '')}</div>`;
+    else if (t === 'jam') body = `<div class="card">${adm ? `<div class="toolbar"><button class="btn" data-act="edit" data-t="jam" data-jenis="istirahat">${ic('coffee', 16)} Tambah Istirahat</button><button class="btn pri" data-act="edit" data-t="jam">${ic('plus', 16)} Tambah Jam</button><span class="muted" style="font-size:12px">Istirahat tampil di Jadwal Pelajaran semua hari. Upacara & Kokurikuler diatur di menu Jadwal Pelajaran.</span></div>` : '<div class="note" style="margin:0 0 12px">Jam pelajaran diatur oleh Operator Sekolah.</div>'}${D.jam_pelajaran.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">Jam ke-</th><th>Mulai</th><th>Selesai</th><th>Keterangan</th><th></th></tr></thead><tbody>${jamUrut().map(j => `<tr class="${j.jam_ke == null ? 'jt-ist' : ''}"><td class="c">${j.jam_ke == null ? `<span class="badge b-ora">${ic('coffee', 12)} Istirahat</span>` : `<b>${j.jam_ke}</b>`}</td><td>${hm(j.mulai)}</td><td>${hm(j.selesai)}</td><td class="muted">${esc(j.keterangan || '')}</td><td class="r">${adm ? `<button class="ib" data-act="edit" data-t="jam" data-id="${j.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="del" data-t="jam_pelajaran" data-id="${j.id}" data-rl="jam_pelajaran" data-msg="Hapus jam ke-${j.jam_ke}?">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('clock', 'Belum ada jam pelajaran', '')}</div>`;
     else if (t === 'akun') {
       if (adm) {
         await reload('guru'); const fp = S.pg.peran || ''; S._peng = D.akun.filter(p => !fp || (p.peran || 'guru') === fp);
