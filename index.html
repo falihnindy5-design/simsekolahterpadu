@@ -793,7 +793,7 @@
   @media (max-width:860px){.sv-meta{grid-template-columns:1fr 1fr}}
 }
 /* Mode pantau (Kepala Sekolah / Pengawas): tombol tulis data master & input guru disembunyikan */
-#ag.pim :is(.btn,.ib,.slot-add,label.btn):is([data-act=edit],[data-act=del],[data-act=mfDelete],[data-act=kdKeg],[data-act=kdKode],[data-act=kdBuat],[data-act=kdKodeDel],[data-act=kdKegDel],[data-act=impOpen],[data-act=pengampu],[data-act=mapelGeser],[data-act=tpStd],[data-act=tpSave],[data-act=tpSalin],[data-act=taAktif],[data-act=rpSave],[data-act=nlSave],[data-act=nlDelPen],[data-act=nlDelExtra],[data-act=kkSave],[data-act=kkDel],[data-act=kkDSave],[data-act=kkAuto],[data-act=crSave],[data-act=crQuick],[data-act=cpSave],[data-act=cpAutoAll],[data-act=cpAuto],[data-act=anSaveKunci],[data-act=anSaveJw],[data-act=abSave],[data-act=abAll],[data-act=plKeSiswa],[data-act=trSave],[data-act=trCepat],[data-act=trRapor],[data-act=jdKeg]){display:none!important}
+#ag.pim :is(.btn,.ib,.slot-add,label.btn):is([data-act=edit],[data-act=del],[data-act=mfDelete],[data-act=kdKeg],[data-act=kdKode],[data-act=kdBuat],[data-act=kdKodeDel],[data-act=kdKegDel],[data-act=impOpen],[data-act=pengampu],[data-act=mapelGeser],[data-act=tpStd],[data-act=tpSave],[data-act=tpSalin],[data-act=taAktif],[data-act=rpSave],[data-act=nlSave],[data-act=nlDelPen],[data-act=nlDelExtra],[data-act=kkSave],[data-act=kkDel],[data-act=kkDSave],[data-act=kkAuto],[data-act=crSave],[data-act=crQuick],[data-act=cpSave],[data-act=cpAutoAll],[data-act=cpAuto],[data-act=anSaveKunci],[data-act=anSaveJw],[data-act=abSave],[data-act=abAll],[data-act=plKeSiswa],[data-act=trSave],[data-act=trCepat],[data-act=trRapor],[data-act=jdKeg],[data-act=ijSaveRapor],[data-act=ijSaveUS],[data-act=ijRpApp],[data-act=ijBobot],[data-act=ijSuratSet]){display:none!important}
 
 /* Tambahan: transkrip, kenaikan kelas, kalimat TP terkunci, jadwal kegiatan & istirahat (dibungkus #ag agar mengalahkan gaya dasar) */
 #ag{
@@ -810,6 +810,17 @@
   .tr-in input:disabled{background:#F6F8FB;color:var(--ink);opacity:1}
   .tr-ket{margin:8px 0 0 18px;line-height:1.7}
   .tr-ang{min-width:160px}
+  .tr-tabs{margin:0 0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  @media (max-width:720px){.tr-tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;gap:4px}.tr-tabs .tab{padding:8px 8px;font-size:12.5px;white-space:normal}}.tr-tabs .tab b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(26,78,156,.12);font-size:11px;margin-right:4px}.tr-tabs .tab.on b{background:rgba(255,255,255,.3)}
+  .ij-sr{display:grid;grid-template-columns:62px repeat(var(--ijn),58px);gap:4px 6px;align-items:center;padding:2px 0}.ij-sl{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .ij-hd span{font-size:11px;font-weight:800;text-align:center;text-transform:uppercase;letter-spacing:.3px}.ij-hd .ij-sl{text-align:left}
+  .ij-nar{border-top:1px dashed var(--line);margin-top:3px;padding-top:5px}.ij-na{font-size:12px;font-weight:800;text-align:center;color:var(--ink)}
+  .ij-rp .nl-in{width:58px}.ij-grid{padding:6px 8px!important}
+  .ij-us{min-width:74px}.ij-us small{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;white-space:nowrap}.ij-us .ij-nsw{color:var(--ink)}.ij-uS .nl-in{width:62px}
+  .ij-st{min-width:130px;font-weight:700}.ij-st.tg{color:#C0392B;border-color:#F3B6B6;background:#FFF4F4}
+  .ij-bobot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;margin:0 0 12px;border-radius:14px;background:#F2F7FF;border:1px solid var(--line);font-size:13px}.ij-bobot label{display:inline-flex;align-items:center;gap:6px;font-weight:700}.ij-bobot input{width:70px}
+  .ij-set{margin:0 0 4px}
+  .ij-tb .tr-nm{min-width:150px}.ij-tb .tr-nm b{display:block}.ij-tb .tr-nm small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
   .slot.keg{background:linear-gradient(145deg,#6B7A99,#4B5873)}.slot.keg.k-upacara{background:linear-gradient(145deg,#C0392B,#8E2A20)}.slot.keg.k-kokurikuler{background:linear-gradient(145deg,#2E9E6B,#1F7550)}.slot.keg.k-pagi{background:linear-gradient(145deg,#E08A1E,#B5651D)}.slot.keg.k-senam{background:linear-gradient(145deg,#1BA3B8,#137A8A)}.slot.keg.k-keagamaan{background:linear-gradient(145deg,#7B4FC9,#5A35A0)}
   .slot.keg b{display:flex;align-items:flex-start;gap:5px;line-height:1.25}.slot.keg b svg{flex:none;margin-top:1px}
   .jgrid tr.jist td{height:auto}.ist{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;border-radius:12px;background:repeating-linear-gradient(135deg,#FFF6E6,#FFF6E6 10px,#FFEFD2 10px,#FFEFD2 20px);color:#9A5B00;font-weight:700;font-size:12.5px;border:1px dashed #F0C27A}
@@ -879,7 +890,7 @@ const S = {
   user: null, role: null, route: 'dashboard', dashDate: null, dashSel: null,
   sf: { kelas: '', bim: '', q: '', page: 1, sel: new Set() },
   jf: { kelas: '', hari: 1 }, jr: {}, kd: { tab: 'kalender', tahun: '' }, ab: { tab: 'input' }, nl: { tab: 'atur', im: 'nilai' }, an: { tab: 'kunci' }, pm: { tab: 'daftar' },
-  bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '' }, wl: { tab: 'ringkasan', kec: '', gugus: '', q: '' }, tr: { kelas: '', tgl: '', ang: '' }, sid: null, notif: [], _tok: 0
+  bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '' }, wl: { tab: 'ringkasan', kec: '', gugus: '', q: '' }, tr: { kelas: '', tgl: '', ang: '', tab: 'rapor' }, sid: null, notif: [], _tok: 0
 };
 const D = { sekolah: {}, sekolahList: [], gugus: [], tahun_ajaran: [], kelas: [], siswa: [], mapel: [], jam_pelajaran: [], jadwal: [], penugasan: [], pgKelas: [], guru: [], akun: [] };
 const PAGES = {}, ACT = {}, CH = {}, INP = {}, FORM = {}, EDIT = {};
@@ -1942,7 +1953,7 @@ ACT.logout = async () => {
 /* Kosongkan pilihan & filter halaman (dipakai saat keluar dan saat berpindah sekolah) */
 function resetUI() {
   Object.assign(S, { sf: { kelas: '', bim: '', q: '', page: 1, sel: new Set() }, jf: { kelas: '', hari: 1 }, jr: {}, kd: { tab: 'kalender', tahun: '' }, ab: { tab: 'input' }, nl: { tab: 'atur', im: 'nilai' }, an: { tab: 'kunci' }, pm: { tab: 'daftar' }, bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '' }, dashDate: null, dashSel: null });
-  S.tr = { kelas: '', tgl: '', ang: '' };
+  S.tr = { kelas: '', tgl: '', ang: '', tab: 'rapor' };
   ['_rp', '_rpH', '_cr', '_pl', '_rk', '_sv', '_kd', '_peng', '_ses', '_tr', '_trR', '_naik'].forEach(k => { S[k] = null; });
   D.kelas = []; D.siswa = []; D.mapel = []; D.jadwal = []; D.penugasan = []; D.pgKelas = []; D.guru = []; D.akun = []; D.jam_pelajaran = [];
 }
@@ -2105,7 +2116,7 @@ function sessionsOf(hi, jur = [], abs = [], har = []) {
    (tombolnya juga disembunyikan lewat CSS #ag.pim). Di Supabase asli, RLS tetap menolak penulisan tersebut. */
 const PIM_BLOK = new Set(['edit', 'del', 'mfDelete', 'kdKeg', 'kdKode', 'kdHari', 'kdBuat', 'kdKodeDel', 'kdKegDel', 'impOpen', 'impGo', 'pkAll', 'pgAll', 'pengampu', 'mapelGeser', 'tpStd', 'tpSave', 'tpSalin', 'taAktif',
   'rpSave', 'pengAktif', 'nlSave', 'nlDelPen', 'nlDelExtra', 'kkSave', 'kkDel', 'kkDSave', 'kkAuto', 'fotoGuru', 'crSave', 'crQuick', 'cpSave', 'cpAutoAll', 'cpAuto', 'bulkKelas', 'bulkDel', 'selRow', 'selAll',
-  'anSaveKunci', 'anSaveJw', 'anQuick', 'anQuickSk', 'anQuickMx', 'abSave', 'abAll', 'abSet', 'plKeSiswa', 'akunDel', 'naikOpen', 'naikGo', 'jdKeg', 'jkSimpan', 'jkHapus', 'trSave', 'trCepat', 'trCepatGo', 'trRapor', 'trRaporGo']);
+  'anSaveKunci', 'anSaveJw', 'anQuick', 'anQuickSk', 'anQuickMx', 'abSave', 'abAll', 'abSet', 'plKeSiswa', 'akunDel', 'naikOpen', 'naikGo', 'jdKeg', 'jkSimpan', 'jkHapus', 'ijSaveRapor', 'ijSaveUS', 'ijRpApp', 'ijBobot', 'ijSuratSet', 'trSave', 'trCepat', 'trCepatGo', 'trRapor', 'trRaporGo']);
 const PIM_BLOK_F = new Set(['pengampu', 'rpAtur', 'kdTeks', 'profil']);
 const pimTolak = () => { toast('Mode pantau: ' + (PERAN_L[S.role] || '') + ' hanya dapat melihat data ini.', 'bad'); };
 /* delegasi event */
@@ -6256,7 +6267,7 @@ const trDirtyN = () => $$('.tr-in tr.an-dirty').length;
 PAGES.transkrip = {
   async render() {
     const ks = trKelas(), t = S.tr, cfg = trSet();
-    const head = phead('Transkrip Ijazah', 'Kelas 6 \u2022 nilai transkrip & cetak per murid', isKS() ? roTag('Kepala Sekolah: lihat & cetak') : '');
+    const head = phead('Transkrip Ijazah', 'Kelas 6 \u2022 pengolahan nilai ijazah, transkrip & surat keterangan', isKS() ? roTag('Kepala Sekolah: lihat & cetak') : '');
     if (!ks.length) return `${head}<div class="card">${empty('award', 'Belum ada rombel kelas 6', isAdm() ? 'Tambahkan rombel kelas 6 (mis. 6A atau VI A) di menu Data Kelas, lalu murid di menu Data Siswa.' : 'Menu ini dipakai guru kelas 6 dan Operator Sekolah.')}</div>`;
     if (!ks.some(k => k.id === t.kelas)) t.kelas = ks[0].id;
     const kid = t.kelas, angk = [...new Set(D.siswa.filter(s => s.kelas_id === kid && s.aktif === false && s.lulus_tahun).map(s => s.lulus_tahun))].sort().reverse();
@@ -6265,10 +6276,14 @@ PAGES.transkrip = {
     const rec = sis.length ? await dbList('transkrip', { f: [['siswa_id', 'in', sis.map(s => s.id)]] }) : [];
     const by = new Map(rec.map(r => [r.siswa_id, r]));
     S._tr = { kid, sis, ms, by };
+    const tab = IJ_TAB.some(([v]) => v === t.tab) ? t.tab : (t.tab = 'rapor');
     const dis = ed ? '' : 'disabled';
     const top = `<div class="tr-top"><label class="tr-rb">${ic('award', 18)}<span>Rombel Kelas VI:</span><select class="inp" data-ch="trKelas" aria-label="Rombel kelas 6">${optHTML(ks.map(k => ({ v: k.id, l: kelasLabel(k.id) })), kid)}</select></label>${angk.length ? `<select class="inp tr-ang" data-ch="trAng" aria-label="Murid aktif atau lulusan">${optHTML([{ v: '', l: 'Murid aktif' }, ...angk.map(a => ({ v: a, l: `Lulusan ${a}` }))], t.ang)}</select>` : ''}<span class="sp"></span>
-      ${ed ? `<button class="btn tr-save" data-act="trSave">${ic('save', 16)} Simpan Transkrip</button>` : ''}<button class="btn pri" data-act="trCetak" data-all="1" ${sis.length ? '' : 'disabled'}>${ic('print', 16)} Cetak Kelas Ini</button></div>`;
-    const tools = ed ? `<div class="toolbar tr-tools"><button class="btn sm" data-act="trCepat">${ic('pen', 15)} Isi Cepat: Nomor & Tanggal Lulus</button><button class="btn sm" data-act="trRapor">${ic('chart', 15)} Ambil Rata-rata Rapor</button>
+      ${!sis.length ? '' : tab === 'transkrip' ? `${ed ? `<button class="btn tr-save" data-act="trSave">${ic('save', 16)} Simpan Transkrip</button>` : ''}<button class="btn pri" data-act="trCetak" data-all="1">${ic('print', 16)} Cetak Kelas Ini</button>`
+        : tab === 'rapor' ? `${ed ? `<button class="btn tr-save" data-act="ijSaveRapor">${ic('save', 16)} Simpan Nilai Rapor</button>` : ''}<button class="btn pri" data-act="ijCetak" data-k="rapor">${ic('print', 16)} Cetak Rekap Nilai Rapor</button>`
+        : tab === 'us' ? `${ed ? `<button class="btn tr-save" data-act="ijSaveUS">${ic('save', 16)} Simpan Nilai US</button>` : ''}<button class="btn pri" data-act="ijCetak" data-k="us">${ic('print', 16)} Cetak Daftar Nilai US</button>` : ''}</div>
+      <div class="tabs tr-tabs">${IJ_TAB.map(([v, l], i) => `<button class="tab ${tab === v ? 'on' : ''}" data-act="trTab" data-v="${v}"><b>${i + 1}</b> ${l}</button>`).join('')}</div>`;
+    const tools = ed && tab === 'transkrip' ? `<div class="toolbar tr-tools"><button class="btn sm" data-act="trCepat">${ic('pen', 15)} Isi Cepat: Nomor & Tanggal Lulus</button><button class="btn sm" data-act="trRapor">${ic('chart', 15)} Ambil Rata-rata Rapor</button>
       <button class="btn sm" data-act="trXlsx">${ic('dl', 15)} Unduh Templat Excel</button><label class="btn sm">${ic('ul', 15)} Impor Excel<input type="file" accept=".xlsx,.xls,.csv" data-ch="trImpor" hidden></label><span class="sp"></span><span id="trDirty" class="muted">Belum ada perubahan</span></div>` : '';
     const set = `<details class="tr-set"><summary>${ic('gear', 15)} Pengaturan cetak</summary><div class="tr-setg">
       <label>Tanggal cetak<input class="inp" type="date" value="${esc(cfg.tgl)}" data-ch="trCfg" data-k="tgl"></label>
@@ -6295,17 +6310,341 @@ PAGES.transkrip = {
     const kol = ms.map(m => `<th class="c" title="${esc(m.nama)}">${esc(rkKode(m))}${trMulok(m) ? '<small>Mulok</small>' : mKlp(m) === 'pilihan' ? '<small>Pilihan</small>' : ''}</th>`).join('');
     const isi = `<div class="tbl-wrap"><table class="tbl tr-in"><thead><tr><th class="c">No</th><th>Nama Siswa</th><th>No. Ijazah Nasional</th><th>No. Transkrip Sekolah</th><th>Tanggal Lulus</th>${kol}<th class="c">Rata-rata</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="muted" style="margin-top:10px;font-size:12px">Nilai 0\u2013100, boleh dua desimal (mis. 79,57). Kolom mapel mengikuti mapel rombel ini di menu Mapel & TP. Rata-rata = rata-rata semua nilai yang terisi. ${ms.map(m => `<b>${esc(rkKode(m))}</b> = ${esc(m.nama)}`).join(' \u2022 ')}</p>`;
-    return `${head}<div class="card tr-card">${top}${tools}${set}${hint}${isi}</div>`;
+    const T = S._tr, badan = tab === 'rapor' ? ijTabRapor(T, ed) : tab === 'us' ? ijTabUS(T, ed) : tab === 'surat' ? ijTabSurat(T) : `${tools}${hint}${isi}`;
+    return `${head}<div class="card tr-card">${top}${set}${badan}</div>`;
   },
-  after() { trRow(null); }
+  after() { trRow(null); ijDirtyTxt(); }
+};
+
+/* ===================== PENGOLAHAN NILAI IJAZAH (tab Transkrip Ijazah) =====================
+   Mengikuti lembar kerja sekolah: NILAI RAPOR (rekap kelas V/1, V/2, VI/1, VI/2 -> N.Akhir), INPUT NILAI US (nilai ujian
+   sekolah -> nilai sekolah), KET LULUS (Surat Keterangan Lulus) dan KET BAIK (Surat Keterangan Berkelakuan Baik).
+   Nilai sekolah tiap mapel = bobot rapor x rata-rata rapor + bobot US x nilai US (bobot diatur sekolah, bawaan 50:50);
+   hasilnya disimpan sebagai nilai transkrip. Data: transkrip.nilai_rapor / nilai_us / status_lulus, sekolah.ijazah. */
+const IJ_SEM = [['V1', 'V/1'], ['V2', 'V/2'], ['VI1', 'VI/1'], ['VI2', 'VI/2']];
+const IJ_TAB = [['rapor', 'Nilai Rapor'], ['us', 'Nilai US & Kelulusan'], ['transkrip', 'Transkrip'], ['surat', 'Surat Keterangan']];
+function ijCfg() {
+  const o = (D.sekolah && D.sekolah.ijazah) || {}, br = Number(o.bobot_rapor), bu = Number(o.bobot_us);
+  const ok = Number.isFinite(br) && Number.isFinite(bu) && br >= 0 && bu >= 0 && br + bu === 100;
+  return { bobot_rapor: ok ? br : 50, bobot_us: ok ? bu : 50, tgl_pleno: o.tgl_pleno || '', no_skl: o.no_skl || '', no_skkb: o.no_skkb || '' };
+}
+const ijAvg = a => { const x = a.filter(v => v != null && !isNaN(v)).map(Number); return x.length ? x.reduce((p, q) => p + q, 0) / x.length : null; };
+const ijRataRapor = (nr, mid) => ijAvg(IJ_SEM.map(([k]) => ((nr || {})[k] || {})[mid]));
+/* Nilai sekolah: rata-rata berbobot dari komponen yang ada (rapor / US); komponen berbobot 0 diabaikan */
+function ijNS(nr, us, mid, c = ijCfg()) {
+  const ra = ijRataRapor(nr, mid), u = us && us[mid] != null && !isNaN(us[mid]) ? Number(us[mid]) : null;
+  let w = 0, s = 0;
+  if (ra != null && c.bobot_rapor > 0) { s += ra * c.bobot_rapor; w += c.bobot_rapor; }
+  if (u != null && c.bobot_us > 0) { s += u * c.bobot_us; w += c.bobot_us; }
+  return w ? trR2(s / w) : null;
+}
+const ijStatus = r => (r && r.status_lulus) || 'LULUS';
+const ijNo = (pola, i) => !pola ? '' : pola.includes('{no}') ? pola.replace(/\{no\}/g, String(i + 1).padStart(3, '0')) : pola;
+const ijDirtyN = () => $$('.ij-tb tr.an-dirty').length;
+function ijDirtyTxt() { const d = $('#ijDirty'), k = ijDirtyN(); if (d) { d.textContent = k ? `${k} murid belum disimpan` : 'Belum ada perubahan'; d.style.color = k ? 'var(--coral2)' : ''; } }
+
+/* ---------- Tab Nilai Rapor ---------- */
+function ijRpVal(tr) { const o = {}; IJ_SEM.forEach(([k]) => { o[k] = {}; }); tr.querySelectorAll('[data-sem][data-m]').forEach(i => { o[i.dataset.sem][i.dataset.m] = trNum(i.value); }); return o; }
+function ijRpRow(tr) {
+  if (tr) {
+    const v = ijRpVal(tr); tr.classList.toggle('an-dirty', JSON.stringify(v) !== tr.dataset.o);
+    tr.querySelectorAll('[data-sem][data-m]').forEach(i => i.classList.toggle('tr-bad', Number.isNaN(trNum(i.value))));
+    tr.querySelectorAll('.ij-na[data-m]').forEach(c => { const a = ijRataRapor(v, c.dataset.m); c.innerHTML = a == null ? '<span class="muted">-</span>' : trCetakN(a); });
+  }
+  ijDirtyTxt();
+}
+INP.ijRp = el => ijRpRow(el.closest('tr'));
+function ijTabRapor(T, ed) {
+  const dis = ed ? '' : 'disabled', ms = T.ms;
+  const rows = T.sis.map((s, i) => {
+    const nr = (T.by.get(s.id) || {}).nilai_rapor || {}, snap = {};
+    IJ_SEM.forEach(([k]) => { snap[k] = {}; ms.forEach(m => { const v = (nr[k] || {})[m.id]; snap[k][m.id] = v == null || isNaN(v) ? null : trR2(Number(v)); }); });
+    const semRow = ([k, l]) => `<div class="ij-sr"><span class="ij-sl">${l}</span>${ms.map(m => `<input class="nl-in" inputmode="decimal" data-in="ijRp" data-sem="${k}" data-m="${m.id}" value="${trFmt(snap[k][m.id])}" aria-label="${esc(m.nama)} ${l} ${esc(s.nama)}" title="${esc(m.nama)} ${l}" ${dis}>`).join('')}</div>`;
+    const na = `<div class="ij-sr ij-nar"><span class="ij-sl">N.Akhir</span>${ms.map(m => { const a = ijRataRapor(snap, m.id); return `<span class="ij-na" data-m="${m.id}">${a == null ? '<span class="muted">-</span>' : trCetakN(a)}</span>`; }).join('')}</div>`;
+    return `<tr data-sid="${s.id}" data-o="${esc(JSON.stringify(snap))}"><td class="c muted">${i + 1}</td><td class="nm tr-nm"><b>${esc(s.nama)}</b><small>NISN ${esc(s.nisn || '-')}</small></td><td class="ij-grid">${IJ_SEM.map(semRow).join('')}${na}</td></tr>`;
+  }).join('');
+  const kol = `<div class="ij-sr ij-hd"><span class="ij-sl">Semester</span>${ms.map(m => `<span title="${esc(m.nama)}">${esc(rkKode(m))}</span>`).join('')}</div>`;
+  const tools = ed ? `<div class="toolbar tr-tools"><button class="btn sm" data-act="ijRpApp">${ic('chart', 15)} Ambil Rapor Kelas VI dari Aplikasi</button><button class="btn sm" data-act="ijXlsx" data-k="rapor">${ic('dl', 15)} Unduh Templat Excel</button>
+    <label class="btn sm">${ic('ul', 15)} Impor Excel<input type="file" accept=".xlsx,.xls" data-ch="ijImpor" data-k="rapor" hidden></label><span class="sp"></span><span id="ijDirty" class="muted">Belum ada perubahan</span></div>` : '';
+  return `${tools}<p class="muted" style="margin:0 0 10px;font-size:12.5px">Rekap nilai rapor semester V/1, V/2, VI/1, VI/2. <b>N.Akhir</b> = rata-rata semester yang terisi (kosongkan semester yang tidak ada nilainya). Impor Excel menerima lembar <b>NILAI RAPOR</b> format sekolah (kolom NISN, NAMA, Nilai Rapor V/1\u2013VI/2, nama mapel).</p>
+    <div class="tbl-wrap"><table class="tbl ij-tb ij-rp" data-trtab="rapor" style="--ijn:${ms.length}"><thead><tr><th class="c">No</th><th>Nama Siswa</th><th>${kol}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- Tab Nilai US & Kelulusan ---------- */
+function ijUsVal(tr) { const n = {}; tr.querySelectorAll('[data-us]').forEach(i => { n[i.dataset.us] = trNum(i.value); }); return { n, st: (tr.querySelector('[data-f=status_lulus]') || {}).value || 'LULUS' }; }
+function ijUsRow(tr) {
+  if (tr) {
+    const v = ijUsVal(tr), T = S._tr, nr = ((T && T.by.get(tr.dataset.sid)) || {}).nilai_rapor || {}, c = ijCfg(), ns = [];
+    tr.classList.toggle('an-dirty', JSON.stringify(v) !== tr.dataset.o);
+    tr.querySelectorAll('[data-us]').forEach(i => { i.classList.toggle('tr-bad', Number.isNaN(trNum(i.value))); const x = ijNS(nr, v.n, i.dataset.us, c), o = i.parentElement.querySelector('.ij-ns'); if (x != null) ns.push(x); if (o) o.textContent = x == null ? '-' : trCetakN(x); });
+    const a = tr.querySelector('.tr-avg'); if (a) a.innerHTML = ns.length ? `<b>${trCetakN(ijAvg(ns))}</b>` : '<span class="muted">-</span>';
+    const st = tr.querySelector('[data-f=status_lulus]'); if (st) st.classList.toggle('tg', st.value !== 'LULUS');
+  }
+  ijDirtyTxt();
+}
+INP.ijUs = el => ijUsRow(el.closest('tr'));
+function ijTabUS(T, ed) {
+  const c = ijCfg(), dis = ed ? '' : 'disabled', adm = isAdm(), ms = T.ms;
+  const rows = T.sis.map((s, i) => {
+    const r = T.by.get(s.id) || {}, nr = r.nilai_rapor || {}, us = r.nilai_us || {}, snap = { n: {}, st: ijStatus(r) }, ns = [];
+    ms.forEach(m => { snap.n[m.id] = us[m.id] == null || isNaN(us[m.id]) ? null : trR2(Number(us[m.id])); });
+    const cells = ms.map(m => { const ra = ijRataRapor(nr, m.id), x = ijNS(nr, snap.n, m.id, c); if (x != null) ns.push(x);
+      return `<td class="c ij-us"><input class="nl-in" inputmode="decimal" data-in="ijUs" data-us="${m.id}" value="${trFmt(snap.n[m.id])}" aria-label="Nilai US ${esc(m.nama)} ${esc(s.nama)}" title="Nilai US ${esc(m.nama)}" ${dis}><small title="Rata-rata rapor">R ${ra == null ? '-' : trCetakN(ra)}</small><small class="ij-nsw" title="Nilai sekolah">NS <b class="ij-ns">${x == null ? '-' : trCetakN(x)}</b></small></td>`; }).join('');
+    return `<tr data-sid="${s.id}" data-o="${esc(JSON.stringify(snap))}"><td class="c muted">${i + 1}</td><td class="nm tr-nm"><b>${esc(s.nama)}</b><small>NISN ${esc(s.nisn || '-')} \u2022 ${s.jk === 'P' ? 'P' : 'L'}</small></td>${cells}
+      <td class="c tr-avg">${ns.length ? `<b>${trCetakN(ijAvg(ns))}</b>` : '<span class="muted">-</span>'}</td>
+      <td><select class="inp ij-st${snap.st !== 'LULUS' ? ' tg' : ''}" data-in="ijUs" data-f="status_lulus" aria-label="Keterangan ${esc(s.nama)}" ${dis}>${optHTML(['LULUS', 'TIDAK LULUS'].map(v => ({ v, l: v })), snap.st)}</select></td></tr>`;
+  }).join('');
+  const bobot = `<div class="ij-bobot"><b>Nilai Sekolah</b> = <label>Rapor <input class="inp" type="number" min="0" max="100" id="ijBR" value="${c.bobot_rapor}" ${adm ? '' : 'disabled'}>%</label> + <label>Ujian Sekolah <input class="inp" type="number" min="0" max="100" id="ijBU" value="${c.bobot_us}" ${adm ? '' : 'disabled'}>%</label>
+    ${adm ? `<button class="btn sm" data-act="ijBobot">${ic('ok', 14)} Simpan Bobot</button>` : '<span class="muted" style="font-size:12px">Diatur Operator Sekolah</span>'}${ed ? `<button class="btn sm" data-act="ijSaveUS" data-semua="1" title="Hitung ulang nilai sekolah semua murid dengan bobot saat ini lalu simpan">${ic('chart', 14)} Hitung Ulang & Simpan Semua</button>` : ''}<span class="muted" style="font-size:12px">Bila nilai pada Excel sekolah sudah berupa nilai akhir, isi Ujian Sekolah 100%.</span></div>`;
+  const tools = ed ? `<div class="toolbar tr-tools"><button class="btn sm" data-act="ijXlsx" data-k="us">${ic('dl', 15)} Unduh Templat Excel</button><label class="btn sm">${ic('ul', 15)} Impor Excel<input type="file" accept=".xlsx,.xls" data-ch="ijImpor" data-k="us" hidden></label><span class="sp"></span><span id="ijDirty" class="muted">Belum ada perubahan</span></div>` : '';
+  return `${bobot}${tools}<p class="muted" style="margin:0 0 10px;font-size:12.5px">Isi nilai ujian sekolah (US) tiap mapel. <b>R</b> = rata-rata rapor dari tab Nilai Rapor, <b>NS</b> = nilai sekolah. Saat disimpan, NS menjadi nilai di tab Transkrip dan Surat Keterangan Lulus. Impor Excel menerima lembar <b>INPUT NILAI US</b> format sekolah.</p>
+    <div class="tbl-wrap"><table class="tbl ij-tb ij-uS" data-trtab="us"><thead><tr><th class="c">No</th><th>Nama Peserta</th>${ms.map(m => `<th class="c" title="${esc(m.nama)}">${esc(rkKode(m))}</th>`).join('')}<th class="c">Rata-rata NS</th><th>Keterangan</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- Tab Surat Keterangan ---------- */
+function ijTabSurat(T) {
+  const c = ijCfg(), adm = isAdm();
+  const rows = T.sis.map((s, i) => { const r = T.by.get(s.id) || {}, st = ijStatus(r), nv = r.nilai || {}, rt = ijAvg(T.ms.map(m => nv[m.id]));
+    return `<tr><td class="c muted">${i + 1}</td><td class="nm"><b>${esc(s.nama)}</b></td><td>${esc(s.nisn || '-')}</td><td>${st === 'LULUS' ? '<span class="badge b-ok">LULUS</span>' : '<span class="badge b-bad">TIDAK LULUS</span>'}</td><td class="c">${rt == null ? '-' : trCetakN(rt)}</td>
+      <td class="c" style="white-space:nowrap"><button class="btn sm" data-act="ijCetak" data-k="skl" data-sid="${s.id}" ${st === 'LULUS' ? '' : 'disabled title="Hanya untuk murid LULUS"'}>${ic('print', 14)} SKL</button> <button class="btn sm" data-act="ijCetak" data-k="skkb" data-sid="${s.id}">${ic('print', 14)} SKKB</button></td></tr>`; }).join('');
+  const f = (k, l, t, ph) => `<label>${l}<input class="inp" ${t ? `type="${t}"` : ''} id="ij_${k}" value="${esc(c[k] || '')}" placeholder="${esc(ph || '')}" ${adm ? '' : 'disabled'}></label>`;
+  return `<div class="tr-setg ij-set">${f('tgl_pleno', 'Tanggal rapat pleno kelulusan', 'date')}${f('no_skl', 'Nomor Surat Keterangan Lulus', '', 'mis. T.400.3.11.1/077/SD.31/Tahun 2026')}${f('no_skkb', 'Nomor Surat Keterangan Berkelakuan Baik', '', 'mis. T.400.3.11.1/078/SD.31/Tahun 2026')}
+    <div style="display:flex;align-items:flex-end">${adm ? `<button class="btn sm" data-act="ijSuratSet">${ic('ok', 14)} Simpan Pengaturan Surat</button>` : '<span class="muted" style="font-size:12px">Diatur Operator Sekolah</span>'}</div></div>
+    <p class="muted" style="margin:6px 0 12px;font-size:12.5px">Tulis <b>{no}</b> di nomor surat agar tiap murid mendapat nomor urut (001, 002, \u2026); tanpa {no} semua murid memakai nomor yang sama. Nilai pada SKL diambil dari tab Transkrip. Tanggal surat = tanggal cetak di Pengaturan cetak.</p>
+    <div class="toolbar tr-tools"><button class="btn sm pri" data-act="ijCetak" data-k="skl" data-all="1">${ic('print', 15)} Cetak SKL Semua Murid Lulus</button><button class="btn sm pri" data-act="ijCetak" data-k="skkb" data-all="1">${ic('print', 15)} Cetak SKKB Semua Murid</button></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">No</th><th>Nama Siswa</th><th>NISN</th><th>Keterangan</th><th class="c">Rata-rata Nilai</th><th class="c">Cetak</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- Simpan ---------- */
+ACT.ijSaveRapor = async el => {
+  const T = S._tr; if (!T || !trBisa(T.kid)) return;
+  const trs = $$('.ij-rp tr.an-dirty'); if (!trs.length) { toast('Tidak ada perubahan'); return; }
+  const bad = $$('.ij-rp .tr-bad'); if (bad.length) { bad[0].focus(); toast('Nilai harus angka 0\u2013100 (mis. 82,75). Perbaiki kotak yang bergaris merah.', 'bad'); return; }
+  const rows = trs.map(tr => { const v = ijRpVal(tr), old = (T.by.get(tr.dataset.sid) || {}).nilai_rapor || {}, nr = {};
+    IJ_SEM.forEach(([k]) => { const o = { ...(old[k] || {}) }; T.ms.forEach(m => { if (v[k][m.id] == null) delete o[m.id]; else o[m.id] = v[k][m.id]; }); if (Object.keys(o).length) nr[k] = o; });
+    return { siswa_id: tr.dataset.sid, kelas_id: T.kid, nilai_rapor: nr }; });
+  el.disabled = true;
+  try { await dbUpsert('transkrip', rows, 'siswa_id'); toast(`Nilai rapor ${rows.length} murid tersimpan \u2014 lanjutkan di tab Nilai US & Kelulusan`); renderView(true); } catch (e) { toastErr(e); el.disabled = false; }
+};
+ACT.ijSaveUS = async el => {
+  const T = S._tr; if (!T || !trBisa(T.kid)) return;
+  const bad = $$('.ij-uS .tr-bad'); if (bad.length) { bad[0].focus(); toast('Nilai harus angka 0\u2013100 (mis. 90 atau 86,5). Perbaiki kotak yang bergaris merah.', 'bad'); return; }
+  const semua = el.dataset.semua === '1', trs = $$('.ij-uS tr[data-sid]').filter(tr => semua || tr.classList.contains('an-dirty'));
+  if (!trs.length) { toast('Tidak ada perubahan'); return; }
+  const c = ijCfg();
+  const rows = trs.map(tr => { const v = ijUsVal(tr), r = T.by.get(tr.dataset.sid) || {}, us = { ...(r.nilai_us || {}) }, nilai = { ...(r.nilai || {}) };
+    T.ms.forEach(m => { if (v.n[m.id] == null) delete us[m.id]; else us[m.id] = v.n[m.id]; const x = ijNS(r.nilai_rapor || {}, us, m.id, c); if (x != null) nilai[m.id] = x; });
+    return { siswa_id: tr.dataset.sid, kelas_id: T.kid, nilai_us: us, status_lulus: v.st, nilai }; });
+  el.disabled = true;
+  try { await dbUpsert('transkrip', rows, 'siswa_id'); toast(`Nilai US & kelulusan ${rows.length} murid tersimpan; nilai sekolah dikirim ke Transkrip`); renderView(true); } catch (e) { toastErr(e); el.disabled = false; }
+};
+ACT.ijBobot = async () => {
+  if (!adminOnly()) return;
+  const br = Math.round(Number($('#ijBR').value)), bu = Math.round(Number($('#ijBU').value));
+  if (!Number.isFinite(br) || !Number.isFinite(bu) || br < 0 || bu < 0 || br + bu !== 100) { toast('Bobot rapor + bobot ujian sekolah harus berjumlah 100%', 'bad'); return; }
+  try { await dbUpdate('sekolah', D.sekolah.id, { ijazah: { ...((D.sekolah || {}).ijazah || {}), bobot_rapor: br, bobot_us: bu } }); await reload('sekolah'); toast(`Bobot nilai sekolah: rapor ${br}% + ujian sekolah ${bu}%. Klik Simpan Nilai US agar nilai transkrip ikut dihitung ulang.`); renderView(true); } catch (e) { toastErr(e); }
+};
+ACT.ijSuratSet = async () => {
+  if (!adminOnly()) return;
+  const g = k => ($(`#ij_${k}`) || {}).value || '';
+  try { await dbUpdate('sekolah', D.sekolah.id, { ijazah: { ...((D.sekolah || {}).ijazah || {}), tgl_pleno: g('tgl_pleno'), no_skl: g('no_skl').trim(), no_skkb: g('no_skkb').trim() } }); await reload('sekolah'); toast('Pengaturan surat tersimpan'); renderView(true); } catch (e) { toastErr(e); }
+};
+
+/* ---------- Ambil rapor kelas VI (semester Ganjil = VI/1, Genap = VI/2) dari Buku Nilai ---------- */
+ACT.ijRpApp = async el => {
+  const T = S._tr; if (!T || !trBisa(T.kid)) return;
+  const ta = taAktif(); if (!ta) { toast('Tahun ajaran belum diatur', 'bad'); return; }
+  const sem = D.tahun_ajaran.filter(x => x.tahun === ta.tahun);
+  el.disabled = true; let n = 0;
+  try {
+    for (const x of sem) {
+      const kunci = x.semester === 'Genap' ? 'VI2' : 'VI1'; TA_PAKSA = x;
+      try {
+        const R = rkHitung(await rpSemuaData(T.kid), T.kid);
+        R.rows.forEach(r => { const tr = $(`.ij-rp tr[data-sid="${r.s.id}"]`); if (!tr) return;
+          r.v.forEach((v, i) => { if (v == null) return; const inp = tr.querySelector(`[data-sem="${kunci}"][data-m="${R.res[i].m.id}"]`); if (inp && !inp.value.trim()) { inp.value = trFmt(v); n++; } }); ijRpRow(tr); });
+      } finally { TA_PAKSA = null; }
+    }
+    toast(n ? `${n} nilai rapor kelas VI diisi dari Buku Nilai \u2014 periksa lalu klik Simpan Nilai Rapor` : 'Tidak ada nilai rapor kelas VI baru di Buku Nilai (kotak yang sudah terisi tidak diubah)');
+  } catch (e) { toastErr(e); }
+  el.disabled = false;
+};
+
+/* ---------- Templat & impor Excel (format lembar sekolah) ---------- */
+/* Kata kunci kolom mapel: kode/nama aplikasi + singkatan di Excel sekolah (Pend. Agama, PPcs, B.Indo, Mate matika, SBdP, B.Ing, Mulok) */
+function ijKunci(m) {
+  const n = String(m.nama || ''), k = new Set([trNorm(rkKode(m)), trNorm(m.kode), trNorm(n)]);
+  const add = (re, a) => { if (re.test(n) || re.test(m.kode || '')) a.forEach(x => k.add(x)); };
+  add(/agama|budi pekerti|^pai/i, ['agama', 'pendagama', 'pai', 'pabp', 'paibp', 'pendidikanagama']);
+  add(/pancasila|kewarganegaraan|^pkn/i, ['ppcs', 'pkn', 'ppkn', 'pancasila', 'pendidikanpancasila']);
+  add(/bahasa indonesia|^bin/i, ['bindo', 'bin', 'bindonesia', 'bahasaindonesia']);
+  add(/matematika|^mtk/i, ['matematika', 'mtk', 'mat']);
+  add(/ipas|alam dan sosial/i, ['ipas']);
+  add(/jasmani|olahraga|pjok|^pjk/i, ['pjok', 'pjk', 'penjas', 'penjaskes']);
+  add(/seni|^sbd/i, ['sbdp', 'sbd', 'seni', 'senibudaya', 'sbk']);
+  add(/inggris|^big/i, ['bing', 'big', 'binggris', 'bahasainggris']);
+  if (trMulok(m) || /muatan lokal|qur|btq|^mlk/i.test(n + ' ' + (m.kode || ''))) ['mulok', 'btq', 'muatanlokal', 'bacatulisalquran', 'bacatulisalqur'].forEach(x => k.add(x));
+  k.delete(''); return k;
+}
+function ijKolomMapel(rows, ms) {   // kolom pertama yang cocok untuk tiap mapel, dicari di beberapa baris judul
+  const out = new Map();
+  ms.forEach(m => { const K = ijKunci(m); for (const r of rows) { const c = (r || []).findIndex(v => { const t = trNorm(v); return t && (K.has(t) || (K.has('agama') && t.includes('agama'))); }); if (c >= 0) { out.set(m.id, c); break; } } });
+  return out;
+}
+const ijSemDari = v => { const t = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return t === 'V/1' ? 'V1' : t === 'V/2' ? 'V2' : t === 'VI/1' ? 'VI1' : t === 'VI/2' ? 'VI2' : null; };
+ACT.ijXlsx = async el => {
+  const T = S._tr; if (!T) return; el.disabled = true;
+  try {
+    const X = await loadXLSX(), s = D.sekolah || {}, ta = taAktif(), ms = T.ms, k = el.dataset.k;
+    let aoa, nama;
+    if (k === 'rapor') {
+      aoa = [['REKAPITULASI NILAI RAPOR'], [`TAHUN PELAJARAN ${(ta && ta.tahun) || ''}`], [], ['NO', 'NISN', 'NAMA', 'Nilai Rapor', ...ms.map(rkKode)]];
+      $$('.ij-rp tr[data-sid]').forEach((tr, i) => { const x = SW(tr.dataset.sid) || {}, v = ijRpVal(tr); IJ_SEM.forEach(([kk, l], j) => aoa.push([j ? '' : i + 1, j ? '' : (x.nisn || ''), j ? '' : (x.nama || ''), l, ...ms.map(m => v[kk][m.id] == null || isNaN(v[kk][m.id]) ? '' : v[kk][m.id])])); });
+      nama = 'nilai-rapor';
+    } else {
+      aoa = [['DAFTAR NILAI UJIAN SEKOLAH'], [`Sekolah: ${s.nama_sekolah || ''}`], [], ['NO.', 'NISN', 'NAMA PESERTA', 'L/P', ...ms.map(rkKode)]];
+      $$('.ij-uS tr[data-sid]').forEach((tr, i) => { const x = SW(tr.dataset.sid) || {}, v = ijUsVal(tr); aoa.push([i + 1, x.nisn || '', x.nama || '', x.jk === 'P' ? 'P' : 'L', ...ms.map(m => v.n[m.id] == null || isNaN(v.n[m.id]) ? '' : v.n[m.id])]); });
+      nama = 'nilai-us';
+    }
+    aoa.push([], ['Kode', 'Mata Pelajaran'], ...ms.map(m => [rkKode(m), m.nama]));
+    const ws = X.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 5 }, { wch: 13 }, { wch: 28 }, { wch: 10 }, ...ms.map(() => ({ wch: 8 }))];
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, k === 'rapor' ? 'NILAI RAPOR' : 'INPUT NILAI US');
+    X.writeFile(wb, `${nama}-${K(T.kid)?.nama || 'kelas6'}-${s.npsn || ''}.xlsx`.replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, '-'));
+  } catch (e) { toastErr(e); }
+  el.disabled = false;
+};
+CH.ijImpor = async el => {
+  const T = S._tr, file = el.files && el.files[0], k = el.dataset.k; el.value = ''; if (!T || !file || !trBisa(T.kid)) return;
+  try {
+    const X = await loadXLSX(), wb = X.read(await file.arrayBuffer(), { type: 'array' });
+    const pilih = re => wb.SheetNames.find(n => re.test(n)) || wb.SheetNames[0];
+    const mx = X.utils.sheet_to_json(wb.Sheets[k === 'rapor' ? pilih(/rapor/i) : pilih(/\bus\b|ujian/i)], { header: 1, raw: true, defval: '' });
+    const hi = mx.findIndex(r => r.some(c => /^nama/i.test(String(c).trim())) && r.some(c => /nis/i.test(String(c))));
+    if (hi < 0) throw new Error('Baris judul kolom (NISN, NAMA) tidak ditemukan. Pakai lembar format sekolah atau Unduh Templat Excel.');
+    const H = mx[hi].map(c => String(c).trim()), col = re => H.findIndex(c => re.test(c));
+    const cNisn = col(/^nisn$|nis\.?\s*nas/i), cNis = col(/^nis$/i), cNama = col(/^nama/i), kol = ijKolomMapel([mx[hi], mx[hi + 1]], T.ms);
+    if (!kol.size) throw new Error('Kolom mata pelajaran tidak dikenali. Judul kolom memakai kode mapel aplikasi atau singkatan seperti Pend. Agama, PPcs, B.Indo, Matematika, IPAS, PJOK, SBdP, B.Ing, Mulok.');
+    const low = x => String(x ?? '').trim().replace(/^'/, '').toLowerCase(), trBy = new Map($$(`.ij-${k === 'rapor' ? 'rp' : 'uS'} tr[data-sid]`).map(tr => [tr.dataset.sid, tr]));
+    const cari = (nisn, nama) => (nisn && T.sis.find(x => low(x.nisn) === nisn || low(x.nis) === nisn)) || (nama && T.sis.find(x => low(x.nama) === nama));
+    let isi = new Set(), nil = 0, salah = 0, cur = null; const takCocok = [];
+    const tulis = (inp, v) => { if (!inp || v === '' || v == null) return; const n = trNum(typeof v === 'number' ? String(v) : v); if (Number.isNaN(n)) { salah++; inp.value = String(v); } else { inp.value = trFmt(n); nil++; } };
+    for (const r of mx.slice(hi + 1)) {
+      const nisn = cNisn >= 0 ? low(r[cNisn]) : cNis >= 0 ? low(r[cNis]) : '', nama = cNama >= 0 ? low(r[cNama]) : '';
+      if (/^(nilai tertinggi|nilai terendah|rata-?rata|kode|keterangan)/i.test(String(r[1] || r[0] || '').trim())) break;
+      if (nisn || nama) { const s = cari(nisn, nama); cur = s ? trBy.get(s.id) : null; if (!cur) takCocok.push(String(r[cNama] || r[cNisn] || '?')); }
+      if (!cur) continue;
+      if (k === 'rapor') { const sem = r.map(ijSemDari).find(Boolean); if (!sem) continue; kol.forEach((c, mid) => tulis(cur.querySelector(`[data-sem="${sem}"][data-m="${mid}"]`), r[c])); ijRpRow(cur); }
+      else { if (!(nisn || nama)) continue; kol.forEach((c, mid) => tulis(cur.querySelector(`[data-us="${mid}"]`), r[c])); ijUsRow(cur); }
+      isi.add(cur.dataset.sid);
+    }
+    openModal(`${ic('ul', 20)} Hasil Impor Excel`, `<p><b>${isi.size} murid</b> diisi dari <i>${esc(file.name)}</i> (${nil} nilai; ${kol.size} dari ${T.ms.length} kolom mapel dikenali: ${esc(T.ms.filter(m => kol.has(m.id)).map(rkKode).join(', '))}).</p>
+      ${kol.size < T.ms.length ? `<p style="margin-top:8px">Tidak ditemukan di Excel: ${esc(T.ms.filter(m => !kol.has(m.id)).map(m => m.nama).join(', '))}.</p>` : ''}
+      ${takCocok.length ? `<p style="margin-top:8px;color:var(--coral2)">Tidak cocok dengan murid rombel ini: ${esc([...new Set(takCocok)].slice(0, 8).join(', '))}${takCocok.length > 8 ? ', \u2026' : ''}</p>` : ''}
+      ${salah ? `<p style="margin-top:8px;color:var(--coral2)">${salah} isian bukan angka 0\u2013100 \u2014 kotaknya bergaris merah.</p>` : ''}
+      <p class="muted" style="margin-top:8px">Data belum tersimpan. Periksa tabel, lalu klik <b>${k === 'rapor' ? 'Simpan Nilai Rapor' : 'Simpan Nilai US'}</b>.</p>
+      <div class="m-f" style="padding:14px 0 6px"><span class="sp"></span><button class="btn pri" data-act="closeModal">Mengerti</button></div>`);
+  } catch (e) { toastErr(e); }
+};
+
+/* ---------- Cetak ---------- */
+async function ijPrint(title, css, body, landscape) {
+  const cfg = trSet(), [W, H] = cfg.kertas === 'F4' ? [215, 330] : [210, 297], size = landscape ? `${H}mm ${W}mm` : `${W}mm ${H}mm`;
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  const d = f.contentWindow.document; d.open();
+  d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:${size};margin:${landscape ? '10mm 10mm' : '0'}}html,body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Arial,Helvetica,sans-serif;color:#000}${css}</style></head><body>${body}</body></html>`);
+  d.close();
+  await Promise.race([Promise.all([...d.images].map(im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; }))), new Promise(r => setTimeout(r, 4000))]);
+  await new Promise(r => setTimeout(r, 200));
+  try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toastErr(e); }
+  setTimeout(() => f.remove(), 2000);
+}
+const IJ_TT = (sek, cfg, img, jab) => `<div class="ij-tt">${tempatTgl(esc(trTglPanjang(cfg.tgl)), sek)}<br>${jab}<div class="ru">${cfg.ttd && img.stempel ? `<img class="st" src="${img.stempel}" alt="">` : ''}${cfg.ttd && img.ttd_kepsek ? `<img class="tt" src="${img.ttd_kepsek}" alt="">` : ''}</div><b><u>${esc(sek.kepala_sekolah || '..............................')}</u></b><br>NIP. ${esc(sek.nip_kepsek || '-')}</div>`;
+const IJ_TT_CSS = `.ij-tt{margin:7mm 0 0 auto;width:72mm;line-height:1.45;font-size:10pt;break-inside:avoid}.ij-tt .ru{height:20mm;position:relative}.ij-tt .ru img{position:absolute;max-height:20mm}.ij-tt .ru .tt{left:6mm;top:0;max-width:44mm}.ij-tt .ru .st{left:-10mm;top:-2mm;max-height:24mm;opacity:.9}`;
+const ijKop = (P) => `<div class="tr-kop"><div>${P.img.logo_pemda ? `<img src="${P.img.logo_pemda}" alt="">` : ''}</div><div class="tr-kt">${P.cfg.kop1 ? `<div class="k1">${esc(P.cfg.kop1)}</div>` : ''}${P.cfg.kop2 ? `<div class="k2">${esc(P.cfg.kop2)}</div>` : ''}<div class="k3">${esc(String(P.sek.nama_sekolah || 'SEKOLAH').toUpperCase())}</div>${trAlamat(P.sek) ? `<div class="k4">${esc(trAlamat(P.sek))}</div>` : ''}</div><div></div></div><div class="tr-garis"></div>`;
+const ijKab = sek => { const k = String(sek.kabupaten || '').trim(); return k ? (/^(kab|kota)/i.test(k) ? k.replace(/^kab\.?\s*/i, 'Kabupaten ') : `Kabupaten ${k}`) : 'Kabupaten Majene'; };
+const ijKec = sek => { const k = String(sek.kecamatan || '').trim(); return k ? k.replace(/^kec\.?\s*/i, 'Kecamatan ') : ''; };
+function ijIdentitas(s) {
+  return [['Nama', `<b>${esc(s.nama)}</b>`], ['Tempat Tanggal Lahir', esc([s.tempat_lahir, trTglPanjang(s.tgl_lahir, false)].filter(Boolean).join(', ') || '-')], ['Nomor Induk Siswa', esc(s.nis || '-')], ['Nomor Induk Siswa Nasional', esc(s.nisn || '-')]];
+}
+function ijTabelNilai(T, nv) {
+  const ada = m => nv[m.id] != null && !isNaN(nv[m.id]), w = T.ms.filter(m => mKlp(m) === 'wajib'), pl = T.ms.filter(m => mKlp(m) === 'pilihan' && !trMulok(m) && ada(m)), ml = T.ms.filter(m => trMulok(m) && ada(m));
+  let no = 0; const v = [], b = [];
+  const row = (m, sub) => { const x = ada(m) ? Number(nv[m.id]) : null; if (x != null) v.push(x); return `<tr><td class="n">${sub ? '' : ++no}</td><td${sub ? ' class="s"' : ''}>${sub ? sub + '. ' : ''}${esc(m.nama)}</td><td class="v">${x == null ? '-' : trCetakN(x)}</td></tr>`; };
+  if (w.length) { b.push('<tr class="g"><td colspan="3">Mata Pelajaran Wajib</td></tr>'); w.forEach(m => b.push(row(m))); }
+  if (pl.length || ml.length) { b.push('<tr class="g"><td colspan="3">Mata Pelajaran Pilihan</td></tr>'); pl.forEach(m => b.push(row(m))); if (ml.length) { b.push(`<tr><td class="n">${++no}</td><td>Muatan Lokal</td><td class="v"></td></tr>`); ml.forEach((m, i) => b.push(row(m, 'abcdefghij'[i] || i + 1))); } }
+  const rt = v.length ? v.reduce((a, c) => a + c, 0) / v.length : null;
+  return `<table class="tr-tb"><thead><tr><th style="width:11mm">No</th><th>Mata Pelajaran</th><th style="width:30mm">Nilai</th></tr></thead><tbody>${b.join('')}<tr class="ra"><td colspan="2">Rata-Rata</td><td>${rt == null ? '-' : trCetakN(rt)}</td></tr></tbody></table>`;
+}
+ACT.ijCetak = async el => {
+  const T = S._tr; if (!T) return; const k = el.dataset.k;
+  if ($$('.ij-tb tr.an-dirty').length) toast('Ada perubahan yang belum disimpan \u2014 dicetak sesuai isian di layar');
+  el.disabled = true;
+  try {
+    const cfg = trSet(), ic2 = ijCfg(), sek = D.sekolah || {}, ta = taAktif();
+    const img = await berkasLoad(['logo_pemda', 'logo_kementerian', ...(cfg.ttd ? ['ttd_kepsek', 'stempel'] : [])]).catch(() => ({}));
+    const P = { cfg, sek, img }, head = `${TR_CSS}${IJ_TT_CSS}`;
+    if (k === 'rapor') {
+      const ms = T.ms, rows = $$('.ij-rp tr[data-sid]').map((tr, i) => { const s = SW(tr.dataset.sid) || {}, v = ijRpVal(tr), st = ijStatus(T.by.get(s.id));
+        return IJ_SEM.map(([kk, l], j) => `<tr>${j ? '' : `<td rowspan="5" class="c">${i + 1}</td><td rowspan="5" class="c">${esc(s.nisn || '')}</td><td rowspan="5">${esc(s.nama || '')}</td>`}<td class="c">${l}</td>${ms.map(m => `<td class="c">${v[kk][m.id] == null || isNaN(v[kk][m.id]) ? '' : trFmt(v[kk][m.id])}</td>`).join('')}${j ? '' : `<td rowspan="5" class="c"><b>${st}</b></td>`}</tr>`).join('')
+          + `<tr class="na"><td class="c">N.Akhir</td>${ms.map(m => { const a = ijRataRapor(v, m.id); return `<td class="c">${a == null ? '' : trCetakN(a)}</td>`; }).join('')}</tr>`; }).join('');
+      const css = `${head}.rk{width:100%;border-collapse:collapse;font-size:8.5pt}.rk th,.rk td{border:.7px solid #000;padding:1mm 1.2mm}.rk th{background:#F2F2F2}.rk tr.na td{font-weight:bold;background:#F7F7F7}.rk .c{text-align:center}.rk tbody tr{break-inside:avoid}h1{font-size:13pt;text-align:center;margin:0}h2{font-size:10.5pt;text-align:center;margin:1mm 0 4mm}`;
+      await ijPrint(`Rekapitulasi Nilai Rapor ${kelasLabel(T.kid)}`, css, `<h1>REKAPITULASI NILAI RAPOR</h1><h2>TAHUN PELAJARAN ${esc((ta && ta.tahun) || '')} \u2022 ${esc(String(sek.nama_sekolah || '').toUpperCase())}</h2>
+        <table class="rk"><thead><tr><th rowspan="2">NO</th><th rowspan="2">NISN</th><th rowspan="2">NAMA</th><th rowspan="2">Nilai Rapor</th><th colspan="${ms.length}">Nilai Mata Pelajaran</th><th rowspan="2">Ket (Lulus/ Tidak Lulus)</th></tr><tr>${ms.map(m => `<th>${esc(rkKode(m))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+        ${IJ_TT(sek, cfg, img, 'Kepala Sekolah')}`, true);
+    } else if (k === 'us') {
+      const ms = T.ms, data = $$('.ij-uS tr[data-sid]').map(tr => { const s = SW(tr.dataset.sid) || {}, v = ijUsVal(tr), nr = (T.by.get(s.id) || {}).nilai_rapor || {}; return { s, us: ms.map(m => v.n[m.id]), ns: ms.map(m => ijNS(nr, v.n, m.id, ic2)) }; });
+      const kolA = (arr, i) => arr.map(x => x[i]).filter(v => v != null && !isNaN(v));
+      const stat = (lbl, fn) => `<tr class="st"><td colspan="4">${lbl}</td>${ms.map((m, i) => { const a = kolA(data.map(d => d.us), i); return `<td>${a.length ? trCetakN(fn(a)) : ''}</td>`; }).join('')}${ms.map((m, i) => { const a = kolA(data.map(d => d.ns), i); return `<td>${a.length ? trCetakN(fn(a)) : ''}</td>`; }).join('')}<td>${(() => { const a = data.map(d => ijAvg(d.ns)).filter(v => v != null); return a.length ? trCetakN(fn(a)) : ''; })()}</td></tr>`;
+      const mx = a => Math.max(...a), mn = a => Math.min(...a), av = a => a.reduce((p, q) => p + q, 0) / a.length;
+      const rows = data.map((d, i) => `<tr><td class="c">${i + 1}</td><td class="c">${esc(d.s.nisn || '')}</td><td>${esc(d.s.nama || '')}</td><td class="c">${d.s.jk === 'P' ? 'P' : 'L'}</td>${d.us.map(v => `<td class="c">${v == null || isNaN(v) ? '' : trCetakN(v)}</td>`).join('')}${d.ns.map(v => `<td class="c ns">${v == null ? '' : trCetakN(v)}</td>`).join('')}<td class="c"><b>${(() => { const a = ijAvg(d.ns); return a == null ? '' : trCetakN(a); })()}</b></td></tr>`).join('');
+      const ket = ms.map((m, i) => { const a = kolA(data.map(d => d.ns), i); return `<tr><td>${i + 1}</td><td>${esc(m.nama)} (${esc(rkKode(m))})</td><td>${a.length ? trCetakN(av(a)) : '-'}</td></tr>`; }).join('');
+      const css = `${head}.us{width:100%;border-collapse:collapse;font-size:8pt}.us th,.us td{border:.7px solid #000;padding:1mm 1mm}.us th{background:#F2F2F2}.us .c{text-align:center}.us td.ns{background:#FAFAF0}.us tr.st td{font-weight:bold;text-align:center}.us tr.st td:first-child{text-align:left}.us tbody tr{break-inside:avoid}
+        h1{font-size:13pt;text-align:center;margin:0 0 3mm}.idn td{padding:.3mm 2mm .3mm 0;font-size:10pt}.ket{border-collapse:collapse;font-size:9pt;margin-top:4mm}.ket td{padding:.4mm 3mm .4mm 0}.bwh{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;break-inside:avoid}`;
+      await ijPrint(`Daftar Nilai Ujian Sekolah ${kelasLabel(T.kid)}`, css, `<h1>DAFTAR NILAI UJIAN SEKOLAH TAHUN PELAJARAN ${esc((ta && ta.tahun) || '')}</h1>
+        <table class="idn"><tr><td>Propinsi</td><td>: ${esc(String(sek.provinsi || 'Sulawesi Barat').replace(/^(prov(insi)?\.?\s*)/i, ''))}</td></tr><tr><td>Kabupaten</td><td>: ${esc(ijKab(sek).replace(/^Kabupaten\s*/i, ''))}</td></tr><tr><td>Sekolah</td><td>: ${esc(sek.nama_sekolah || '-')}</td></tr></table>
+        <table class="us" style="margin-top:3mm"><thead><tr><th rowspan="2">NO.</th><th rowspan="2">NISN</th><th rowspan="2">NAMA PESERTA</th><th rowspan="2">L/P</th><th colspan="${ms.length}">Nilai Ujian Sekolah</th><th colspan="${ms.length}">Nilai Sekolah (Rapor ${ic2.bobot_rapor}% + US ${ic2.bobot_us}%)</th><th rowspan="2">Rata-Rata</th></tr>
+        <tr>${ms.map(m => `<th>${esc(rkKode(m))}</th>`).join('')}${ms.map((m, i) => `<th>${i + 1}</th>`).join('')}</tr></thead><tbody>${rows}${stat('Nilai Tertinggi', mx)}${stat('Nilai Terendah', mn)}${stat('Rata-Rata', av)}</tbody></table>
+        <div class="bwh"><table class="ket"><tr><td colspan="3"><b>Keterangan (rata-rata nilai sekolah):</b></td></tr>${ket}<tr><td></td><td><b>Rata-Rata</b></td><td><b>${(() => { const a = data.map(d => ijAvg(d.ns)).filter(v => v != null); return a.length ? trCetakN(av(a)) : '-'; })()}</b></td></tr></table>${IJ_TT(sek, cfg, img, 'Kepala Sekolah')}</div>`, true);
+    } else {
+      const all = el.dataset.all === '1', trs = T.sis.filter(s => all ? (k === 'skkb' || ijStatus(T.by.get(s.id)) === 'LULUS') : s.id === el.dataset.sid);
+      if (!trs.length) { toast(k === 'skl' ? 'Belum ada murid berstatus LULUS' : 'Tidak ada murid', 'bad'); el.disabled = false; return; }
+      const urut = new Map(T.sis.map((s, i) => [s.id, i]));
+      const pages = trs.map(s => {
+        const r = T.by.get(s.id) || {}, no = ijNo(k === 'skl' ? ic2.no_skl : ic2.no_skkb, urut.get(s.id)), idn = ijIdentitas(s).map(([l, x]) => `<tr><td>${l}</td><td>:</td><td>${x}</td></tr>`).join('');
+        const pembuka = `${esc(sek.nama_sekolah || 'Sekolah')}${ijKec(sek) ? `, ${esc(ijKec(sek))}` : ''}, ${esc(ijKab(sek))}`;
+        const isi = k === 'skl'
+          ? `<div class="jd"><b>SURAT KETERANGAN LULUS</b><div>Nomor : ${esc(no || '..............................')}</div></div>
+            <p>Yang bertanda tangan di bawah ini adalah Kepala ${pembuka}, berdasarkan:</p>
+            <ol class="dsr"><li>Laporan kemajuan belajar yang mencerminkan pencapaian Peserta Didik pada semua mata pelajaran dan ekstrakurikuler serta prestasi lain pada kelas V dan kelas VI atau bentuk lain yang sederajat</li><li>Rapat Pleno Dewan Pendidik tentang kelulusan pada tanggal ${esc(ic2.tgl_pleno ? trTglPanjang(ic2.tgl_pleno) : '..............................')}</li></ol>
+            <p>Menerangkan bahwa:</p><table class="idn">${idn}<tr><td>Dinyatakan</td><td>:</td><td><b>${ijStatus(r)}</b></td></tr></table>
+            <p>Dengan nilai sebagai berikut:</p><div class="tr-isi">${img.logo_kementerian ? `<img class="tr-wm" src="${img.logo_kementerian}" alt="">` : ''}${ijTabelNilai(T, r.nilai || {})}</div>`
+          : `<div class="jd"><b>SURAT KETERANGAN BERKELAKUAN BAIK</b><div>Nomor : ${esc(no || '..............................')}</div></div>
+            <p>Kepala ${pembuka}, dengan ini menerangkan bahwa:</p><table class="idn">${idn}</table>
+            <p>Benar yang tersebut di atas, selama dalam asuhan kami di ${esc(sek.nama_sekolah || 'sekolah ini')}:</p>
+            <ol class="kb" type="a"><li>Berkelakuan Baik</li><li>Berakhlak / Berbudi Luhur</li><li>Tidak pernah terlibat dalam kenakalan remaja / Narkoba</li></ol>
+            <p>Demikian surat keterangan ini diberikan untuk digunakan seperlunya.</p>`;
+        return `<div class="trp ijs">${ijKop(P)}${isi}${IJ_TT(sek, cfg, img, 'Kepala,')}</div>`;
+      }).join('');
+      const [W, H] = cfg.kertas === 'F4' ? [215, 330] : [210, 297];
+      const css = `${head}.trp{width:${W}mm;height:${H - 0.4}mm;break-after:page;page-break-after:always}.trp:last-child{break-after:auto;page-break-after:auto}.ijs{font-size:10.5pt;line-height:1.45}.ijs p{margin:2.5mm 0}
+        .ijs .jd{text-align:center;margin:1mm 0 5mm}.ijs .jd b{font-size:12pt;text-decoration:underline}.ijs .jd div{font-size:10pt;margin-top:.8mm}.ijs .idn{border-collapse:collapse;margin:1mm 0 2mm 8mm;font-size:10.5pt}.ijs .idn td{padding:.4mm 2mm .4mm 0;vertical-align:top;font-size:10.5pt}.ijs .idn td:first-child{width:60mm}
+        .ijs ol.dsr{margin:1mm 0 2mm;padding-left:8mm}.ijs ol.dsr li{margin-bottom:1mm}.ijs ol.kb{margin:2mm 0 3mm 4mm}.ijs .tr-tb{font-size:9.5pt}`;
+      await ijPrint(`${k === 'skl' ? 'Surat Keterangan Lulus' : 'Surat Keterangan Berkelakuan Baik'} ${kelasLabel(T.kid)}${trs.length === 1 ? ' - ' + trs[0].nama : ''}`, css, pages, false);
+    }
+  } catch (e) { toastErr(e); }
+  el.disabled = false;
+};
+ACT.trTab = async el => {
+  if ((trDirtyN() || ijDirtyN()) && !await confirmBox('Ada perubahan yang belum disimpan. Pindah tab dan buang perubahan itu?', 'Pindah', { icon: 'alert' })) return;
+  S.tr.tab = el.dataset.v; renderView(true);
 };
 
 CH.trKelas = async el => {
-  if (trDirtyN() && !await confirmBox('Ada perubahan transkrip yang belum disimpan. Pindah rombel dan buang perubahan itu?', 'Pindah', { icon: 'alert' })) { el.value = S.tr.kelas; return; }
+  if ((trDirtyN() || ijDirtyN()) && !await confirmBox('Ada perubahan transkrip yang belum disimpan. Pindah rombel dan buang perubahan itu?', 'Pindah', { icon: 'alert' })) { el.value = S.tr.kelas; return; }
   S.tr.kelas = el.value; renderView(true);
 };
 CH.trAng = async el => {
-  if (trDirtyN() && !await confirmBox('Ada perubahan transkrip yang belum disimpan. Pindah daftar dan buang perubahan itu?', 'Pindah', { icon: 'alert' })) { el.value = S.tr.ang || ''; return; }
+  if ((trDirtyN() || ijDirtyN()) && !await confirmBox('Ada perubahan transkrip yang belum disimpan. Pindah daftar dan buang perubahan itu?', 'Pindah', { icon: 'alert' })) { el.value = S.tr.ang || ''; return; }
   S.tr.ang = el.value; renderView(true);
 };
 CH.trCfg = el => {
