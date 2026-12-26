@@ -3042,9 +3042,9 @@ function abDoc(Dt) {
   <div>${tempatTgl(abTglLong(today()), s)}<br>${jab}<i></i><b><u>${esc(gt.nama || '..............')}</u></b><br>NIP. ${esc(gt.nip || '-')}</div></div></div>`;
 }
 async function abRekap() {
-  const r = S.ab.rk;
+  const r = S.ab.rk; S._abRk = null;
   if (!r.kelas) return empty('check', isAdmin() ? 'Belum ada kelas' : 'Belum ada kelas untuk Anda', isAdmin() ? 'Tambahkan kelas di menu Data Kelas.' : 'Admin menetapkan mapel & kelas Anda di menu Mapel & TP.');
-  const Dt = await abRekapData(); S._rk = Dt;
+  const Dt = await abRekapData(); S._abRk = Dt;
   if (!Dt) return empty('check', 'Belum ada sumber absensi', 'Pilih absensi harian atau mapel.');
   if (!Dt.data.length) return empty('check', 'Belum ada data absensi', `Tidak ada absensi pada ${abBlnNama(r.bulan)} untuk kelas/sumber ini.`);
   return `<div class="counts"><span class="cnt">${Dt.sekolah.length} hari sekolah</span><span class="cnt">${Dt.N} siswa (L ${Dt.L} \u2022 P ${Dt.P})</span><span class="cnt"><i class="S">S</i>Sakit ${Dt.tot.S}</span><span class="cnt"><i class="I">I</i>Izin ${Dt.tot.I}</span><span class="cnt"><i class="A">A</i>Alpa ${Dt.tot.A}</span><span class="cnt">Kehadiran ${Math.round(100 - Dt.pJ)}%</span></div>
@@ -3057,19 +3057,20 @@ PAGES.absensi = {
     if (a.tab === 'input') {
       return `${phead('Daftar Hadir', fmtLong(a.tgl))}${tabs}<div class="card"><div class="toolbar"><input class="inp" type="date" value="${a.tgl}" data-ch="set" data-p="ab.tgl">${selCtl('ab.kelas', abKelas().map(k => ({ v: k.id, l: k.nama })), a.kelas)}${selCtl('ab.mapel', abMOpts(a.kelas), a.mapel)}</div>${await abInput()}</div>`;
     }
-    return `${phead('Rekap Kehadiran', K(r.kelas) ? `Kelas ${K(r.kelas).nama} \u2022 ${abBlnNama(r.bulan)}` : '', `${adm ? roTag('Diisi oleh guru') : ''}<button class="btn pri" data-act="rkPrint">${ic('print', 16)} Cetak</button><button class="btn" data-act="rkXlsx">${ic('dl', 16)} Ekspor Excel</button>`)}${tabs}
+    return `${phead('Rekap Kehadiran', K(r.kelas) ? `Kelas ${K(r.kelas).nama} \u2022 ${abBlnNama(r.bulan)}` : '', `${adm ? roTag('Diisi oleh guru') : ''}<button class="btn pri" data-act="abPrint">${ic('print', 16)} Cetak</button><button class="btn" data-act="abXlsx">${ic('dl', 16)} Ekspor Excel</button>`)}${tabs}
     <div class="card"><div class="toolbar">${selCtl('ab.rk.kelas', abKelas().map(k => ({ v: k.id, l: k.nama })), r.kelas)}${selCtl('ab.rk.mapel', abMOpts(r.kelas), r.mapel)}${adm && r.mapel ? `<span class="badge b-vio">${r.mapel === HARIAN ? 'Guru kelas' : 'Guru'}: ${esc(guruNama(r.mapel === HARIAN ? gkOf(r.kelas) : guruIdOf(r.mapel, r.kelas)))}</span>` : ''}<input class="inp" type="month" value="${r.bulan}" data-ch="set" data-p="ab.rk.bulan"><input class="inp" type="number" min="1" max="31" value="${r.hs || ''}" placeholder="Hari efektif (otomatis)" data-ch="set" data-p="ab.rk.hs" style="max-width:190px" title="Kosongkan agar dihitung otomatis dari hari yang ada datanya"></div>${await abRekap()}</div>`;
   }
 };
 const abPrintDoc = Dt => {
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
   const d = f.contentWindow.document; d.open();
-  d.write(`<html><head><title>Daftar Hadir ${esc(K(Dt.r.kelas)?.nama || '')} - ${esc(abBlnNama(Dt.r.bulan))}</title><style>@page{size:A4 portrait;margin:8mm}body{margin:0}${AB_CSS}</style></head><body>${abDoc(Dt)}</body></html>`);
+  d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Daftar Hadir ${esc(K(Dt.r.kelas)?.nama || '')} - ${esc(abBlnNama(Dt.r.bulan))}</title><style>@page{size:A4 portrait;margin:8mm}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}${AB_CSS}</style></head><body>${abDoc(Dt)}</body></html>`);
   d.close(); setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toastErr(e); } setTimeout(() => f.remove(), 2000); }, 350);
 };
-ACT.rkPrint = () => { const Dt = S._rk; if (!Dt || !Dt.data) { toast('Belum ada data untuk dicetak', 'bad'); return; } abPrintDoc(Dt); };
-ACT.rkXlsx = async el => {
-  const Dt = S._rk; if (!Dt || !Dt.data) { toast('Belum ada data untuk diekspor', 'bad'); return; }
+/* Nama aksi khusus Daftar Hadir (abPrint/abXlsx, data S._abRk) agar tidak tertimpa aksi Cetak/Ekspor Rekap Nilai (rkPrint/rkXlsx) */
+ACT.abPrint = () => { const Dt = S._abRk; if (!Dt || !Dt.data || !Dt.data.length) { toast('Belum ada data absensi untuk dicetak', 'bad'); return; } abPrintDoc(Dt); };
+ACT.abXlsx = async el => {
+  const Dt = S._abRk; if (!Dt || !Dt.data || !Dt.data.length) { toast('Belum ada data absensi untuk diekspor', 'bad'); return; }
   el.disabled = true;
   try {
     const X = await loadXLSX(), { r, days } = Dt, s = D.sekolah || {}, kls = K(r.kelas)?.nama || '', cell = (x, d) => Dt.nomor.has(d) ? abMark(x.by[d]) : '';
