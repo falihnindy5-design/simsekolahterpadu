@@ -820,6 +820,23 @@
   .ij-st{min-width:130px;font-weight:700}.ij-st.tg{color:#C0392B;border-color:#F3B6B6;background:#FFF4F4}
   .ij-bobot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;margin:0 0 12px;border-radius:14px;background:#F2F7FF;border:1px solid var(--line);font-size:13px}.ij-bobot label{display:inline-flex;align-items:center;gap:6px;font-weight:700}.ij-bobot input{width:70px}
   .ij-set{margin:0 0 4px}
+  .sv-tabs{flex-wrap:wrap;overflow:visible;border-radius:20px;row-gap:4px;width:fit-content}.sv-tabs .tab{white-space:nowrap}
+  @media (max-width:720px){.sv-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.sv-tabs .tab{white-space:normal;padding:8px 8px;font-size:12.5px}}
+  .sv-warn{display:flex;gap:8px;align-items:flex-start;background:#FFF5DF;color:#8A5A00;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+  .sv-aksi{min-width:150px}.sv-aksi .btn{margin:2px 0 2px 4px}.sv-jd td:nth-child(2){min-width:200px}.sv-jd td:nth-child(2) small{white-space:normal}.sv-jd td:nth-child(4){min-width:130px}.sv-jd tr.sv-today td{background:#F2F8FF}
+  .sv-hint{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px;font-size:12.5px}.sv-hint:empty{display:none}.sv-hint .chip{cursor:pointer;border:1px solid #D5E2F3}.sv-hint .chip:hover{background:#E1ECFB}
+  .sv-bukti{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#EEF7F1;color:#1F6B4C;border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:12.5px}
+  .sv-bk{display:inline-flex;align-items:center;gap:4px;color:#1F8A5F;font-size:11.5px;font-weight:600}
+  .sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.sv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .sv-box{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;min-width:0}.sv-box h4{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:13.5px;color:var(--ink)}.sv-box h4 small{flex-basis:100%;font-weight:500;color:var(--muted);font-size:11.5px}
+  .sv-sb{display:grid;grid-template-columns:118px 1fr 28px;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}.sv-sb b{text-align:right;color:var(--ink)}
+  .sv-ab{padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px}.sv-ab:first-of-type{border-top:0}.sv-ab>div:first-child{display:flex;gap:6px;align-items:flex-start;color:var(--ink);margin-bottom:4px}.sv-ab small{font-size:11px}
+  .sv-lm{color:#B54360;margin:1px 0}.sv-ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--ink)}
+  .sv-ring{border-style:dashed;background:#FFFCF6}
+  .sv-lap{background:#fff;color:#111;font-size:13px;line-height:1.55}.sv-lap h2{text-align:center;font-size:15px;margin:0 0 12px;color:#111}.sv-lap .sv-lh{font-size:13.5px;margin:16px 0 6px;color:#111}
+  .sv-lap table{width:100%;border-collapse:collapse;margin:4px 0 6px}.sv-lap th,.sv-lap td{border:1px solid #C9D3E1;padding:5px 7px;text-align:left;font-size:12.5px;vertical-align:top}.sv-lap th{background:#F1F5FA}.sv-lap .sv-idn td{border:0}
+  .dg-tb .who{min-width:190px}
+  @media (max-width:860px){.sv-grid,.sv-grid2{grid-template-columns:1fr}.sv-sb{grid-template-columns:100px 1fr 24px}}
   .ij-tb .tr-nm{min-width:150px}.ij-tb .tr-nm b{display:block}.ij-tb .tr-nm small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
   .slot.keg{background:linear-gradient(145deg,#6B7A99,#4B5873)}.slot.keg.k-upacara{background:linear-gradient(145deg,#C0392B,#8E2A20)}.slot.keg.k-kokurikuler{background:linear-gradient(145deg,#2E9E6B,#1F7550)}.slot.keg.k-pagi{background:linear-gradient(145deg,#E08A1E,#B5651D)}.slot.keg.k-senam{background:linear-gradient(145deg,#1BA3B8,#137A8A)}.slot.keg.k-keagamaan{background:linear-gradient(145deg,#7B4FC9,#5A35A0)}
   .slot.keg b{display:flex;align-items:flex-start;gap:5px;line-height:1.25}.slot.keg b svg{flex:none;margin-top:1px}
@@ -870,6 +887,7 @@ const ASPEK_CLS = { Akademik: 'g-vio', Karakter: 'g-pink', Keterampilan: 'g-ora'
 const ASPEK_BADGE = { Akademik: 'b-vio', Karakter: 'b-pink', Keterampilan: 'b-ora' };
 const NAV = [
   { id: 'wilayah', l: 'Wilayah & Sekolah', lp: 'Sekolah Binaan', i: 'pin', c: 'g-blue', r: 'w' },
+  { id: 'dataguru', l: 'Data Guru', i: 'users', c: 'g-mint', r: 'pw' },
   { id: 'dashboard', l: 'Dashboard', i: 'dash', c: 'g-coral' },
   { id: 'kelas', l: 'Data Kelas', i: 'school', c: 'g-vio', r: 'a' },
   { id: 'siswa', l: 'Data Siswa', i: 'users', c: 'g-blue' },
@@ -883,14 +901,14 @@ const NAV = [
   { id: 'transkrip', l: 'Transkrip Ijazah', i: 'award', c: 'g-vio', r: 't6', np: 1 },
   { id: 'analisis', l: 'Analisis Soal', i: 'target', c: 'g-blue' },
   { id: 'bimbingan', l: 'Bimbingan Siswa', i: 'heart', c: 'g-pink' },
-  { id: 'supervisi', l: 'Supervisi Akademik', lg: 'Hasil Supervisi', i: 'clipcheck', c: 'g-vio' },
+  { id: 'supervisi', l: 'Supervisi Akademik', lg: 'Supervisi Saya', i: 'clipcheck', c: 'g-vio' },
   { id: 'pengaturan', l: 'Pengaturan', lp: 'Akun & Sekolah', i: 'gear', c: 'g-blue' }
 ];
 const S = {
   user: null, role: null, route: 'dashboard', dashDate: null, dashSel: null,
   sf: { kelas: '', bim: '', q: '', page: 1, sel: new Set() },
   jf: { kelas: '', hari: 1 }, jr: {}, kd: { tab: 'kalender', tahun: '' }, ab: { tab: 'input' }, nl: { tab: 'atur', im: 'nilai' }, an: { tab: 'kunci' }, pm: { tab: 'daftar' },
-  bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '' }, wl: { tab: 'ringkasan', kec: '', gugus: '', q: '' }, tr: { kelas: '', tgl: '', ang: '', tab: 'rapor' }, sid: null, notif: [], _tok: 0
+  bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '', oleh: null, lo: null, tls: '', jb: '', jst: '', tst: '' }, wl: { tab: 'ringkasan', kec: '', gugus: '', q: '' }, tr: { kelas: '', tgl: '', ang: '', tab: 'rapor' }, sid: null, notif: [], _tok: 0
 };
 const D = { sekolah: {}, sekolahList: [], gugus: [], tahun_ajaran: [], kelas: [], siswa: [], mapel: [], jam_pelajaran: [], jadwal: [], penugasan: [], pgKelas: [], guru: [], akun: [] };
 const PAGES = {}, ACT = {}, CH = {}, INP = {}, FORM = {}, EDIT = {};
@@ -952,7 +970,7 @@ const multi = () => isDinas() || isPW();                                  // dap
 const KEC_MAJENE = ['Kec. Banggae', 'Kec. Banggae Timur', 'Kec. Pamboang', 'Kec. Sendana', 'Kec. Tammerodo Sendana', 'Kec. Tubo Sendana', 'Kec. Malunda', 'Kec. Ulumanda'];
 const SCH_KEY = ['logo_pemda', 'logo_kementerian', 'ttd_kepsek', 'stempel'];   // berkas milik sekolah (lainnya milik akun)
 const SCH_T = new Set(['kelas', 'siswa', 'mapel', 'jam_pelajaran', 'jadwal', 'penugasan', 'jurnal', 'absensi', 'absensi_harian', 'penilaian', 'nilai', 'bimbingan',
-  'analisis_soal', 'analisis_jawaban', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'supervisi', 'pembinaan', 'transkrip', 'kenaikan_kelas']);
+  'analisis_soal', 'analisis_jawaban', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'supervisi', 'pembinaan', 'transkrip', 'kenaikan_kelas', 'jadwal_supervisi', 'supervisi_tl']);
 // filter sekolah aktif ditambahkan otomatis ke setiap baca tabel data sekolah (RLS di server tetap membatasi)
 const scF = (t, f) => (SCH_T.has(t) && S.sid && !(f || []).some(([c]) => c === 'sekolah_id')) ? [...(f || []), ['sekolah_id', 'eq', S.sid]] : (f || []);
 const SEK = id => (D.sekolahList || []).find(x => x.id === id) || (D.sekolah && D.sekolah.id === id ? D.sekolah : null);
@@ -971,12 +989,12 @@ const guruTtd = id => {
 };
 const isWali = () => !!ME() && D.kelas.some(k => k.guru_kelas_id === ME());   // guru yang menjadi guru kelas
 const navFor = () => {
-  if (multi() && !S.sid) return NAV.filter(n => n.r === 'w' || (isDinas() && ['kaldik', 'pengaturan'].includes(n.id)));
-  return NAV.filter(n => !(n.np && isPW()) && (n.r === 'w' ? multi() : (!n.r || isAdmin() || (n.r === 'gk' && isWali()) || (n.r === 't6' && trGuru6()))));
+  if (multi() && !S.sid) return NAV.filter(n => n.r === 'w' || (n.r === 'pw' && isPW()) || (isDinas() && ['kaldik', 'pengaturan'].includes(n.id)));
+  return NAV.filter(n => !(n.np && isPW()) && (n.r === 'pw' ? isPW() : n.r === 'w' ? multi() : (!n.r || isAdmin() || (n.r === 'gk' && isWali()) || (n.r === 't6' && trGuru6()))));
 };
 const navLabel = n => (isPim() && n.lp) || (!isAdmin() && n.lg) || n.l;
-const bnavItems = () => (multi() && !S.sid) ? [['wilayah', 'pin', isPW() ? 'Binaan' : 'Wilayah']]
-  : isPW() ? [['wilayah', 'pin', 'Binaan'], ['dashboard', 'dash', 'Beranda'], ['supervisi', 'clipcheck', 'Supervisi'], ['jurnal', 'book', 'Jurnal']]
+const bnavItems = () => (multi() && !S.sid) ? [['wilayah', 'pin', isPW() ? 'Binaan' : 'Wilayah'], ...(isPW() ? [['dataguru', 'users', 'Guru']] : [])]
+  : isPW() ? [['wilayah', 'pin', 'Binaan'], ['dashboard', 'dash', 'Beranda'], ['supervisi', 'clipcheck', 'Supervisi'], ['dataguru', 'users', 'Guru']]
   : isDinas() ? [['wilayah', 'pin', 'Wilayah'], ['dashboard', 'dash', 'Beranda'], ['siswa', 'users', 'Siswa'], ['mapel', 'grad', 'Mapel']]
   : isPim()
   ? [['dashboard', 'dash', 'Beranda'], ['supervisi', 'clipcheck', 'Supervisi'], ['jurnal', 'book', 'Jurnal'], ['nilai', 'chart', 'Nilai']]
@@ -1101,10 +1119,10 @@ function printHTML(title, body, landscape, ttd) {
   .kop{text-align:center;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}.kop b{font-size:15px;display:block}.kop span{font-size:10.5px}
   h2{font-size:14px;margin:8px 0 2px;text-align:center}.meta{text-align:center;margin-bottom:8px;font-size:11px}
   table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top}th{background:#eee;text-align:center}
-  td.c{text-align:center}.ttd{margin-top:26px;display:flex;justify-content:space-between}.ttd div{text-align:center;width:44%;line-height:1.4}.ttd i{display:block;height:54px}
-  </style></head><body><div class="kop"><b>${esc((s.nama_sekolah || 'SEKOLAH').toUpperCase())}</b><span>${esc(s.alamat || '')}${s.npsn ? ' \u2022 NPSN ' + esc(s.npsn) : ''}</span></div>
+  td.c{text-align:center}.ttd{margin-top:26px;display:flex;justify-content:space-between;break-inside:avoid;page-break-inside:avoid}.ttd div{text-align:center;width:44%;line-height:1.4}.ttd i{display:block;height:54px}
+  </style></head><body><div class="kop"><b>${esc(g.kop || (s.nama_sekolah || 'SEKOLAH').toUpperCase())}</b><span>${g.kop ? esc(g.kopSub || '') : `${esc(s.alamat || '')}${s.npsn ? ' \u2022 NPSN ' + esc(s.npsn) : ''}`}</span></div>
   <h2>${esc(title)}</h2>${body}
-  <div class="ttd">${g.kiri === '-' ? '<div></div>' : `<div>${g.kiri || 'Mengetahui,<br>Kepala Sekolah'}<i></i><b><u>${esc(s.kepala_sekolah || '..............')}</u></b><br>NIP. ${esc(s.nip_kepsek || '-')}</div>`}
+  <div class="ttd">${g.kiri === '-' ? '<div></div>' : `<div>${g.kiri || 'Mengetahui,<br>Kepala Sekolah'}<i></i><b><u>${esc(g.kiriNama || s.kepala_sekolah || '..............')}</u></b><br>NIP. ${esc(g.kiriNip || s.nip_kepsek || '-')}</div>`}
   <div>${tempatTgl(fmtD(today()), s)}<br>${esc(g.jab || 'Guru Mata Pelajaran')}<i></i><b><u>${esc(g.nama || '..............')}</u></b><br>NIP. ${esc(g.nip || '-')}</div></div>
   </body></html>`);
   d.close();
@@ -1115,17 +1133,19 @@ const tableHTML = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${esc(
 /* ------------------------- Lapisan Database ------------------------- */
 const MEM = {};
 const CASCADE = {
-  kelas: [['kenaikan_kelas', 'dari_kelas_id', 'null'], ['kenaikan_kelas', 'ke_kelas_id', 'null'], ['transkrip', 'kelas_id', 'null'], ['kokurikuler', 'kelas_id', 'del'], ['rapor_setting', 'kelas_id', 'del'], ['absensi_harian', 'kelas_id', 'del'], ['analisis_soal', 'kelas_id', 'del'], ['penugasan', 'kelas_id', 'del'], ['jadwal', 'kelas_id', 'del'], ['jurnal', 'kelas_id', 'del'], ['absensi', 'kelas_id', 'del'], ['penilaian', 'kelas_id', 'del'], ['siswa', 'kelas_id', 'null']],
+  kelas: [['jadwal_supervisi', 'kelas_id', 'null'], ['kenaikan_kelas', 'dari_kelas_id', 'null'], ['kenaikan_kelas', 'ke_kelas_id', 'null'], ['transkrip', 'kelas_id', 'null'], ['kokurikuler', 'kelas_id', 'del'], ['rapor_setting', 'kelas_id', 'del'], ['absensi_harian', 'kelas_id', 'del'], ['analisis_soal', 'kelas_id', 'del'], ['penugasan', 'kelas_id', 'del'], ['jadwal', 'kelas_id', 'del'], ['jurnal', 'kelas_id', 'del'], ['absensi', 'kelas_id', 'del'], ['penilaian', 'kelas_id', 'del'], ['siswa', 'kelas_id', 'null']],
   tahun_ajaran: [['kenaikan_kelas', 'tahun_ajaran_id', 'del'], ['rapor_catatan', 'tahun_ajaran_id', 'del'], ['kokurikuler', 'tahun_ajaran_id', 'del']],
   kokurikuler: [['kokurikuler_nilai', 'kokurikuler_id', 'del']],
   siswa: [['kenaikan_kelas', 'siswa_id', 'del'], ['transkrip', 'siswa_id', 'del'], ['kokurikuler_nilai', 'siswa_id', 'del'], ['rapor_catatan', 'siswa_id', 'del'], ['rapor_nilai', 'siswa_id', 'del'], ['absensi_harian', 'siswa_id', 'del'], ['analisis_jawaban', 'siswa_id', 'del'], ['absensi', 'siswa_id', 'del'], ['nilai', 'siswa_id', 'del'], ['bimbingan', 'siswa_id', 'del']],
   penilaian: [['nilai', 'penilaian_id', 'del']],
+  supervisi: [['supervisi_tl', 'supervisi_id', 'null']],
+  jadwal_supervisi: [['supervisi', 'jadwal_id', 'null']],
   analisis_soal: [['analisis_jawaban', 'analisis_id', 'del'], ['rapor_setting', 'analisis_id', 'null']],
   rapor_setting: [['rapor_nilai', 'rapor_id', 'del']],
   sekolah: [['kelas', 'sekolah_id', 'del'], ['siswa', 'sekolah_id', 'del'], ['mapel', 'sekolah_id', 'del'], ['jam_pelajaran', 'sekolah_id', 'del'], ['pengguna', 'sekolah_id', 'del'], ['pengawas_binaan', 'sekolah_id', 'del'], ['berkas_sekolah', 'sekolah_id', 'del'], ['supervisi', 'sekolah_id', 'del'], ['pembinaan', 'sekolah_id', 'del']],
   gugus: [['sekolah', 'gugus_id', 'null'], ['pengawas_binaan', 'gugus_id', 'del']],
-  pengguna: [['pengawas_binaan', 'pengawas_id', 'del'], ['penugasan', 'guru_id', 'del'], ['siswa', 'guru_wali_id', 'null'], ['kelas', 'guru_kelas_id', 'null'], ['supervisi', 'guru_id', 'del'], ['supervisi', 'supervisor_id', 'null'], ['pembinaan', 'guru_id', 'null'], ['pembinaan', 'pengawas_id', 'null']],
-  mapel: [['rapor_setting', 'mapel_id', 'del'], ['analisis_soal', 'mapel_id', 'del'], ['penugasan', 'mapel_id', 'del'], ['jadwal', 'mapel_id', 'del'], ['jurnal', 'mapel_id', 'del'], ['absensi', 'mapel_id', 'del'], ['penilaian', 'mapel_id', 'del']]
+  pengguna: [['pengawas_binaan', 'pengawas_id', 'del'], ['penugasan', 'guru_id', 'del'], ['siswa', 'guru_wali_id', 'null'], ['kelas', 'guru_kelas_id', 'null'], ['supervisi', 'guru_id', 'del'], ['supervisi', 'supervisor_id', 'null'], ['jadwal_supervisi', 'guru_id', 'del'], ['jadwal_supervisi', 'supervisor_id', 'null'], ['supervisi_tl', 'guru_id', 'del'], ['supervisi_tl', 'supervisor_id', 'null'], ['pembinaan', 'guru_id', 'null'], ['pembinaan', 'pengawas_id', 'null']],
+  mapel: [['jadwal_supervisi', 'mapel_id', 'null'], ['rapor_setting', 'mapel_id', 'del'], ['analisis_soal', 'mapel_id', 'del'], ['penugasan', 'mapel_id', 'del'], ['jadwal', 'mapel_id', 'del'], ['jurnal', 'mapel_id', 'del'], ['absensi', 'mapel_id', 'del'], ['penilaian', 'mapel_id', 'del']]
 };
 const UNIQ = { transkrip: [['siswa_id']], siswa: [['sekolah_id', 'nis']], mapel: [['sekolah_id', 'kode']], jam_pelajaran: [['sekolah_id', 'jam_ke']], sekolah: [['npsn']], gugus: [['nama']], jadwal: [['hari', 'jam_ke', 'kelas_id']], penugasan: [['mapel_id', 'kelas_id']], pengguna: [['username']], analisis_jawaban: [['analisis_id', 'siswa_id']], absensi_harian: [['tanggal', 'siswa_id']], rapor_nilai: [['rapor_id', 'siswa_id']], rapor_catatan: [['siswa_id', 'tahun_ajaran_id']], kokurikuler_nilai: [['kokurikuler_id', 'siswa_id']] };
 const match = (row, filters) => (filters || []).every(([c, op, v]) => {
@@ -1150,7 +1170,8 @@ function memDelete(t, id) {
 }
 /* Emulasi RLS di mode Preview (di Supabase asli dilakukan oleh kebijakan RLS di SQL) */
 const INPUT_T = ['jurnal', 'absensi', 'penilaian', 'nilai', 'bimbingan', 'analisis_soal', 'analisis_jawaban', 'absensi_harian', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai'];
-const PIM_T = ['supervisi', 'pembinaan'];   // tabel milik Kepala Sekolah / Pengawas
+const PIM_T = ['supervisi', 'pembinaan', 'jadwal_supervisi', 'supervisi_tl'];   // tabel milik Kepala Sekolah / Pengawas
+const SV_T = ['supervisi', 'jadwal_supervisi', 'supervisi_tl'];
 /* Sekolah yang terlihat akun tabel ini (= fungsi SQL sekolah_terlihat()) */
 function pvVis() {
   const u = (MEM.pengguna || []).find(x => x.id === (S.user && S.user.id)); if (!u) return [];
@@ -1172,7 +1193,7 @@ function pvIsiSekolah(t, row) {
   else if (t === 'rapor_nilai') v = f('rapor_setting', row.rapor_id);
   else if (t === 'kokurikuler_nilai') v = f('kokurikuler', row.kokurikuler_id);
   else if (t === 'bimbingan' || t === 'rapor_catatan' || t === 'transkrip') v = f('siswa', row.siswa_id);
-  else if (t === 'supervisi' || t === 'pembinaan') v = akun(row.guru_id) || v;
+  else if (['supervisi', 'pembinaan', 'jadwal_supervisi', 'supervisi_tl'].includes(t)) v = akun(row.guru_id) || v;
   row.sekolah_id = v; return row;
 }
 const pvAkunSek = k => { const m = /^(?:ttd|foto)_guru_(.+)$/.exec(k || ''); return m ? ((MEM.pengguna || []).find(x => x.id === m[1]) || {}).sekolah_id || null : null; };
@@ -1211,10 +1232,32 @@ function pvScope(t, rows, wr = false) {
     case 'rapor_setting': case 'analisis_soal': case 'absensi': case 'penilaian': return rows.filter(r => punya(r.mapel_id, r.kelas_id) || (rd && gk(r.kelas_id)));
     case 'nilai': return rows.filter(r => { const p = (MEM.penilaian || []).find(x => x.id === r.penilaian_id); return !!p && (punya(p.mapel_id, p.kelas_id) || (rd && gk(p.kelas_id))); });
     case 'bimbingan': return rows.filter(r => { const x = SI.find(y => y.id === r.siswa_id); return !!x && (wali(x) || gk(x.kelas_id)); });
-    case 'supervisi': return rows.filter(r => r.guru_id === me);
+    case 'supervisi': case 'jadwal_supervisi': case 'supervisi_tl': return rows.filter(r => r.guru_id === me);
     case 'pembinaan': return rows.filter(r => r.sasaran === 'Guru' && r.guru_id === me);
   }
   return rows;
+}
+/* Emulasi trigger supervisi_pelaku: identitas supervisor diisi server & dibekukan, sasaran harus guru sekolah itu, guru hanya mengisi tanggapan */
+function pvPelaku(t, patch, old) {
+  if (!SV_T.includes(t) || !patch || !S.user || S.role === 'admin') return;
+  const me = S.user.id, P = MEM.pengguna || [], row = pvIsiSekolah(t, { ...(old || {}), ...patch });
+  if (old && t === 'supervisi_tl' && me === old.guru_id) {
+    if (Object.keys(patch).some(k => !['tanggapan_guru', 'sekolah_id'].includes(k) && JSON.stringify(patch[k] ?? null) !== JSON.stringify(old[k] ?? null))) throw new Error('Guru hanya dapat mengisi tanggapan pada tindak lanjut supervisi');
+    return;
+  }
+  if (isPim()) {
+    if (!old) Object.assign(patch, { supervisor_id: me, supervisor_peran: S.role, supervisor_nama: S.user.nama || S.user.username });
+    else ['supervisor_id', 'supervisor_peran', 'supervisor_nama'].forEach(k => { if (k in patch) patch[k] = old[k]; });
+  }
+  if (!old || patch.guru_id !== undefined && patch.guru_id !== old.guru_id) {
+    if (row.guru_id === me) throw new Error('Tidak dapat menyupervisi diri sendiri');
+    if (!P.some(u => u.id === row.guru_id && ['guru', 'kepsek'].includes(u.peran || 'guru') && u.sekolah_id === row.sekolah_id)) throw new Error('Guru yang disupervisi tidak terdaftar sebagai guru di sekolah ini');
+  }
+  const sek = (tb, id) => ((MEM[tb] || []).find(x => x.id === id) || {}).sekolah_id;
+  if (t !== 'supervisi_tl' && row.kelas_id && sek('kelas', row.kelas_id) !== row.sekolah_id) throw new Error('Kelas tidak berada di sekolah guru yang disupervisi');
+  if (t !== 'supervisi_tl' && row.mapel_id && sek('mapel', row.mapel_id) !== row.sekolah_id) throw new Error('Mata pelajaran tidak berada di sekolah guru yang disupervisi');
+  if (t === 'supervisi' && row.jadwal_id && !(MEM.jadwal_supervisi || []).some(j => j.id === row.jadwal_id && j.guru_id === row.guru_id)) throw new Error('Jadwal supervisi tidak cocok dengan guru yang disupervisi');
+  if (t === 'supervisi_tl' && row.supervisi_id && !(MEM.supervisi || []).some(v => v.id === row.supervisi_id && v.guru_id === row.guru_id)) throw new Error('Hasil supervisi tidak cocok dengan guru pada tindak lanjut');
 }
 const pvGK = k => (MEM.kelas || []).some(x => x.id === k && x.guru_kelas_id === (S.user && S.user.id));
 /* Guru kelas: tambah/ubah murid kelasnya sendiri, hanya kolom SISWA_GK (GRANT INSERT/UPDATE (...) di SQL); hapus murid hanya Admin */
@@ -1239,7 +1282,12 @@ function pvWriteOK(t, row) {
   }
   if (isPim()) {   // pimpinan: tanda tangan kepsek, supervisi (kepsek), pembinaan (pengawas: miliknya; kepsek: tanggapan)
     if (t === 'berkas_sekolah') { if (row && !(isKS() && row.kunci === 'ttd_kepsek' && row.sekolah_id === mySid)) throw rls(); return; }
-    if (t === 'supervisi' && isKS()) { if (row && row.sekolah_id !== mySid) throw rls(); return; }
+    if (SV_T.includes(t)) {   // = kebijakan kepsek_kelola_* / pengawas_kelola_* / guru_tanggapi_tl
+      if (!row) return;
+      const own = isKS() ? (row.supervisor_peran || 'kepsek') === 'kepsek' && row.sekolah_id === mySid : row.supervisor_peran === 'pengawas' && row.supervisor_id === me && pvVis().includes(row.sekolah_id);
+      if (!own && !(t === 'supervisi_tl' && row.id && row.guru_id === me)) throw rls();
+      return;
+    }
     if (t === 'pembinaan') {
       if (isPW()) { if (row && (row.pengawas_id !== me || !pvVis().includes(row.sekolah_id))) throw rls(); return; }
       if (isKS() && row) { if (row.sekolah_id !== mySid) throw rls(); return; }
@@ -1247,6 +1295,7 @@ function pvWriteOK(t, row) {
     throw new Error('permission denied for table ' + t);
   }
   if (t === 'sekolah') throw new Error('permission denied for table sekolah');
+  if (t === 'supervisi_tl' && row && row.id && row.guru_id === me) return;   // guru mengisi tanggapan tindak lanjut (kolom dijaga pvPelaku)
   if (PIM_T.includes(t)) throw new Error(`new row violates row-level security policy for table "${t}"`);
   if (t === 'berkas_sekolah') {   // guru hanya tanda tangan & foto profilnya sendiri
     if (row && !['ttd_guru_' + me, 'foto_guru_' + me].includes(row.kunci)) throw rls();
@@ -1400,7 +1449,7 @@ async function dbInsert(t, rows) {
   rows = sekIsi(t, Array.isArray(rows) ? rows : [rows]); QC_EPOCH++;
   if (IS_PREVIEW) {
     MEM[t] = MEM[t] || []; const out = [];
-    try { for (const r of rows) { pvCols(t, r); pvIsiSekolah(t, r); pvWriteOK(t, r); chkUniq(t, r); const n = { id: uid(), created_at: new Date().toISOString(), ...r }; MEM[t].push(n); out.push({ ...n }); } }
+    try { for (const r of rows) { pvCols(t, r); pvIsiSekolah(t, r); pvPelaku(t, r, null); pvWriteOK(t, r); chkUniq(t, r); const n = { id: uid(), created_at: new Date().toISOString(), ...r }; MEM[t].push(n); out.push({ ...n }); } }
     catch (e) { qcDrop(t); throw e; }
     qcPatch(t, out); return out.map(x => ({ ...x }));
   }
@@ -1415,7 +1464,7 @@ async function dbUpdate(t, id, patch) {
   QC_EPOCH++;
   if (IS_PREVIEW) {
     const r = (MEM[t] || []).find(x => x.id === id); if (!r) { qcDrop(t); throw new Error('Data tidak ditemukan'); }
-    try { pvCols(t, patch); pvWriteOK(t, r); pvWriteOK(t, pvIsiSekolah(t, { ...r, ...patch })); chkUniq(t, { ...r, ...patch }, id); } catch (e) { qcDrop(t); throw e; }
+    try { pvCols(t, patch); pvPelaku(t, patch, r); pvWriteOK(t, r); pvWriteOK(t, pvIsiSekolah(t, { ...r, ...patch })); chkUniq(t, { ...r, ...patch }, id); } catch (e) { qcDrop(t); throw e; }
     Object.assign(r, patch); pvIsiSekolah(t, r); qcPatch(t, [{ ...r }]); return { ...r };
   }
   const { data, error } = await sb.from(t).update(patch).eq('id', id).select();
@@ -1448,7 +1497,7 @@ async function dbDelete(t, filters) {
   qcClear();   // hapus bisa berantai (ON DELETE CASCADE) ke tabel lain
   if (IS_PREVIEW) {
     pvWriteOK(t, null); const rs = pvScope(t, (MEM[t] || []).filter(r => match(r, filters)));
-    if (t === 'berkas_sekolah' || t === 'pembinaan') rs.forEach(r => pvWriteOK(t, r));
+    if (t === 'berkas_sekolah' || t === 'pembinaan' || SV_T.includes(t)) rs.forEach(r => pvWriteOK(t, r));
     rs.forEach(r => { memDelete(t, r.id); if (t === 'pengguna') MEM.berkas_sekolah = (MEM.berkas_sekolah || []).filter(b => b.kunci !== 'ttd_guru_' + r.id && b.kunci !== 'foto_guru_' + r.id); });
     return;
   }
@@ -1667,6 +1716,14 @@ function seedPreview() {
   const bt = SV_INS.Pelaksanaan.map((b, i) => ({ b, s: [4, 3, 4, 3, 3, 4, 3, 4, 3, 3][i % 10] }));
   mk('supervisi', [{ guru_id: g1.id, tahun_ajaran_id: ta.id, tanggal: addDays(t, -10), instrumen: 'Pelaksanaan', kelas_id: k7a.id, mapel_id: mtk.id, butir: bt, nilai: svNilai(bt), catatan: 'Pembukaan menarik dan apersepsi relevan. Pengelolaan waktu diskusi kelompok perlu diperketat.', tindak_lanjut: 'Gunakan pengatur waktu saat diskusi dan siapkan lembar kerja berjenjang.', status: 'Selesai', supervisor_id: ks1.id, supervisor_nama: ks1.nama }]);
   mk('pembinaan', [{ tanggal: addDays(t, -6), sasaran: 'Sekolah', guru_id: null, topik: 'Kelengkapan administrasi pembelajaran', temuan: 'Jurnal mengajar dan daftar hadir sebagian besar terisi; analisis hasil asesmen belum merata di semua kelas.', rekomendasi: 'Kepala sekolah menjadwalkan pendampingan analisis soal bagi guru kelas rendah sebelum akhir semester.', tanggapan: null, status: 'Baru', pengawas_id: pw1.id, pengawas_nama: pw1.nama }]);
+  // Siklus supervisi: jadwal (kepsek & pengawas), pemeriksaan perangkat, tindak lanjut (masing-masing sedikit)
+  MEM.supervisi.forEach(x => { x.supervisor_peran = 'kepsek'; });
+  const btP = SV_INS.Perangkat.map((b, i) => ({ b, s: [4, 3, 3, 3, 2, 3, 2, 4, 4, 4, 2, 3][i] }));
+  const [jd1] = mk('jadwal_supervisi', [{ guru_id: g1.id, tahun_ajaran_id: ta.id, tanggal: addDays(t, -11), jam_mulai: '07:30', jam_selesai: '08:40', kelas_id: k7a.id, mapel_id: mtk.id, jenis: 'Observasi & Perangkat', status: 'Selesai', supervisor_id: ks1.id, supervisor_nama: ks1.nama, supervisor_peran: 'kepsek' },
+    { guru_id: g1.id, tahun_ajaran_id: ta.id, tanggal: addDays(t, 4), jam_mulai: '08:40', jam_selesai: '09:50', kelas_id: k7a.id, mapel_id: mtk.id, jenis: 'Observasi', catatan: 'Observasi pembelajaran berdiferensiasi; siapkan modul ajar dan LKPD berjenjang.', status: 'Dijadwalkan', supervisor_id: pw1.id, supervisor_nama: pw1.nama, supervisor_peran: 'pengawas' }]);
+  MEM.supervisi[0].jadwal_id = jd1.id;
+  const [svP] = mka('supervisi', [{ guru_id: g1.id, tahun_ajaran_id: ta.id, tanggal: addDays(t, -11), instrumen: 'Perangkat', kelas_id: k7a.id, mapel_id: mtk.id, butir: btP, nilai: svNilai(btP), catatan: 'Prota, prosem, dan jurnal lengkap. Analisis hasil asesmen dan LKPD belum ada untuk semua TP.', tindak_lanjut: null, status: 'Selesai', supervisor_id: ks1.id, supervisor_nama: ks1.nama, supervisor_peran: 'kepsek', jadwal_id: jd1.id }]);
+  mk('supervisi_tl', [{ guru_id: g1.id, tahun_ajaran_id: ta.id, supervisi_id: svP.id, tanggal: addDays(t, -9), aspek: 'Analisis hasil asesmen; LKPD berjenjang', bentuk: 'Coaching / mentoring', rencana: 'Pendampingan membuat analisis butir soal di menu Analisis Soal dan menyusun LKPD tiga tingkat untuk TP berikutnya.', target_tanggal: addDays(t, 20), status: 'Berjalan', hasil: null, tanggapan_guru: null, supervisor_id: ks1.id, supervisor_nama: ks1.nama, supervisor_peran: 'kepsek' }]);
 }
 async function autoSetupDatabase() {
   if (IS_PREVIEW) { seedPreview(); return; }
@@ -1952,9 +2009,9 @@ ACT.logout = async () => {
 };
 /* Kosongkan pilihan & filter halaman (dipakai saat keluar dan saat berpindah sekolah) */
 function resetUI() {
-  Object.assign(S, { sf: { kelas: '', bim: '', q: '', page: 1, sel: new Set() }, jf: { kelas: '', hari: 1 }, jr: {}, kd: { tab: 'kalender', tahun: '' }, ab: { tab: 'input' }, nl: { tab: 'atur', im: 'nilai' }, an: { tab: 'kunci' }, pm: { tab: 'daftar' }, bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '' }, dashDate: null, dashSel: null });
+  Object.assign(S, { sf: { kelas: '', bim: '', q: '', page: 1, sel: new Set() }, jf: { kelas: '', hari: 1 }, jr: {}, kd: { tab: 'kalender', tahun: '' }, ab: { tab: 'input' }, nl: { tab: 'atur', im: 'nilai' }, an: { tab: 'kunci' }, pm: { tab: 'daftar' }, bim: { sid: null, aspek: 'Semua', kelas: '' }, pg: { tab: 'profil', peran: '' }, tp: { kelas: '', mapel: '' }, cr: { sid: '', tgl: '', kertas: '' }, pl: { hal: ['sampul', 'sekolah', 'identitas', 'keluar', 'masuk'] }, kk: { tab: 'kegiatan', kelas: '', keg: '' }, sv: { tab: '', bln: '', guru: '', ins: '', oleh: null, lo: null, tls: '', jb: '', jst: '', tst: '' }, dashDate: null, dashSel: null });
   S.tr = { kelas: '', tgl: '', ang: '', tab: 'rapor' };
-  ['_rp', '_rpH', '_cr', '_pl', '_rk', '_sv', '_kd', '_peng', '_ses', '_tr', '_trR', '_naik'].forEach(k => { S[k] = null; });
+  ['_rp', '_rpH', '_cr', '_pl', '_rk', '_sv', '_svLap', '_abRk', '_kd', '_peng', '_ses', '_tr', '_trR', '_naik'].forEach(k => { S[k] = null; });
   D.kelas = []; D.siswa = []; D.mapel = []; D.jadwal = []; D.penugasan = []; D.pgKelas = []; D.guru = []; D.akun = []; D.jam_pelajaran = [];
 }
 const sidKey = () => 'ag_sid:' + (S.user ? (S.user.id || S.user.email || '') : '');
@@ -5673,7 +5730,7 @@ ACT.backup = async () => {
   if (!isDinas()) return;
   try {
     const out = { dibuat: new Date().toISOString(), aplikasi: 'SIM Sekolah Terpadu' };
-    for (const t of ['sekolah', 'tahun_ajaran', 'kelas', 'siswa', 'mapel', 'penugasan', 'jam_pelajaran', 'jadwal', 'jurnal', 'absensi', 'absensi_harian', 'penilaian', 'nilai', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'analisis_soal', 'analisis_jawaban', 'bimbingan', 'supervisi', 'pembinaan', 'transkrip', 'kenaikan_kelas']) out[t] = await dbList(t).catch(() => []);
+    for (const t of ['sekolah', 'tahun_ajaran', 'kelas', 'siswa', 'mapel', 'penugasan', 'jam_pelajaran', 'jadwal', 'jurnal', 'absensi', 'absensi_harian', 'penilaian', 'nilai', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'analisis_soal', 'analisis_jawaban', 'bimbingan', 'supervisi', 'pembinaan', 'jadwal_supervisi', 'supervisi_tl', 'transkrip', 'kenaikan_kelas']) out[t] = await dbList(t).catch(() => []);
     download(`cadangan-sim-sekolah-${today()}.json`, JSON.stringify(out, null, 1), 'application/json'); toast('Cadangan diunduh');
   } catch (e) { toastErr(e); }
 };
@@ -5717,8 +5774,11 @@ PAGES.pengaturan = {
 };
 
 /* ===================== SUPERVISI AKADEMIK (Kepala Sekolah • Pengawas) =====================
-   Tab Monitoring Administrasi (keterisian jurnal, absensi, penilaian per guru), Hasil Supervisi (instrumen skor 1–4,
-   diisi Kepala Sekolah; guru melihat miliknya), Catatan Pembinaan (ditulis Pengawas, ditanggapi Kepala Sekolah). */
+   Siklus: Jadwal Supervisi → Observasi Pembelajaran (instrumen Pelaksanaan) / Pemeriksaan Perangkat (Kelengkapan Perangkat,
+   Telaah Modul Ajar, Telaah Asesmen) → Hasil & Analisis → Tindak Lanjut & Pembinaan → Laporan Supervisi; Monitoring Administrasi tetap ada.
+   Kepala Sekolah menyupervisi guru sekolahnya; Pengawas menyupervisi guru (juga kepala sekolah) sekolah binaannya. Masing-masing
+   mengelola catatan MILIKNYA (supervisor_peran / supervisor_id), keduanya membaca semua catatan sekolah. Guru melihat jadwal, hasil,
+   dan tindak lanjut untuk dirinya dan mengisi tanggapan. Operator & Admin Dinas hanya membaca. */
 const SV_INS = {
   Perencanaan: ['Identitas modul ajar lengkap (fase/kelas, mapel, alokasi waktu)', 'Capaian & tujuan pembelajaran dirumuskan dengan jelas', 'Dimensi profil lulusan yang dikembangkan relevan dengan tujuan',
     'Sarana, media, dan sumber belajar sesuai tujuan', 'Model / metode sesuai karakteristik murid dan materi', 'Langkah pendahuluan, inti, dan penutup runtut dan logis',
@@ -5730,46 +5790,82 @@ const SV_INS = {
     'Melaksanakan asesmen formatif selama pembelajaran', 'Menumbuhkan karakter dan dimensi profil lulusan', 'Menutup dengan refleksi, simpulan, dan tindak lanjut'],
   Penilaian: ['Asesmen sesuai dengan tujuan pembelajaran', 'Teknik asesmen beragam (tes, observasi, unjuk kerja, portofolio)', 'Instrumen dan rubrik / KKTP disusun dengan jelas',
     'Hasil asesmen diolah dan dicatat di Buku Nilai', 'Hasil asesmen dianalisis (analisis butir soal)', 'Memberikan umpan balik kepada murid',
-    'Melaksanakan remedial dan pengayaan sesuai hasil', 'Hasil asesmen dimanfaatkan untuk perbaikan pembelajaran']
+    'Melaksanakan remedial dan pengayaan sesuai hasil', 'Hasil asesmen dimanfaatkan untuk perbaikan pembelajaran'],
+  Perangkat: ['Kalender pendidikan dan jadwal pelajaran', 'Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP)', 'Program tahunan (Prota)', 'Program semester (Prosem)',
+    'Modul ajar / RPP untuk setiap tujuan pembelajaran', 'Bahan ajar, media, dan LKPD', 'Instrumen asesmen dan Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)',
+    'Jurnal mengajar / agenda harian', 'Daftar hadir murid', 'Daftar nilai / buku nilai', 'Analisis hasil asesmen', 'Program remedial dan pengayaan']
 };
+const SV_INS_L = { Pelaksanaan: 'Observasi Pelaksanaan Pembelajaran', Perangkat: 'Kelengkapan Perangkat Pembelajaran', Perencanaan: 'Telaah Modul Ajar (Perencanaan)', Penilaian: 'Telaah Asesmen (Penilaian)' };
+const SV_PRK = ['Perangkat', 'Perencanaan', 'Penilaian'];
 const SV_SKOR = { 1: 'Kurang', 2: 'Cukup', 3: 'Baik', 4: 'Sangat Baik' };
+const SV_SKOR_P = { 1: 'Tidak ada', 2: 'Ada, belum lengkap', 3: 'Lengkap', 4: 'Lengkap & sesuai' };
+const svSkorL = (ins, k) => (ins === 'Perangkat' ? SV_SKOR_P : SV_SKOR)[k] || '';
+const svSkorKet = ins => ins === 'Perangkat' ? '1 = Tidak ada, 2 = Ada tetapi belum lengkap, 3 = Lengkap, 4 = Lengkap dan sesuai / mutakhir' : '1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Sangat Baik';
 const svNilai = bt => { const a = (bt || []).filter(x => Number(x.s) > 0); return a.length ? Math.round(a.reduce((t, x) => t + Number(x.s), 0) / (4 * (bt || []).length) * 10000) / 100 : null; };
 const svPred = n => n == null ? '-' : n >= 91 ? 'Amat Baik' : n >= 81 ? 'Baik' : n >= 71 ? 'Cukup' : 'Kurang';
 const svPredB = n => n == null ? '<span class="badge">Belum dinilai</span>' : `<span class="badge ${n >= 91 ? 'b-ok' : n >= 81 ? 'b-vio' : n >= 71 ? 'b-warn' : 'b-bad'}">${svPred(n)}</span>`;
 const svNum = n => n == null ? '-' : String(Math.round(n * 10) / 10).replace('.', ',');
+const svAvg = a => { const x = a.filter(v => v != null && !isNaN(v)).map(Number); return x.length ? x.reduce((p, q) => p + q, 0) / x.length : null; };
 const svNama = (id, snap) => (GR(id) || {}).nama || (id && id === myId() ? S.user.nama : '') || snap || '-';
+const svSup = () => isKS() || isPW();                                         // boleh menyupervisi (membuat catatan sendiri)
+const svPeran = x => (x && x.supervisor_peran) || 'kepsek';
+const svPeranL = p => p === 'pengawas' ? 'Pengawas' : 'Kepala Sekolah';
+const svMilik = x => !!x && svSup() && (isPW() ? svPeran(x) === 'pengawas' && x.supervisor_id === myId() : svPeran(x) === 'kepsek');
+const svOleh = x => `${svNama(x.supervisor_id, x.supervisor_nama)} (${svPeranL(svPeran(x))})`;
+const svKM = x => [K(x.kelas_id) ? 'Kelas ' + K(x.kelas_id).nama : '', (M(x.mapel_id) || {}).nama].filter(Boolean).join(' \u2022 ') || '-';
+const svInsB = ins => `<span class="badge ${ins === 'Pelaksanaan' ? 'b-pink' : ins === 'Perangkat' ? 'b-ok' : ins === 'Perencanaan' ? 'b-vio' : 'b-ora'}">${esc(ins === 'Pelaksanaan' ? 'Observasi' : ins)}</span>`;
+/* sasaran supervisi: guru aktif di sekolah ini (Pengawas juga dapat menyupervisi Kepala Sekolah) */
+const svSasaran = keep => (D.akun || []).filter(g => (((g.peran || 'guru') === 'guru') || (isPW() && g.peran === 'kepsek')) && g.id !== myId() && (g.aktif !== false || g.id === keep));
+const svFil = (L, o = S.sv.oleh) => !o ? L : L.filter(x => o === 'saya' ? svMilik(x) : svPeran(x) === o);
+const SV_TAB = { monitor: 'Monitoring Administrasi', jadwal: 'Jadwal Supervisi', observasi: 'Observasi Pembelajaran', perangkat: 'Pemeriksaan Perangkat', hasil: 'Hasil & Analisis', tl: 'Tindak Lanjut & Pembinaan', laporan: 'Laporan Supervisi' };
 const svDefaults = () => {
-  const v = S.sv, ok = isPim() || isAdm() ? ['monitor', 'hasil', 'binaan'] : ['hasil', 'binaan'];
-  if (!ok.includes(v.tab)) v.tab = isPim() || isAdm() ? (isPW() ? 'hasil' : 'monitor') : 'hasil';
+  const v = S.sv, ok = isAdmin() ? Object.keys(SV_TAB) : ['jadwal', 'observasi', 'perangkat', 'hasil', 'tl'];
+  if (v.tab === 'binaan') { v.tab = 'tl'; v.tls = 'pembinaan'; }
+  if (!ok.includes(v.tab)) v.tab = isKS() || isAdm() ? 'monitor' : 'jadwal';
   if (!v.bln) v.bln = today().slice(0, 7);
+  if (v.oleh == null) v.oleh = '';
+  if (v.lo == null) v.lo = svSup() ? 'saya' : '';
+  if (!v.tls) v.tls = 'rencana';
   return ok;
 };
 async function svMuat() {
-  const ta = taAktif();
-  const [sv, pb] = await Promise.all([dbList('supervisi', { order: [['tanggal', false]] }), dbList('pembinaan', { order: [['tanggal', false]] })]);
-  return { ta, sv: sv.filter(x => !ta || !x.tahun_ajaran_id || x.tahun_ajaran_id === ta.id || S.sv.semua), svAll: sv, pb };
+  const ta = taAktif(), o = { order: [['tanggal', false]] }; S._svErr = null;
+  const baru = t => dbList(t, o).catch(e => { S._svErr = e; return []; });   // tabel baru: belum ada bila SQL terbaru belum dijalankan
+  const [sv, pb, jd, tl] = await Promise.all([dbList('supervisi', o), dbList('pembinaan', o), baru('jadwal_supervisi'), baru('supervisi_tl')]);
+  const inTA = x => S.sv.semua || !ta || !x.tahun_ajaran_id || x.tahun_ajaran_id === ta.id;
+  return { ta, sv: sv.filter(inTA), svAll: sv, pb, jd: jd.filter(inTA), jdAll: jd, tl: tl.filter(inTA), tlAll: tl };
 }
 PAGES.supervisi = {
   async render() {
-    const tabsOk = svDefaults(), v = S.sv, L = { monitor: 'Monitoring Administrasi', hasil: isAdmin() ? 'Hasil Supervisi' : 'Supervisi Saya', binaan: 'Catatan Pembinaan' };
-    const data = await svMuat(); S._sv = data;
-    const tabs = `<div class="tabs">${tabsOk.map(t => `<button class="tab ${v.tab === t ? 'on' : ''}" data-act="tab" data-p="sv.tab" data-v="${t}">${L[t]}${t === 'binaan' && data.pb.filter(x => x.status !== 'Selesai').length ? ` <em>${data.pb.filter(x => x.status !== 'Selesai').length}</em>` : ''}</button>`).join('')}</div>`;
-    const ket = isKS() ? 'Pantau administrasi guru, lakukan supervisi, dan tanggapi pembinaan pengawas' : isPW() ? 'Pantau hasil supervisi sekolah dan tulis catatan pembinaan' : isAdm() ? 'Rekap supervisi Kepala Sekolah & pembinaan Pengawas (hanya lihat)' : 'Hasil supervisi dan catatan pembinaan untuk Anda';
-    let body;
-    if (v.tab === 'monitor') body = await svMonitor(data);
-    else if (v.tab === 'binaan') body = svBinaan(data);
-    else body = svHasil(data);
-    return phead(isAdmin() ? 'Supervisi Akademik' : 'Hasil Supervisi', ket, svActs()) + tabs + body;
+    const ok = svDefaults(), v = S.sv, data = await svMuat(); S._sv = data;
+    const nTL = data.tl.filter(x => x.status !== 'Selesai').length + data.pb.filter(x => x.status !== 'Selesai').length;
+    const nJd = data.jd.filter(x => x.status === 'Dijadwalkan' && x.tanggal >= today()).length;
+    const em = t => t === 'tl' && nTL ? ` <em>${nTL}</em>` : t === 'jadwal' && nJd ? ` <em>${nJd}</em>` : '';
+    const tabs = `<div class="tabs sv-tabs">${ok.map(t => `<button class="tab ${v.tab === t ? 'on' : ''}" data-act="tab" data-p="sv.tab" data-v="${t}">${SV_TAB[t]}${em(t)}</button>`).join('')}</div>`;
+    const ket = isKS() ? 'Jadwalkan, laksanakan, analisis, dan tindak lanjuti supervisi guru di sekolah Anda' : isPW() ? `Supervisi guru di ${esc((D.sekolah || {}).nama_sekolah || 'sekolah binaan')} dan catatan pembinaan`
+      : isAdm() ? 'Rekap supervisi Kepala Sekolah & Pengawas (hanya lihat)' : 'Jadwal, hasil, dan tindak lanjut supervisi untuk Anda';
+    const B = { monitor: svMonitor, jadwal: svJadwal, observasi: d => svDaftar(d, 'observasi'), perangkat: d => svDaftar(d, 'perangkat'), hasil: svAnalisis, tl: svTL, laporan: svLaporan };
+    const warn = S._svErr ? `<div class="note sv-warn">${ic('alert', 16)} Jadwal Supervisi dan Tindak Lanjut membutuhkan tabel baru. Minta Admin menjalankan ulang file SQL terbaru di Supabase (${esc(S._svErr.message || S._svErr)}).</div>` : '';
+    return phead(isAdmin() ? 'Supervisi Akademik' : 'Supervisi Saya', ket, svActs()) + tabs + warn + await B[v.tab](data);
   }
 };
 function svActs() {
-  const t = S.sv.tab;
-  if (t === 'hasil' && isKS()) return `<button class="btn pri" data-act="svEdit">${ic('plus', 16)} Isi Supervisi</button>`;
-  if (t === 'binaan' && isPW()) return `<button class="btn pri" data-act="pbEdit">${ic('plus', 16)} Tulis Catatan</button>`;
-  if (t === 'hasil' && !isKS() && isAdmin()) return roTag('Diisi Kepala Sekolah');
-  if (t === 'binaan' && !isPW() && !isKS()) return roTag('Diisi Pengawas');
+  const t = S.sv.tab, sup = svSup(), ro = isAdmin() && !sup ? roTag('Diisi Kepala Sekolah / Pengawas') : '';
+  if (t === 'jadwal') return sup ? `<button class="btn pri" data-act="jdEdit">${ic('plus', 16)} Tambah Jadwal</button>` : ro;
+  if (t === 'observasi') return sup ? `<button class="btn pri" data-act="svEdit" data-mode="observasi">${ic('plus', 16)} Isi Observasi</button>` : ro;
+  if (t === 'perangkat') return sup ? `<button class="btn pri" data-act="svEdit" data-mode="perangkat">${ic('plus', 16)} Periksa Perangkat</button>` : ro;
+  if (t === 'tl') {
+    if (S.sv.tls === 'pembinaan') return isPW() ? `<button class="btn pri" data-act="pbEdit">${ic('plus', 16)} Tulis Catatan</button>` : (isAdmin() && !isKS() ? roTag('Diisi Pengawas') : '');
+    return sup ? `<button class="btn pri" data-act="tlEdit">${ic('plus', 16)} Tambah Tindak Lanjut</button>` : ro;
+  }
   return '';
 }
+/* pemilih "oleh" (supervisor) untuk daftar & rekap */
+const svOlehSel = (p = 'sv.oleh', val = S.sv.oleh) => isAdmin() ? `<select class="inp" data-ch="set" data-p="${p}" aria-label="Supervisor">${optHTML([...(svSup() ? [{ v: 'saya', l: 'Catatan saya' }] : []), { v: 'kepsek', l: 'Oleh Kepala Sekolah' }, { v: 'pengawas', l: 'Oleh Pengawas' }], val, 'Semua supervisor')}</select>` : '';
+const svTAChk = () => `<label class="sw" style="font-size:13px"><input type="checkbox" data-ch="svSemua" ${S.sv.semua ? 'checked' : ''}> Semua tahun ajaran</label>`;
+CH.svSemua = el => { S.sv.semua = el.checked; renderView(true); };
+const svTAKet = () => { const ta = taAktif(); return S.sv.semua || !ta ? 'Semua tahun ajaran' : `Tahun ajaran ${ta.tahun} ${ta.semester}`; };
+
 /* --- Monitoring Administrasi: per guru pada bulan terpilih --- */
 async function svMonitor({ sv, pb }) {
   const bln = S.sv.bln, [d0, d1full] = monthRange(bln), t = today(), d1 = d1full < t ? d1full : t;
@@ -5803,9 +5899,9 @@ async function svMonitor({ sv, pb }) {
   const bulanOpt = Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; return { v: k, l: `${BLN[d.getMonth()]} ${d.getFullYear()}` }; });
   return `<div class="sumcards"><div class="stat">${bub('users', 'g-blue')}<div><b>${guru.length}</b><small>Guru aktif</small></div></div><div class="stat">${bub('book', 'g-mint')}<div><b>${rata == null ? '-' : rata + '%'}</b><small>Rata-rata keterisian jurnal</small></div></div><div class="stat">${bub('clipcheck', 'g-vio')}<div><b>${sudah.size}/${guru.length}</b><small>Guru disupervisi (semester ini)</small></div></div><div class="stat">${bub('msg', 'g-ora')}<div><b>${pbOpen}</b><small>Pembinaan belum selesai</small></div></div></div>
   <div class="card"><div class="toolbar"><select class="inp" data-ch="set" data-p="sv.bln" aria-label="Bulan">${optHTML(bulanOpt, bln)}</select><span class="muted" style="font-size:12.5px">${lalu ? 'Sesi terjadwal dihitung untuk seluruh hari Senin–Sabtu bulan itu.' : 'Sesi terjadwal dihitung dari awal bulan sampai hari ini (Senin–Sabtu).'} Rata-rata nilai supervisi: <b>${svNum(avg)}</b> ${avg != null ? svPredB(avg) : ''}</span><span class="sp"></span><button class="btn" data-act="svMonPrint">${ic('print', 16)} Cetak</button></div>
-  ${rows.length ? `<div class="tbl-wrap"><table class="tbl sv-mon"><thead><tr><th>Guru</th><th>Tugas</th><th class="c">Sesi terjadwal</th><th class="c">Jurnal</th><th style="min-width:150px">Keterisian jurnal</th><th class="c">Hari absensi</th><th class="c">Penilaian</th><th>Supervisi terakhir</th>${isKS() ? '<th></th>' : ''}</tr></thead><tbody>
+  ${rows.length ? `<div class="tbl-wrap"><table class="tbl sv-mon"><thead><tr><th>Guru</th><th>Tugas</th><th class="c">Sesi terjadwal</th><th class="c">Jurnal</th><th style="min-width:150px">Keterisian jurnal</th><th class="c">Hari absensi</th><th class="c">Penilaian</th><th>Supervisi terakhir</th>${svSup() ? '<th></th>' : ''}</tr></thead><tbody>
   ${rows.map(r => `<tr><td><div class="who">${avatar(r.g.nama || r.g.username)}<div><b>${esc(r.g.nama || r.g.username)}</b><small>${esc(r.g.nip || '')}</small></div></div></td><td style="font-size:12.5px">${tugas(r)}</td><td class="c">${r.sesi}</td><td class="c">${r.nj}</td><td><div class="sv-prog">${bar(r.pct)}</div></td><td class="c">${r.hariAbs}</td><td class="c">${r.np}</td>
-  <td>${r.last ? `<button class="sv-link" data-act="svLihat" data-id="${r.last.id}">${esc(fmtD(r.last.tanggal))}</button><br>${r.last.status === 'Selesai' ? `${svNum(r.last.nilai)} ${svPredB(r.last.nilai)}` : '<span class="badge b-warn">Dijadwalkan</span>'}` : '<span class="muted">Belum</span>'}</td>${isKS() ? `<td class="r"><button class="btn sm" data-act="svEdit" data-guru="${r.g.id}">${ic('clipcheck', 14)} Supervisi</button></td>` : ''}</tr>`).join('')}</tbody></table></div>` : empty('users', 'Belum ada guru', 'Admin menambahkan akun guru di Pengaturan → Akun Pengguna.')}</div>`;
+  <td>${r.last ? `<button class="sv-link" data-act="svLihat" data-id="${r.last.id}">${esc(fmtD(r.last.tanggal))}</button><br>${r.last.status === 'Selesai' ? `${svNum(r.last.nilai)} ${svPredB(r.last.nilai)}` : '<span class="badge b-warn">Draf</span>'}` : '<span class="muted">Belum</span>'}</td>${svSup() ? `<td class="r sv-aksi"><button class="btn sm" data-act="jdEdit" data-guru="${r.g.id}">${ic('cal', 14)} Jadwalkan</button><button class="btn sm" data-act="svEdit" data-mode="observasi" data-guru="${r.g.id}">${ic('clipcheck', 14)} Observasi</button></td>` : ''}</tr>`).join('')}</tbody></table></div>` : empty('users', 'Belum ada guru', 'Admin menambahkan akun guru di Pengaturan → Akun Pengguna.')}</div>`;
 }
 ACT.svMonPrint = () => {
   const tb = $('.sv-mon'); if (!tb) return;
@@ -5814,77 +5910,216 @@ ACT.svMonPrint = () => {
   printHTML(`MONITORING ADMINISTRASI GURU \u2014 ${BLN[Number(m) - 1].toUpperCase()} ${y}`, tableHTML(['No', 'Guru', 'Tugas', 'Sesi', 'Jurnal', 'Keterisian', 'Hari Absensi', 'Penilaian', 'Supervisi Terakhir'], rows), true, svTtdPimpinan());
 };
 const svTtdPimpinan = () => isPW() ? { jab: 'Pengawas Sekolah', nama: S.user.nama || S.user.username, nip: S.user.nip || '-' } : { jab: 'Kepala Sekolah', nama: (D.sekolah || {}).kepala_sekolah || (isKS() ? S.user.nama : '') || '..............', nip: (D.sekolah || {}).nip_kepsek || (isKS() ? S.user.nip : '') || '-', kiri: '-' };
-/* --- Hasil Supervisi --- */
-function svHasil({ sv, svAll, ta }) {
-  const v = S.sv, list = (v.semua ? svAll : sv).filter(x => (!v.guru || x.guru_id === v.guru) && (!v.ins || x.instrumen === v.ins));
-  const gOpts = (D.guru || []).map(g => ({ v: g.id, l: g.nama || g.username }));
-  const tb = list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th>${isAdmin() ? '<th>Guru</th>' : ''}<th>Instrumen</th><th>Kelas / Mapel</th><th class="c">Nilai</th><th>Predikat</th><th>Status</th><th></th></tr></thead><tbody>
-  ${list.map(x => `<tr><td style="white-space:nowrap">${esc(fmtD(x.tanggal))}</td>${isAdmin() ? `<td><div class="who">${avatar(svNama(x.guru_id))}<b>${esc(svNama(x.guru_id))}</b></div></td>` : ''}<td><span class="badge ${x.instrumen === 'Perencanaan' ? 'b-vio' : x.instrumen === 'Penilaian' ? 'b-ora' : 'b-pink'}">${esc(x.instrumen)}</span></td>
-  <td>${esc([K(x.kelas_id) ? 'Kelas ' + K(x.kelas_id).nama : '', (M(x.mapel_id) || {}).nama].filter(Boolean).join(' • ') || '-')}</td><td class="c"><b>${x.status === 'Selesai' ? svNum(x.nilai) : '-'}</b></td><td>${x.status === 'Selesai' ? svPredB(x.nilai) : ''}</td><td>${x.status === 'Selesai' ? '<span class="badge b-ok">Selesai</span>' : '<span class="badge b-warn">Dijadwalkan</span>'}</td>
-  <td class="r"><button class="btn sm" data-act="svLihat" data-id="${x.id}">${ic('eye', 14)} Lihat</button>${isKS() ? `<button class="ib" data-act="svEdit" data-id="${x.id}" title="Ubah">${ic('edit', 16)}</button><button class="ib bad" data-act="svDel" data-id="${x.id}" title="Hapus">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`
-    : empty('clipcheck', 'Belum ada supervisi', isKS() ? 'Klik Isi Supervisi untuk menjadwalkan atau mencatat hasil supervisi guru.' : isAdmin() ? 'Kepala Sekolah belum mencatat supervisi akademik.' : 'Hasil supervisi Kepala Sekolah untuk Anda akan tampil di sini.');
-  return `<div class="card"><div class="toolbar">${isAdmin() ? `<select class="inp" data-ch="set" data-p="sv.guru" aria-label="Guru">${optHTML(gOpts, v.guru, 'Semua guru')}</select>` : ''}<select class="inp" data-ch="set" data-p="sv.ins" aria-label="Instrumen">${optHTML(Object.keys(SV_INS).map(k => ({ v: k, l: k })), v.ins, 'Semua instrumen')}</select>
-  <label class="sw" style="font-size:13px"><input type="checkbox" data-ch="svSemua" ${v.semua ? 'checked' : ''}> Semua tahun ajaran</label><span class="sp"></span>${list.length && isAdmin() ? `<button class="btn" data-act="svRekapPrint">${ic('print', 16)} Cetak Rekap</button>` : ''}</div>
-  ${!v.semua && ta ? `<p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Tahun ajaran ${esc(ta.tahun)} ${esc(ta.semester)}. Skor tiap butir: 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Sangat Baik. Predikat: ≥ 91 Amat Baik, 81–90 Baik, 71–80 Cukup, ≤ 70 Kurang.</p>` : ''}${tb}</div>`;
-}
-CH.svSemua = el => { S.sv.semua = el.checked; renderView(true); };
+
+
+/* --- Jadwal Supervisi --- */
+const JD_ST = { Dijadwalkan: 'b-warn', Selesai: 'b-ok', Ditunda: 'b-ora', Batal: 'b-bad' };
+const JD_JENIS = ['Observasi', 'Perangkat', 'Observasi & Perangkat'];
+const jdWaktu = x => x && x.jam_mulai ? `${hm(x.jam_mulai)}${x.jam_selesai ? '\u2013' + hm(x.jam_selesai) : ''}` : '';
+const jdRec = id => ((S._sv || {}).jdAll || []).find(x => x.id === id);
 const svRec = id => ((S._sv || {}).svAll || []).find(x => x.id === id);
+function svJadwal(d) {
+  const v = S.sv, jb = v.jb || '', t = today();
+  const okB = x => !jb || String(x.tanggal).startsWith(jb);
+  const L = svFil(d.jd).filter(x => okB(x) && (!v.jst || x.status === v.jst));
+  // lembar supervisi lama berstatus "Dijadwalkan" (sebelum ada menu jadwal) tetap tampil di sini sebagai draf
+  const draf = (!v.jst || v.jst === 'Dijadwalkan') ? svFil(d.sv).filter(x => x.status === 'Dijadwalkan' && !x.jadwal_id && okB(x)) : [];
+  const key = x => (x.tanggal >= t ? '0' + x.tanggal : '1' + String(99999999 - Number(String(x.tanggal).replace(/-/g, ''))).padStart(8, '0')) + (x.jam_mulai || '');
+  const rows = [...L.map(j => ({ j, x: j })), ...draf.map(s => ({ s, x: s }))].sort((a, b) => key(a.x).localeCompare(key(b.x)));
+  const bln = [...new Set([t.slice(0, 7), ...d.jd.map(x => String(x.tanggal).slice(0, 7))])].sort().reverse().map(k => { const [y, m] = k.split('-'); return { v: k, l: `${BLN[Number(m) - 1]} ${y}` }; });
+  const cnt = s => d.jd.filter(x => x.status === s).length, dekat = d.jd.filter(x => x.status === 'Dijadwalkan' && x.tanggal >= t && x.tanggal <= addDays(t, 7)).length;
+  const aksi = r => {
+    if (r.s) return svMilik(r.s) ? `<button class="btn sm pri" data-act="svEdit" data-id="${r.s.id}">${ic('clipcheck', 14)} Lanjutkan penilaian</button>` : `<button class="btn sm" data-act="svLihat" data-id="${r.s.id}">${ic('eye', 14)} Lihat</button>`;
+    const j = r.j, hasil = d.svAll.filter(s => s.jadwal_id === j.id), b = [];
+    if (svMilik(j) && !['Selesai', 'Batal'].includes(j.status)) {
+      if (j.jenis !== 'Perangkat') b.push(`<button class="btn sm pri" data-act="svEdit" data-mode="observasi" data-jadwal="${j.id}">${ic('clipcheck', 14)} Observasi</button>`);
+      if (j.jenis !== 'Observasi') b.push(`<button class="btn sm pri" data-act="svEdit" data-mode="perangkat" data-jadwal="${j.id}">${ic('file', 14)} Perangkat</button>`);
+    }
+    hasil.forEach(s => b.push(`<button class="btn sm ghost" data-act="svLihat" data-id="${s.id}" title="Lihat hasil: ${esc(SV_INS_L[s.instrumen] || s.instrumen)}">${ic('eye', 14)} ${s.instrumen === 'Pelaksanaan' ? 'Observasi' : 'Perangkat'}${s.status === 'Selesai' ? ' ' + svNum(s.nilai) : ''}</button>`));
+    if (svMilik(j)) b.push(`<button class="ib" data-act="jdEdit" data-id="${j.id}" title="Ubah jadwal">${ic('edit', 16)}</button><button class="ib bad" data-act="jdDel" data-id="${j.id}" title="Hapus jadwal">${ic('trash', 16)}</button>`);
+    return b.join('');
+  };
+  const tb = rows.length ? `<div class="tbl-wrap"><table class="tbl sv-jd"><thead><tr><th>Tanggal</th><th>${isAdmin() ? 'Guru / kelas' : 'Kelas / mapel'}</th><th>Jenis & status</th><th>Supervisor</th><th></th></tr></thead><tbody>
+    ${rows.map(r => { const x = r.x, lalu = x.tanggal < t, km = `${esc(svKM(x))}${r.j && x.catatan ? `<br><small class="muted">${esc(x.catatan)}</small>` : ''}`; return `<tr class="${r.j && x.tanggal === t ? 'sv-today' : ''}"><td style="white-space:nowrap"><b>${esc(HARI[hariIdx(x.tanggal)] || '')}</b><br>${esc(fmtD(x.tanggal))}${r.j && jdWaktu(x) ? `<br><small class="muted">${ic('clock', 12)} ${esc(jdWaktu(x))}</small>` : ''}</td>
+      <td>${isAdmin() ? `<div class="who">${avatar(svNama(x.guru_id))}<div><b>${esc(svNama(x.guru_id))}</b><small>${km}</small></div></div>` : km}</td>
+      <td>${r.j ? `<span class="badge ${x.jenis === 'Observasi' ? 'b-pink' : x.jenis === 'Perangkat' ? 'b-ok' : 'b-vio'}">${esc(x.jenis)}</span><br><span class="badge ${JD_ST[x.status] || ''}" style="margin-top:4px">${esc(x.status)}</span>${x.status === 'Dijadwalkan' && lalu ? ' <small class="muted">lewat tanggal</small>' : ''}` : `${svInsB(x.instrumen)}<br><span class="badge b-warn" style="margin-top:4px">Draf lembar</span>`}</td>
+      <td style="font-size:12.5px">${esc(svOleh(x))}</td><td class="r sv-aksi">${aksi(r)}</td></tr>`; }).join('')}</tbody></table></div>`
+    : empty('cal', 'Belum ada jadwal supervisi', svSup() ? 'Klik Tambah Jadwal untuk merencanakan observasi kelas atau pemeriksaan perangkat guru.' : isAdmin() ? 'Kepala Sekolah / Pengawas belum membuat jadwal supervisi.' : 'Jadwal supervisi untuk Anda akan tampil di sini.');
+  return `<div class="sumcards"><div class="stat">${bub('cal', 'g-ora')}<div><b>${cnt('Dijadwalkan')}</b><small>Dijadwalkan</small></div></div><div class="stat">${bub('clock', 'g-blue')}<div><b>${dekat}</b><small>Dalam 7 hari ke depan</small></div></div>
+    <div class="stat">${bub('ok', 'g-mint')}<div><b>${cnt('Selesai')}</b><small>Terlaksana</small></div></div><div class="stat">${bub('alert', 'g-coral')}<div><b>${cnt('Ditunda') + cnt('Batal')}</b><small>Ditunda / batal</small></div></div></div>
+    <div class="card"><div class="toolbar"><select class="inp" data-ch="set" data-p="sv.jb" aria-label="Bulan">${optHTML(bln, jb, 'Semua bulan')}</select><select class="inp" data-ch="set" data-p="sv.jst" aria-label="Status">${optHTML(Object.keys(JD_ST).map(k => ({ v: k, l: k })), v.jst || '', 'Semua status')}</select>${svOlehSel()}${svTAChk()}
+    <span class="sp"></span>${rows.length && isAdmin() ? `<button class="btn" data-act="jdPrint">${ic('print', 16)} Cetak Jadwal</button>` : ''}</div>
+    ${!isAdmin() && rows.some(r => r.j && r.x.status === 'Dijadwalkan') ? `<p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Siapkan modul ajar dan perangkat pembelajaran sebelum jadwal supervisi.</p>` : ''}${tb}</div>`;
+}
+ACT.jdPrint = () => {
+  const d = S._sv || {}, v = S.sv, jb = v.jb || '';
+  const L = svFil(d.jd || []).filter(x => (!jb || String(x.tanggal).startsWith(jb)) && (!v.jst || x.status === v.jst)).sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || String(a.jam_mulai || '').localeCompare(String(b.jam_mulai || '')));
+  printHTML(`JADWAL SUPERVISI AKADEMIK \u2014 ${svTAKet().toUpperCase()}`, tableHTML(['No', 'Hari, Tanggal', 'Waktu', 'Guru', 'Kelas / Mapel', 'Jenis', 'Supervisor', 'Status'],
+    L.map((x, i) => [i + 1, fmtLong(x.tanggal), jdWaktu(x) || '-', svNama(x.guru_id), svKM(x), x.jenis, svOleh(x), x.status])), true, svTtdOleh(v.oleh));
+};
+/* Formulir jadwal: pilihan kelas & mapel mengikuti penugasan guru; petunjuk jam pelajaran guru pada hari terpilih */
+const svKOpt = g => [...new Set(D.penugasan.filter(p => !g || p.guru_id === g).map(p => p.kelas_id).concat(D.kelas.filter(k => g && k.guru_kelas_id === g).map(k => k.id)))].map(K).filter(Boolean).sort(kSort).map(k => ({ v: k.id, l: 'Kelas ' + k.nama }));
+const svMOpt = (g, kid) => D.penugasan.filter(p => (!g || p.guru_id === g) && (!kid || p.kelas_id === kid)).map(p => M(p.mapel_id)).filter(Boolean).filter((m, i, a) => a.indexOf(m) === i).sort(byUrut).map(m => ({ v: m.id, l: m.nama }));
+function jdHint() {
+  const f = $('#modal form'), o = $('#jdHint'); if (!f || !o) return;
+  const g = f.elements.guru_id.value, tg = f.elements.tanggal.value;
+  if (!g || !tg) { o.innerHTML = ''; return; }
+  const h = hariIdx(tg), mine = (m, k) => D.penugasan.some(p => p.guru_id === g && p.mapel_id === m && p.kelas_id === k);
+  const jam = new Map((D.jam_pelajaran || []).filter(j => j.jam_ke != null).map(j => [j.jam_ke, j]));
+  const js = D.jadwal.filter(j => j.hari === h && j.mapel_id && mine(j.mapel_id, j.kelas_id)).sort((a, b) => a.jam_ke - b.jam_ke);
+  if (!js.length) { o.innerHTML = `<span class="muted">${esc(HARI[h] || '')}: tidak ada jam mengajar guru ini di Jadwal Pelajaran.</span>`; return; }
+  const grp = []; js.forEach(j => { const l = grp[grp.length - 1]; if (l && l.kelas_id === j.kelas_id && l.mapel_id === j.mapel_id && j.jam_ke === l.akhir + 1) l.akhir = j.jam_ke; else grp.push({ kelas_id: j.kelas_id, mapel_id: j.mapel_id, awal: j.jam_ke, akhir: j.jam_ke }); });
+  o.innerHTML = `<span class="muted">Jam mengajar hari ${esc(HARI[h])} (klik untuk memakai):</span> ${grp.map(x => { const a = jam.get(x.awal), b = jam.get(x.akhir); return `<button type="button" class="chip" data-act="jdPakai" data-k="${x.kelas_id}" data-m="${x.mapel_id}" data-s="${a ? hm(a.mulai) : ''}" data-e="${b ? hm(b.selesai) : ''}">Jam ${x.awal}${x.akhir > x.awal ? '\u2013' + x.akhir : ''}${a ? ` \u2022 ${hm(a.mulai)}\u2013${b ? hm(b.selesai) : ''}` : ''} \u2022 ${esc((M(x.mapel_id) || {}).nama || '')} ${esc((K(x.kelas_id) || {}).nama || '')}</button>`; }).join('')}`;
+}
+ACT.jdPakai = el => {
+  const f = $('#modal form'); if (!f) return;
+  f.elements.kelas_id.innerHTML = optHTML(svKOpt(f.elements.guru_id.value), el.dataset.k, '\u2014 Pilih kelas \u2014');
+  f.elements.mapel_id.innerHTML = optHTML(svMOpt(f.elements.guru_id.value, el.dataset.k), el.dataset.m, '\u2014 Pilih mapel \u2014');
+  if (el.dataset.s) f.elements.jam_mulai.value = el.dataset.s; if (el.dataset.e) f.elements.jam_selesai.value = el.dataset.e;
+};
+CH.jdGuru = el => { CH.svGuru(el); jdHint(); };
+CH.jdHint = () => jdHint();
+ACT.jdEdit = el => {
+  if (!svSup()) return;
+  const rec = el.dataset.id ? jdRec(el.dataset.id) : null;
+  if (rec && !svMilik(rec)) { toast('Jadwal ini milik supervisor lain', 'bad'); return; }
+  const guru = svSasaran(rec && rec.guru_id);
+  if (!guru.length) { toast('Belum ada akun guru di sekolah ini.', 'bad'); return; }
+  const x = rec || { guru_id: el.dataset.guru || '', tanggal: addDays(today(), 1), jenis: 'Observasi & Perangkat', status: 'Dijadwalkan' };
+  const fm = openForm({
+    title: rec ? 'Ubah Jadwal Supervisi' : 'Tambah Jadwal Supervisi', wide: true, values: { ...x, jam_mulai: hm(x.jam_mulai), jam_selesai: hm(x.jam_selesai) },
+    note: '<div id="jdHint" class="sv-hint"></div>',
+    fields: [{ k: 'guru_id', l: 'Guru yang disupervisi', t: 'select', req: 1, ch: 'jdGuru', o: guru.map(g => ({ v: g.id, l: (g.nama || g.username) + (g.peran === 'kepsek' ? ' (Kepala Sekolah)' : '') })), ph: '\u2014 Pilih guru \u2014' },
+      { k: 'tanggal', l: 'Tanggal', t: 'date', req: 1 }, { k: 'jam_mulai', l: 'Jam mulai', t: 'time' }, { k: 'jam_selesai', l: 'Jam selesai', t: 'time' },
+      { k: 'kelas_id', l: 'Kelas', t: 'select', ch: 'svKelas', o: svKOpt(x.guru_id), ph: '\u2014 Pilih kelas \u2014' }, { k: 'mapel_id', l: 'Mata pelajaran', t: 'select', o: svMOpt(x.guru_id, x.kelas_id), ph: '\u2014 Pilih mapel \u2014' },
+      { k: 'jenis', l: 'Jenis supervisi', t: 'select', req: 1, o: JD_JENIS.map(v => ({ v, l: v })) }, ...(rec ? [{ k: 'status', l: 'Status', t: 'select', o: Object.keys(JD_ST).map(v => ({ v, l: v })) }] : []),
+      { k: 'catatan', l: 'Fokus / catatan untuk guru', t: 'textarea', w: 'full', rows: 2, ph: 'mis. Observasi pembelajaran berdiferensiasi; siapkan modul ajar dan LKPD' }],
+    onSubmit: async v => {
+      if (v.jam_mulai && v.jam_selesai && v.jam_selesai <= v.jam_mulai) throw new Error('Jam selesai harus setelah jam mulai');
+      const dup = ((S._sv || {}).jdAll || []).find(j => j.guru_id === v.guru_id && j.tanggal === v.tanggal && j.status !== 'Batal' && (!rec || j.id !== rec.id));
+      if (dup && !await confirmBox(`${svNama(v.guru_id)} sudah dijadwalkan disupervisi pada tanggal ini (${dup.jenis}${jdWaktu(dup) ? ', ' + jdWaktu(dup) : ''}). Tetap simpan?`, 'Simpan', { icon: 'cal' })) throw new Error('Penyimpanan dibatalkan \u2014 ubah tanggal atau guru');
+      if (rec) await dbUpdate('jadwal_supervisi', rec.id, v);
+      else { const ta = taAktif(); await dbInsert('jadwal_supervisi', [{ ...v, status: 'Dijadwalkan', tahun_ajaran_id: ta ? ta.id : null }]); }
+      S.sv.tab = 'jadwal'; toast('Jadwal supervisi tersimpan'); renderView(true);
+    },
+    onDelete: rec ? async () => { await dbDelete('jadwal_supervisi', [['id', 'eq', rec.id]]); toast('Jadwal dihapus'); renderView(true); } : null
+  });
+  const tg = fm.querySelector('[name=tanggal]'); if (tg) tg.dataset.ch = 'jdHint';
+  jdHint();
+};
+ACT.jdDel = async el => {
+  const x = jdRec(el.dataset.id); if (!svMilik(x) || !await confirmBox('Hapus jadwal supervisi ini? Hasil supervisi yang sudah diisi tidak ikut terhapus.')) return;
+  try { await dbDelete('jadwal_supervisi', [['id', 'eq', x.id]]); toast('Jadwal dihapus'); renderView(true); } catch (e) { toastErr(e); }
+};
+/* status jadwal otomatis "Selesai" bila semua jenis yang direncanakan sudah dinilai */
+async function svJdSync(jid) {
+  if (!jid) return;
+  const j = jdRec(jid) || (await dbList('jadwal_supervisi', { f: [['id', 'eq', jid]] }))[0];
+  if (!j || !svMilik(j) || j.status !== 'Dijadwalkan') return;
+  const H = (await dbList('supervisi', { f: [['jadwal_id', 'eq', jid]] })).filter(x => x.status === 'Selesai');
+  const obs = H.some(x => x.instrumen === 'Pelaksanaan'), prk = H.some(x => SV_PRK.includes(x.instrumen));
+  if (j.jenis === 'Observasi' ? obs : j.jenis === 'Perangkat' ? prk : obs && prk) await dbUpdate('jadwal_supervisi', jid, { status: 'Selesai' });
+}
+
+/* --- Observasi Pembelajaran & Pemeriksaan Perangkat (daftar lembar supervisi) --- */
+function svDaftar(d, mode) {
+  const v = S.sv, obs = mode === 'observasi', set = obs ? ['Pelaksanaan'] : SV_PRK;
+  const list = svFil(v.semua ? d.svAll : d.sv).filter(x => set.includes(x.instrumen) && (!v.guru || x.guru_id === v.guru) && (obs || !v.ins || x.instrumen === v.ins));
+  const gOpts = (D.akun || []).filter(g => ['guru', 'kepsek'].includes(g.peran || 'guru')).map(g => ({ v: g.id, l: g.nama || g.username }));
+  const tb = list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th>${isAdmin() ? '<th>Guru</th>' : ''}${obs ? '' : '<th>Instrumen</th>'}<th>Kelas / Mapel</th><th>Supervisor</th><th class="c">Nilai</th><th>Predikat</th><th>Status</th><th></th></tr></thead><tbody>
+  ${list.map(x => `<tr><td style="white-space:nowrap">${esc(fmtD(x.tanggal))}</td>${isAdmin() ? `<td><div class="who">${avatar(svNama(x.guru_id))}<b>${esc(svNama(x.guru_id))}</b></div></td>` : ''}${obs ? '' : `<td>${svInsB(x.instrumen)}<br><small class="muted">${esc(SV_INS_L[x.instrumen] || '')}</small></td>`}
+  <td>${esc(svKM(x))}</td><td style="font-size:12.5px">${esc(svOleh(x))}</td><td class="c"><b>${x.status === 'Selesai' ? svNum(x.nilai) : '-'}</b></td><td>${x.status === 'Selesai' ? svPredB(x.nilai) : ''}</td><td>${x.status === 'Selesai' ? '<span class="badge b-ok">Selesai</span>' : '<span class="badge b-warn">Draf</span>'}</td>
+  <td class="r sv-aksi"><button class="btn sm" data-act="svLihat" data-id="${x.id}">${ic('eye', 14)} Lihat</button>${svMilik(x) ? `<button class="ib" data-act="svEdit" data-id="${x.id}" title="Ubah">${ic('edit', 16)}</button><button class="ib bad" data-act="svDel" data-id="${x.id}" title="Hapus">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+    : empty(obs ? 'clipcheck' : 'file', obs ? 'Belum ada observasi pembelajaran' : 'Belum ada pemeriksaan perangkat', svSup() ? `Klik ${obs ? 'Isi Observasi' : 'Periksa Perangkat'}, atau mulai dari jadwal di tab Jadwal Supervisi.` : isAdmin() ? 'Kepala Sekolah / Pengawas belum mencatat hasil.' : 'Hasil supervisi untuk Anda akan tampil di sini.');
+  return `<div class="card"><div class="toolbar">${isAdmin() ? `<select class="inp" data-ch="set" data-p="sv.guru" aria-label="Guru">${optHTML(gOpts, v.guru, 'Semua guru')}</select>` : ''}${obs ? '' : `<select class="inp" data-ch="set" data-p="sv.ins" aria-label="Instrumen">${optHTML(SV_PRK.map(k => ({ v: k, l: SV_INS_L[k] })), SV_PRK.includes(v.ins) ? v.ins : '', 'Semua instrumen')}</select>`}${svOlehSel()}${svTAChk()}
+  <span class="sp"></span>${list.length && isAdmin() ? `<button class="btn" data-act="svRekapPrint" data-mode="${mode}">${ic('print', 16)} Cetak Rekap</button>` : ''}</div>
+  <p class="muted" style="font-size:12.5px;margin:-4px 0 10px">${esc(svTAKet())}. ${obs ? `Skor tiap butir: ${svSkorKet('Pelaksanaan')}.` : `Kelengkapan perangkat: ${svSkorKet('Perangkat')}. Telaah modul ajar & asesmen: ${svSkorKet('Penilaian')}.`} Predikat: \u2265 91 Amat Baik, 81\u201390 Baik, 71\u201380 Cukup, \u2264 70 Kurang.</p>${tb}</div>`;
+}
 ACT.svLihat = el => {
   const x = svRec(el.dataset.id); if (!x) return;
-  const bt = Array.isArray(x.butir) ? x.butir : [];
-  openModal(`Supervisi ${esc(x.instrumen)} \u2014 ${esc(svNama(x.guru_id))}`, `<div class="sv-det">
-  <div class="sv-meta"><div><small>Tanggal</small><b>${esc(fmtD(x.tanggal))}</b></div><div><small>Kelas / Mapel</small><b>${esc([K(x.kelas_id) ? 'Kelas ' + K(x.kelas_id).nama : '', (M(x.mapel_id) || {}).nama].filter(Boolean).join(' • ') || '-')}</b></div><div><small>Supervisor</small><b>${esc(svNama(x.supervisor_id, x.supervisor_nama))}</b></div><div><small>Nilai</small><b>${x.status === 'Selesai' ? svNum(x.nilai) + ' ' + svPredB(x.nilai) : '<span class="badge b-warn">Dijadwalkan</span>'}</b></div></div>
-  ${bt.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">No</th><th>Butir yang diamati</th><th class="c">Skor</th></tr></thead><tbody>${bt.map((b, i) => `<tr><td class="c">${i + 1}</td><td>${esc(b.b)}</td><td class="c">${b.s ? `<span class="kk-lv lv${b.s}">${b.s} \u2022 ${SV_SKOR[b.s]}</span>` : '<span class="muted">-</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}
-  <div class="frm" style="margin-top:12px"><div class="fld full"><label>Catatan / temuan</label><div class="sv-txt">${esc(x.catatan || '-')}</div></div><div class="fld full"><label>Rencana tindak lanjut</label><div class="sv-txt">${esc(x.tindak_lanjut || '-')}</div></div></div>
-  <div class="m-f" style="padding:14px 0 4px"><span class="sp"></span>${isKS() ? `<button class="btn" data-act="svEdit" data-id="${x.id}">${ic('edit', 15)} Ubah</button>` : ''}<button class="btn pri" data-act="svPrint" data-id="${x.id}">${ic('print', 15)} Cetak Lembar Supervisi</button></div></div>`, { wide: true });
+  const bt = Array.isArray(x.butir) ? x.butir : [], tl = ((S._sv || {}).tlAll || []).filter(t => t.supervisi_id === x.id), j = x.jadwal_id ? jdRec(x.jadwal_id) : null;
+  openModal(`${esc(SV_INS_L[x.instrumen] || x.instrumen)} \u2014 ${esc(svNama(x.guru_id))}`, `<div class="sv-det">
+  <div class="sv-meta"><div><small>Tanggal</small><b>${esc(fmtD(x.tanggal))}</b></div><div><small>Kelas / Mapel</small><b>${esc(svKM(x))}</b></div><div><small>Supervisor</small><b>${esc(svOleh(x))}</b></div><div><small>Nilai</small><b>${x.status === 'Selesai' ? svNum(x.nilai) + ' ' + svPredB(x.nilai) : '<span class="badge b-warn">Draf</span>'}</b></div></div>
+  ${j ? `<p class="muted" style="font-size:12.5px;margin:-6px 0 10px">${ic('cal', 13)} Dari jadwal ${esc(fmtLong(j.tanggal))}${jdWaktu(j) ? ', ' + esc(jdWaktu(j)) : ''} (${esc(j.jenis)})</p>` : ''}
+  ${bt.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">No</th><th>${x.instrumen === 'Perangkat' ? 'Perangkat pembelajaran' : 'Butir yang diamati'}</th><th class="c">Skor</th></tr></thead><tbody>${bt.map((b, i) => `<tr><td class="c">${i + 1}</td><td>${esc(b.b)}</td><td class="c">${b.s ? `<span class="kk-lv lv${b.s}">${b.s} \u2022 ${esc(svSkorL(x.instrumen, b.s))}</span>` : '<span class="muted">-</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <div class="frm" style="margin-top:12px"><div class="fld full"><label>Catatan / temuan</label><div class="sv-txt">${esc(x.catatan || '-')}</div></div><div class="fld full"><label>Rencana tindak lanjut (ringkas)</label><div class="sv-txt">${esc(x.tindak_lanjut || '-')}</div></div>
+  ${tl.length ? `<div class="fld full"><label>Tindak lanjut tercatat</label>${tl.map(t => `<div class="sv-txt" style="margin-bottom:6px"><b>${esc(t.aspek)}</b> \u2022 ${esc(t.bentuk)} \u2022 <span class="badge ${TL_ST[t.status] || ''}">${esc(t.status)}</span><br>${esc(t.rencana)}</div>`).join('')}</div>` : ''}</div>
+  <div class="m-f" style="padding:14px 0 4px"><span class="sp"></span>${svMilik(x) ? `<button class="btn" data-act="svEdit" data-id="${x.id}">${ic('edit', 15)} Ubah</button>${x.status === 'Selesai' ? `<button class="btn" data-act="tlEdit" data-sv="${x.id}">${ic('flag', 15)} Rencanakan Tindak Lanjut</button>` : ''}` : ''}<button class="btn pri" data-act="svPrint" data-id="${x.id}">${ic('print', 15)} Cetak Lembar</button></div></div>`, { wide: true });
 };
 ACT.svPrint = el => {
   const x = svRec(el.dataset.id); if (!x) return; const bt = Array.isArray(x.butir) ? x.butir : [], g = GR(x.guru_id) || (x.guru_id === myId() ? S.user : {});
-  const sum = bt.reduce((a, b) => a + (Number(b.s) || 0), 0);
-  const body = `<p class="meta">Nama Guru: <b>${esc(g.nama || '-')}</b> \u2022 NIP ${esc(g.nip || '-')} \u2022 ${esc([K(x.kelas_id) ? 'Kelas ' + K(x.kelas_id).nama : '', (M(x.mapel_id) || {}).nama].filter(Boolean).join(' \u2022 ') || '-')} \u2022 Tanggal ${esc(fmtD(x.tanggal))}</p>
-  <table><thead><tr><th style="width:34px">No</th><th>Butir yang Diamati</th><th style="width:34px">1</th><th style="width:34px">2</th><th style="width:34px">3</th><th style="width:34px">4</th></tr></thead><tbody>${bt.map((b, i) => `<tr><td class="c">${i + 1}</td><td>${esc(b.b)}</td>${[1, 2, 3, 4].map(k => `<td class="c">${Number(b.s) === k ? '\u2713' : ''}</td>`).join('')}</tr>`).join('')}
+  const sum = bt.reduce((a, b) => a + (Number(b.s) || 0), 0), pw = svPeran(x) === 'pengawas';
+  const body = `<p class="meta">Nama Guru: <b>${esc(g.nama || svNama(x.guru_id))}</b> \u2022 NIP ${esc(g.nip || '-')} \u2022 ${esc(svKM(x))} \u2022 Tanggal ${esc(fmtD(x.tanggal))}</p>
+  <table><thead><tr><th style="width:34px">No</th><th>${x.instrumen === 'Perangkat' ? 'Perangkat Pembelajaran' : 'Butir yang Diamati'}</th><th style="width:34px">1</th><th style="width:34px">2</th><th style="width:34px">3</th><th style="width:34px">4</th></tr></thead><tbody>${bt.map((b, i) => `<tr><td class="c">${i + 1}</td><td>${esc(b.b)}</td>${[1, 2, 3, 4].map(k => `<td class="c">${Number(b.s) === k ? '\u2713' : ''}</td>`).join('')}</tr>`).join('')}
   <tr><td></td><td style="text-align:right"><b>Jumlah skor</b> (maksimal ${4 * bt.length})</td><td colspan="4" class="c"><b>${sum}</b></td></tr>
   <tr><td></td><td style="text-align:right"><b>Nilai = jumlah skor \u00f7 skor maksimal \u00d7 100</b></td><td colspan="4" class="c"><b>${svNum(x.nilai)} (${svPred(x.nilai)})</b></td></tr></tbody></table>
-  <p style="margin:10px 0 2px"><b>Keterangan skor:</b> 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Sangat Baik. <b>Predikat:</b> 91\u2013100 Amat Baik, 81\u201390 Baik, 71\u201380 Cukup, \u2264 70 Kurang.</p>
+  <p style="margin:10px 0 2px"><b>Keterangan skor:</b> ${esc(svSkorKet(x.instrumen))}. <b>Predikat:</b> 91\u2013100 Amat Baik, 81\u201390 Baik, 71\u201380 Cukup, \u2264 70 Kurang.</p>
   <p style="margin:8px 0 2px"><b>Catatan / temuan:</b> ${esc(x.catatan || '-')}</p><p style="margin:4px 0"><b>Rencana tindak lanjut:</b> ${esc(x.tindak_lanjut || '-')}</p>`;
-  printHTML(`INSTRUMEN SUPERVISI AKADEMIK \u2014 ${x.instrumen.toUpperCase()} PEMBELAJARAN`, body, false, { jab: 'Guru yang Disupervisi', nama: g.nama || '..............', nip: g.nip || '-', kiri: 'Supervisor,<br>Kepala Sekolah' });
+  const sup = svPeran(x) === 'pengawas' ? { kiri: 'Supervisor,<br>Pengawas Sekolah', kiriNama: svNama(x.supervisor_id, x.supervisor_nama), kiriNip: x.supervisor_id === myId() ? (S.user.nip || '-') : ((GR(x.supervisor_id) || {}).nip || '-') } : { kiri: 'Supervisor,<br>Kepala Sekolah' };
+  printHTML(`INSTRUMEN SUPERVISI AKADEMIK \u2014 ${(SV_INS_L[x.instrumen] || x.instrumen).toUpperCase()}`, body, false, { jab: 'Guru yang Disupervisi', nama: g.nama || svNama(x.guru_id), nip: g.nip || '-', ...sup, pw });
 };
-ACT.svRekapPrint = () => {
-  const v = S.sv, d = S._sv || {}, list = (v.semua ? d.svAll : d.sv || []).filter(x => (!v.guru || x.guru_id === v.guru) && (!v.ins || x.instrumen === v.ins));
-  const rows = list.map((x, i) => [i + 1, fmtD(x.tanggal), svNama(x.guru_id), x.instrumen, [K(x.kelas_id) ? 'Kelas ' + K(x.kelas_id).nama : '', (M(x.mapel_id) || {}).nama].filter(Boolean).join(' / ') || '-', x.status === 'Selesai' ? svNum(x.nilai) : '-', x.status === 'Selesai' ? svPred(x.nilai) : 'Dijadwalkan', x.tindak_lanjut || '-']);
-  const ta = taAktif();
-  printHTML(`REKAP SUPERVISI AKADEMIK${!v.semua && ta ? ` \u2014 ${ta.tahun} ${ta.semester.toUpperCase()}` : ''}`, tableHTML(['No', 'Tanggal', 'Guru', 'Instrumen', 'Kelas / Mapel', 'Nilai', 'Predikat', 'Tindak Lanjut'], rows), true, svTtdPimpinan());
+ACT.svRekapPrint = el => {
+  const v = S.sv, d = S._sv || {}, obs = el.dataset.mode === 'observasi', set = obs ? ['Pelaksanaan'] : SV_PRK;
+  const list = svFil(v.semua ? d.svAll : d.sv || []).filter(x => set.includes(x.instrumen) && (!v.guru || x.guru_id === v.guru) && (obs || !v.ins || x.instrumen === v.ins));
+  const rows = list.map((x, i) => [i + 1, fmtD(x.tanggal), svNama(x.guru_id), ...(obs ? [] : [SV_INS_L[x.instrumen] || x.instrumen]), svKM(x), svOleh(x), x.status === 'Selesai' ? svNum(x.nilai) : '-', x.status === 'Selesai' ? svPred(x.nilai) : 'Draf', x.tindak_lanjut || '-']);
+  printHTML(`REKAP ${obs ? 'OBSERVASI PEMBELAJARAN' : 'PEMERIKSAAN PERANGKAT PEMBELAJARAN'} \u2014 ${svTAKet().toUpperCase()}`, tableHTML(['No', 'Tanggal', 'Guru', ...(obs ? [] : ['Instrumen']), 'Kelas / Mapel', 'Supervisor', 'Nilai', 'Predikat', 'Tindak Lanjut'], rows), true, svTtdOleh(v.oleh));
 };
 ACT.svDel = async el => {
-  if (!isKS() || !await confirmBox('Hapus catatan supervisi ini?')) return;
-  try { await dbDelete('supervisi', [['id', 'eq', el.dataset.id]]); toast('Supervisi dihapus'); renderView(true); } catch (e) { toastErr(e); }
+  const x = svRec(el.dataset.id);
+  if (!svMilik(x) || !await confirmBox('Hapus lembar supervisi ini?')) return;
+  try { await dbDelete('supervisi', [['id', 'eq', x.id]]); closeModal(); toast('Lembar supervisi dihapus'); renderView(true); } catch (e) { toastErr(e); }
 };
-/* Formulir supervisi (Kepala Sekolah): pilih guru, instrumen, skor tiap butir — nilai & predikat dihitung langsung */
+/* Formulir lembar supervisi: skor tiap butir — nilai & predikat dihitung langsung; perangkat dilengkapi bukti dari aplikasi */
 function svButirHTML(ins, bt) {
-  const items = SV_INS[ins] || [], old = new Map((bt || []).map(b => [b.b, Number(b.s) || 0]));
-  return `<div class="tbl-wrap sv-btr"><table class="tbl"><thead><tr><th class="c">No</th><th>Butir yang diamati</th><th class="c" style="min-width:150px">Skor</th></tr></thead><tbody>${items.map((b, i) => { const sk = old.get(b) || 0; return `<tr><td class="c">${i + 1}</td><td>${esc(b)}</td><td class="c"><select class="kk-sel lv${sk}" name="s_${i}" data-ch="svSkor"><option value="">\u2014</option>${[4, 3, 2, 1].map(k => `<option value="${k}" ${sk === k ? 'selected' : ''}>${k} \u2022 ${SV_SKOR[k]}</option>`).join('')}</select></td></tr>`; }).join('')}</tbody></table></div>`;
+  const items = SV_INS[ins] || [], old = new Map((bt || []).map(b => [b.b, Number(b.s) || 0])), bk = ins === 'Perangkat' ? (S._svBukti || {}) : {};
+  return `<div class="tbl-wrap sv-btr"><table class="tbl"><thead><tr><th class="c">No</th><th>${ins === 'Perangkat' ? 'Perangkat pembelajaran' : 'Butir yang diamati'}</th><th class="c" style="min-width:170px">Skor</th></tr></thead><tbody>${items.map((b, i) => { const sk = old.get(b) || 0; return `<tr><td class="c">${i + 1}</td><td>${esc(b)}${bk[i] ? `<br><small class="sv-bk">${ic('ok', 11)} ${esc(bk[i])}</small>` : ''}</td><td class="c"><select class="kk-sel lv${sk}" name="s_${i}" data-ch="svSkor"><option value="">\u2014</option>${[4, 3, 2, 1].map(k => `<option value="${k}" ${sk === k ? 'selected' : ''}>${k} \u2022 ${esc(svSkorL(ins, k))}</option>`).join('')}</select></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+/* Bukti administrasi di aplikasi (semester berjalan) untuk pemeriksaan kelengkapan perangkat */
+async function svBukti(g) {
+  S._svBukti = {}; if (!g) return '';
+  const [d0, d1] = rpPeriode(), f = [['tanggal', 'gte', d0], ['tanggal', 'lte', d1]];
+  const [jur, abs, har, pen, an] = await Promise.all(['jurnal', 'absensi', 'absensi_harian', 'penilaian', 'analisis_soal'].map(t => dbList(t, { f }).catch(() => [])));
+  const mine = (m, k) => D.penugasan.some(p => p.guru_id === g && p.mapel_id === m && p.kelas_id === k), gk = D.kelas.filter(k => k.guru_kelas_id === g).map(k => k.id);
+  const jp = D.jadwal.filter(j => j.mapel_id && mine(j.mapel_id, j.kelas_id)).length, nj = jur.filter(j => mine(j.mapel_id, j.kelas_id)).length;
+  const ha = new Set([...har.filter(a => gk.includes(a.kelas_id)).map(a => a.tanggal), ...abs.filter(a => mine(a.mapel_id, a.kelas_id)).map(a => a.tanggal)]).size;
+  const np = pen.filter(p => mine(p.mapel_id, p.kelas_id)).length, na = an.filter(a => mine(a.mapel_id, a.kelas_id)).length;
+  S._svBukti = { 0: `Aplikasi: ${jp} JP/minggu di Jadwal Pelajaran`, 7: `Aplikasi: ${nj} entri jurnal`, 8: `Aplikasi: absensi ${ha} hari`, 9: `Aplikasi: ${np} penilaian di Buku Nilai`, 10: `Aplikasi: ${na} analisis soal` };
+  return `<div class="sv-bukti">${ic('chart', 15)} <b>Bukti di aplikasi (semester ini):</b> ${jp} JP/minggu \u2022 ${nj} jurnal \u2022 absensi ${ha} hari \u2022 ${np} penilaian \u2022 ${na} analisis soal</div>`;
+}
+async function svBuktiMuat() {
+  const f = $('form[data-form=svForm]'); if (!f || f.elements.instrumen.value !== 'Perangkat') { const b = $('#svBukti'); if (b) b.innerHTML = ''; S._svBukti = {}; return; }
+  const g = f.elements.guru_id.value, html = await svBukti(g), b = $('#svBukti'); if (b) b.innerHTML = html;
+  const bt = svBaca(f), w = $('#svButir'); if (w) { w.innerHTML = svButirHTML('Perangkat', bt); svHitung(); }
 }
 ACT.svEdit = el => {
-  if (!isKS()) return;
-  const rec = el.dataset.id ? svRec(el.dataset.id) : null, ta = taAktif(), guru = (D.guru || []).filter(g => g.aktif !== false || (rec && g.id === rec.guru_id));
-  if (!guru.length) { toast('Belum ada akun guru. Admin menambahkannya di Pengaturan \u2192 Akun Pengguna.', 'bad'); return; }
-  const x = rec || { guru_id: el.dataset.guru || '', tanggal: today(), instrumen: 'Pelaksanaan', status: 'Selesai', butir: [] };
-  const kOpt = kid => { const g = x.guru_id; const pg = D.penugasan.filter(p => !g || p.guru_id === g); return [...new Set(pg.map(p => p.kelas_id))].map(K).filter(Boolean).sort(kSort).map(k => ({ v: k.id, l: 'Kelas ' + k.nama })); };
-  const mOpt = (g, kid) => D.penugasan.filter(p => (!g || p.guru_id === g) && (!kid || p.kelas_id === kid)).map(p => M(p.mapel_id)).filter(Boolean).filter((m, i, a) => a.indexOf(m) === i).sort(byUrut).map(m => ({ v: m.id, l: m.nama }));
+  if (!svSup()) return;
+  const rec = el.dataset.id ? svRec(el.dataset.id) : null, ta = taAktif();
+  if (rec && !svMilik(rec)) { toast('Lembar ini milik supervisor lain', 'bad'); return; }
+  const j = el.dataset.jadwal ? jdRec(el.dataset.jadwal) : null, mode = rec ? (rec.instrumen === 'Pelaksanaan' ? 'observasi' : 'perangkat') : (el.dataset.mode || 'observasi');
+  const guru = svSasaran(rec && rec.guru_id);
+  if (!guru.length) { toast('Belum ada akun guru di sekolah ini. Operator menambahkannya di Pengaturan \u2192 Akun Pengguna.', 'bad'); return; }
+  const ins0 = mode === 'observasi' ? 'Pelaksanaan' : 'Perangkat';
+  const x = rec || { guru_id: (j && j.guru_id) || el.dataset.guru || '', tanggal: j ? (j.tanggal <= today() ? j.tanggal : today()) : today(), instrumen: ins0, status: 'Selesai', butir: [], kelas_id: j ? j.kelas_id : '', mapel_id: j ? j.mapel_id : '', jadwal_id: j ? j.id : null };
+  // jadwal milik supervisor ini yang masih berjalan, untuk guru terpilih
+  const jdOpt = g => ((S._sv || {}).jdAll || []).filter(z => z.guru_id === g && svMilik(z) && (z.status === 'Dijadwalkan' || z.id === x.jadwal_id)).map(z => ({ v: z.id, l: `${fmtD(z.tanggal)}${jdWaktu(z) ? ' ' + jdWaktu(z) : ''} \u2022 ${z.jenis}` }));
   closeModal();
-  openModal(rec ? 'Ubah Supervisi Akademik' : 'Isi Supervisi Akademik', `<form data-form="svForm" ${rec ? `data-id="${rec.id}"` : ''} autocomplete="off"><div class="frm frm3">
-    <div class="fld"><label>Guru *</label><select name="guru_id" required data-ch="svGuru">${optHTML(guru.map(g => ({ v: g.id, l: g.nama || g.username })), x.guru_id, '\u2014 Pilih guru \u2014')}</select></div>
+  openModal(`${rec ? 'Ubah' : 'Isi'} ${mode === 'observasi' ? 'Observasi Pembelajaran' : 'Pemeriksaan Perangkat'}`, `<form data-form="svForm" ${rec ? `data-id="${rec.id}"` : ''} data-mode="${mode}" autocomplete="off"><div class="frm frm3">
+    <div class="fld"><label>Guru *</label><select name="guru_id" required data-ch="svGuru">${optHTML(guru.map(g => ({ v: g.id, l: (g.nama || g.username) + (g.peran === 'kepsek' ? ' (Kepala Sekolah)' : '') })), x.guru_id, '\u2014 Pilih guru \u2014')}</select></div>
     <div class="fld"><label>Tanggal *</label><input type="date" name="tanggal" value="${esc(x.tanggal)}" required></div>
-    <div class="fld"><label>Instrumen *</label><select name="instrumen" data-ch="svIns">${optHTML(Object.keys(SV_INS).map(k => ({ v: k, l: k + ' pembelajaran' })), x.instrumen)}</select></div>
-    <div class="fld"><label>Kelas</label><select name="kelas_id" data-ch="svKelas">${optHTML(kOpt(), x.kelas_id || '', '\u2014 Pilih kelas \u2014')}</select></div>
-    <div class="fld"><label>Mata pelajaran</label><select name="mapel_id">${optHTML(mOpt(x.guru_id, x.kelas_id), x.mapel_id || '', '\u2014 Pilih mapel \u2014')}</select></div>
-    <div class="fld"><label>Status</label><select name="status" data-ch="svStatus">${optHTML([{ v: 'Selesai', l: 'Selesai (sudah dinilai)' }, { v: 'Dijadwalkan', l: 'Dijadwalkan (belum dilaksanakan)' }], x.status)}</select></div></div>
-    <div class="sv-sum"><span>Skor 1 = Kurang \u2022 2 = Cukup \u2022 3 = Baik \u2022 4 = Sangat Baik</span><span class="sp"></span><button type="button" class="btn sm ghost" data-act="svIsiSemua" data-v="3">Isi semua 3</button><span id="svNilai" class="sv-nilai"></span></div>
+    ${mode === 'observasi' ? `<div class="fld"><label>Instrumen</label><input type="hidden" name="instrumen" value="Pelaksanaan"><input value="Observasi pelaksanaan pembelajaran" readonly></div>`
+      : `<div class="fld"><label>Instrumen *</label><select name="instrumen" data-ch="svIns">${optHTML(SV_PRK.map(k => ({ v: k, l: SV_INS_L[k] })), x.instrumen)}</select></div>`}
+    <div class="fld"><label>Kelas</label><select name="kelas_id" data-ch="svKelas">${optHTML(svKOpt(x.guru_id), x.kelas_id || '', '\u2014 Pilih kelas \u2014')}</select></div>
+    <div class="fld"><label>Mata pelajaran</label><select name="mapel_id">${optHTML(svMOpt(x.guru_id, x.kelas_id), x.mapel_id || '', '\u2014 Pilih mapel \u2014')}</select></div>
+    <div class="fld"><label>Dari jadwal</label><select name="jadwal_id">${optHTML(jdOpt(x.guru_id), x.jadwal_id || '', '\u2014 Tanpa jadwal \u2014')}</select></div>
+    <div class="fld"><label>Status</label><select name="status" data-ch="svStatus">${optHTML([{ v: 'Selesai', l: 'Selesai (sudah dinilai)' }, { v: 'Dijadwalkan', l: 'Draf (simpan dulu, nilai menyusul)' }], x.status)}</select></div></div>
+    <div id="svBukti"></div>
+    <div class="sv-sum"><span id="svSkorKet">Skor ${esc(svSkorKet(x.instrumen))}</span><span class="sp"></span><button type="button" class="btn sm ghost" data-act="svIsiSemua" data-v="3">Isi kosong dengan 3</button><span id="svNilai" class="sv-nilai"></span></div>
     <div id="svButir">${svButirHTML(x.instrumen, x.butir)}</div>
     <div class="frm" style="margin-top:12px"><div class="fld full"><label>Catatan / temuan</label><textarea name="catatan" rows="3" placeholder="Hal yang sudah baik dan yang perlu diperbaiki">${esc(x.catatan || '')}</textarea></div>
-    <div class="fld full"><label>Rencana tindak lanjut</label><textarea name="tindak_lanjut" rows="2" placeholder="mis. pendampingan, contoh praktik baik, pelatihan">${esc(x.tindak_lanjut || '')}</textarea></div></div>
-    <div class="m-f" style="padding:16px 0 6px">${rec ? `<button type="button" class="btn bad" data-act="svDel" data-id="${rec.id}">${ic('trash', 16)} Hapus</button>` : ''}<span class="sp"></span><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn pri" type="submit">Simpan Supervisi</button></div></form>`, { wide: true });
-  svHitung();
+    <div class="fld full"><label>Rencana tindak lanjut (ringkas)</label><textarea name="tindak_lanjut" rows="2" placeholder="mis. pendampingan, contoh praktik baik, pelatihan \u2014 dirinci di tab Tindak Lanjut & Pembinaan">${esc(x.tindak_lanjut || '')}</textarea></div></div>
+    <div class="m-f" style="padding:16px 0 6px">${rec ? `<button type="button" class="btn bad" data-act="svDel" data-id="${rec.id}">${ic('trash', 16)} Hapus</button>` : ''}<span class="sp"></span><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn pri" type="submit">Simpan</button></div></form>`, { wide: true });
+  S._svJdOpt = jdOpt;
+  svHitung(); svBuktiMuat();
 };
 function svBaca(f) {
   const ins = f.elements.instrumen.value, items = SV_INS[ins] || [];
@@ -5896,24 +6131,169 @@ function svHitung() {
   o.innerHTML = `${isi}/${bt.length} butir \u2022 Nilai <b>${svNum(n)}</b> ${n != null ? svPredB(n) : ''}`;
 }
 CH.svSkor = el => { el.className = 'kk-sel lv' + (el.value || 0); svHitung(); };
-CH.svIns = el => { const w = $('#svButir'); if (w) w.innerHTML = svButirHTML(el.value, []); svHitung(); };
-CH.svGuru = el => { const f = el.form; const ks = [...new Set(D.penugasan.filter(p => p.guru_id === el.value).map(p => p.kelas_id))].map(K).filter(Boolean).sort(kSort); f.elements.kelas_id.innerHTML = optHTML(ks.map(k => ({ v: k.id, l: 'Kelas ' + k.nama })), '', '\u2014 Pilih kelas \u2014'); CH.svKelas(f.elements.kelas_id); };
-CH.svKelas = el => { const f = el.form, g = f.elements.guru_id.value; const ms = D.penugasan.filter(p => (!g || p.guru_id === g) && (!el.value || p.kelas_id === el.value)).map(p => M(p.mapel_id)).filter(Boolean).filter((m, i, a) => a.indexOf(m) === i).sort(byUrut); f.elements.mapel_id.innerHTML = optHTML(ms.map(m => ({ v: m.id, l: m.nama })), ms.length === 1 ? ms[0].id : '', '\u2014 Pilih mapel \u2014'); };
+CH.svIns = el => { const w = $('#svButir'), k = $('#svSkorKet'); if (w) w.innerHTML = svButirHTML(el.value, []); if (k) k.textContent = 'Skor ' + svSkorKet(el.value); svHitung(); svBuktiMuat(); };
+CH.svGuru = el => {
+  const f = el.form; f.elements.kelas_id.innerHTML = optHTML(svKOpt(el.value), '', '\u2014 Pilih kelas \u2014'); CH.svKelas(f.elements.kelas_id);
+  if (f.elements.jadwal_id && f.elements.jadwal_id.tagName === 'SELECT' && S._svJdOpt) f.elements.jadwal_id.innerHTML = optHTML(S._svJdOpt(el.value), '', '\u2014 Tanpa jadwal \u2014');
+  if (f.dataset.form === 'svForm') svBuktiMuat();
+};
+CH.svKelas = el => { const f = el.form, g = f.elements.guru_id.value, ms = svMOpt(g, el.value); f.elements.mapel_id.innerHTML = optHTML(ms, ms.length === 1 ? ms[0].v : '', '\u2014 Pilih mapel \u2014'); };
 CH.svStatus = () => svHitung();
 ACT.svIsiSemua = el => { $$('#svButir select').forEach(s => { if (!s.value) { s.value = el.dataset.v; s.className = 'kk-sel lv' + el.dataset.v; } }); svHitung(); };
 FORM.svForm = async f => {
-  if (!isKS()) return;
+  if (!svSup()) return;
   const btn = f.querySelector('[type=submit]'), id = f.dataset.id || null; btn.disabled = true;
   try {
-    const bt = svBaca(f), status = f.elements.status.value, ta = taAktif();
+    const bt = svBaca(f), status = f.elements.status.value, ta = taAktif(), jid = f.elements.jadwal_id.value || null;
     if (!f.elements.guru_id.value) throw new Error('Pilih guru yang disupervisi');
-    if (status === 'Selesai' && bt.some(b => !b.s)) throw new Error(`Lengkapi skor semua butir (${bt.filter(b => !b.s).length} belum diisi), atau pilih status Dijadwalkan.`);
+    if (status === 'Selesai' && bt.some(b => !b.s)) throw new Error(`Lengkapi skor semua butir (${bt.filter(b => !b.s).length} belum diisi), atau simpan sebagai Draf.`);
     const row = { guru_id: f.elements.guru_id.value, tanggal: f.elements.tanggal.value, instrumen: f.elements.instrumen.value, kelas_id: f.elements.kelas_id.value || null, mapel_id: f.elements.mapel_id.value || null,
-      status, butir: bt, nilai: status === 'Selesai' ? svNilai(bt) : null, catatan: f.elements.catatan.value.trim() || null, tindak_lanjut: f.elements.tindak_lanjut.value.trim() || null };
+      status, butir: bt, nilai: status === 'Selesai' ? svNilai(bt) : null, catatan: f.elements.catatan.value.trim() || null, tindak_lanjut: f.elements.tindak_lanjut.value.trim() || null, jadwal_id: jid };
     if (id) await dbUpdate('supervisi', id, row);
-    else await dbInsert('supervisi', [{ ...row, tahun_ajaran_id: ta ? ta.id : null, supervisor_id: myId(), supervisor_nama: S.user.nama || S.user.username }]);
-    closeModal(); S.sv.tab = 'hasil'; toast('Supervisi tersimpan'); renderView(true);
+    else await dbInsert('supervisi', [{ ...row, tahun_ajaran_id: ta ? ta.id : null }]);
+    if (status === 'Selesai' && jid) await svJdSync(jid).catch(() => {});
+    closeModal(); S.sv.tab = f.dataset.mode === 'perangkat' ? 'perangkat' : 'observasi'; toast(status === 'Selesai' ? 'Hasil supervisi tersimpan' : 'Draf lembar supervisi tersimpan'); renderView(true);
   } catch (e) { toastErr(e); btn.disabled = false; }
+};
+
+/* --- Hasil & Analisis: nilai terakhir tiap guru per instrumen, kekuatan & butir prioritas pembinaan --- */
+function svGuruList(L) {
+  if (!isAdmin()) return S.user ? [{ id: myId(), nama: S.user.nama || S.user.username, nip: S.user.nip, peran: S.role }] : [];
+  const base = (D.akun || []).filter(g => (g.peran || 'guru') === 'guru' && g.aktif !== false), ids = new Set(base.map(g => g.id));
+  L.forEach(x => { if (!ids.has(x.guru_id)) { ids.add(x.guru_id); base.push(GR(x.guru_id) || { id: x.guru_id, nama: svNama(x.guru_id) }); } });
+  return base.sort(byNama);
+}
+function svRekap(L) {
+  const sel = L.filter(x => x.status === 'Selesai' && x.nilai != null), by = new Map();
+  sel.forEach(x => { const o = by.get(x.guru_id) || {}, c = o[x.instrumen]; if (!c || String(x.tanggal) > String(c.tanggal) || (x.tanggal === c.tanggal && String(x.created_at) > String(c.created_at))) o[x.instrumen] = x; by.set(x.guru_id, o); });
+  return svGuruList(sel).map(g => {
+    const o = by.get(g.id) || {}, obs = o.Pelaksanaan || null, prkR = SV_PRK.map(i => o[i]).filter(Boolean);
+    const obsN = obs ? Number(obs.nilai) : null, prk = prkR.length ? svAvg(prkR.map(x => x.nilai)) : null, akhir = svAvg([obsN, prk]);
+    const recs = [obs, ...prkR].filter(Boolean), kuat = [], lemah = [];
+    recs.forEach(x => (Array.isArray(x.butir) ? x.butir : []).forEach(b => { const s = Number(b.s); if (s >= 4) kuat.push({ b: b.b, ins: x.instrumen }); else if (s > 0 && s <= 2) lemah.push({ b: b.b, ins: x.instrumen, s, sv: x.id }); }));
+    lemah.sort((a, b) => a.s - b.s);
+    return { g, obs, prkR, obsN, prk, akhir: akhir == null ? null : Math.round(akhir * 100) / 100, recs, kuat, lemah };
+  });
+}
+function svButirAnalisis(R) {
+  const m = new Map();
+  R.forEach(r => r.recs.forEach(x => (Array.isArray(x.butir) ? x.butir : []).forEach(b => { const s = Number(b.s); if (!s) return; const k = x.instrumen + '|' + b.b, o = m.get(k) || { ins: x.instrumen, b: b.b, t: 0, n: 0, low: 0 }; o.t += s; o.n++; if (s <= 2) o.low++; m.set(k, o); })));
+  return [...m.values()].map(o => ({ ...o, avg: o.t / o.n })).sort((a, b) => a.avg - b.avg || b.low - a.low);
+}
+function svSebaran(R) { const c = { 'Amat Baik': 0, Baik: 0, Cukup: 0, Kurang: 0, Belum: 0 }; R.forEach(r => { c[r.akhir == null ? 'Belum' : svPred(r.akhir)]++; }); return c; }
+const svBtrRow = o => `<div class="sv-ab"><div>${svInsB(o.ins)} <span>${esc(o.b)}</span></div><div class="sv-prog"><div class="sv-bar"><i style="width:${Math.round(o.avg / 4 * 100)}%;background:${o.avg >= 3.5 ? 'var(--ok)' : o.avg >= 2.5 ? '#2f6fd6' : o.avg >= 2 ? 'var(--warn)' : 'var(--bad)'}"></i></div><b class="sv-pct">${svNum(o.avg)}</b></div><small class="muted">${o.n} guru${o.low ? ` \u2022 ${o.low} skor \u2264 2` : ''}</small></div>`;
+function svAnalisis(d) {
+  const v = S.sv, L = svFil(v.semua ? d.svAll : d.sv), R = svRekap(L), A = svButirAnalisis(R), sb = svSebaran(R), N = R.length, ada = R.filter(r => r.akhir != null);
+  const tlBy = g => (v.semua ? d.tlAll : d.tl).filter(t => t.guru_id === g);
+  const avgO = svAvg(R.map(r => r.obsN)), avgP = svAvg(R.map(r => r.prk)), avgA = svAvg(R.map(r => r.akhir));
+  const prio = A.filter(o => o.avg < 3).slice(0, 6), kuat = A.slice().reverse().filter(o => o.avg >= 3).slice(0, 4);
+  const bar = (l, n, c) => `<div class="sv-sb"><span>${l}</span><div class="sv-bar"><i style="width:${N ? Math.round(n / N * 100) : 0}%;background:${c}"></i></div><b>${n}</b></div>`;
+  const rows = R.map(r => { const t = tlBy(r.g.id), open = t.filter(x => x.status !== 'Selesai').length, w = r.lemah[0];
+    return `<tr><td><div class="who">${avatar(r.g.nama || r.g.username || '-')}<div><b>${esc(r.g.nama || r.g.username || '-')}</b><small>${esc(r.g.nip || (r.g.peran === 'kepsek' ? 'Kepala Sekolah' : ''))}</small></div></div></td>
+    <td class="c">${r.obsN == null ? '<span class="muted">-</span>' : `<button class="sv-link" data-act="svLihat" data-id="${r.obs.id}">${svNum(r.obsN)}</button>`}</td><td class="c">${r.prk == null ? '<span class="muted">-</span>' : `<b>${svNum(r.prk)}</b><br><small class="muted">${r.prkR.length} instrumen</small>`}</td>
+    <td class="c"><b>${svNum(r.akhir)}</b></td><td>${r.akhir == null ? '<span class="badge">Belum disupervisi</span>' : svPredB(r.akhir)}</td>
+    <td style="font-size:12.5px;min-width:170px">${r.kuat.length ? `<b>${r.kuat.length} butir skor 4</b><br><span class="muted">${esc(r.kuat[0].b)}</span>` : '<span class="muted">-</span>'}</td>
+    <td style="font-size:12.5px;min-width:200px">${r.lemah.length ? r.lemah.slice(0, 3).map(x => `<div class="sv-lm">${x.s} \u2022 ${esc(x.b)}</div>`).join('') + (r.lemah.length > 3 ? `<small class="muted">+${r.lemah.length - 3} butir lagi</small>` : '') : (r.akhir == null ? '<span class="muted">-</span>' : '<span class="muted">Tidak ada skor \u2264 2</span>')}</td>
+    <td class="c">${t.length ? `<span class="badge ${open ? 'b-warn' : 'b-ok'}">${open ? open + ' berjalan' : 'Selesai'}</span>` : '<span class="muted">-</span>'}</td>
+    <td class="r sv-aksi">${r.akhir != null ? `<button class="btn sm" data-act="svGuruDet" data-g="${r.g.id}">${ic('eye', 14)} Rincian</button>` : ''}${svSup() && r.akhir != null && w ? `<button class="btn sm" data-act="tlEdit" data-sv="${w.sv}" title="Rencanakan tindak lanjut dari butir terlemah">${ic('flag', 14)} Tindak Lanjut</button>` : ''}</td></tr>`; }).join('');
+  return `<div class="sumcards"><div class="stat">${bub('users', 'g-blue')}<div><b>${ada.length}/${N}</b><small>${isAdmin() ? 'Guru sudah disupervisi' : 'Sudah disupervisi'}</small></div></div><div class="stat">${bub('clipcheck', 'g-pink')}<div><b>${svNum(avgO)}</b><small>Rata-rata observasi</small></div></div>
+    <div class="stat">${bub('file', 'g-mint')}<div><b>${svNum(avgP)}</b><small>Rata-rata perangkat</small></div></div><div class="stat">${bub('award', 'g-vio')}<div><b>${svNum(avgA)}</b><small>Nilai akhir ${avgA != null ? '\u2022 ' + svPred(avgA) : ''}</small></div></div></div>
+    <div class="card"><div class="toolbar">${svOlehSel()}${svTAChk()}<span class="sp"></span>${R.length && isAdmin() ? `<button class="btn" data-act="svHasilPrint">${ic('print', 16)} Cetak Hasil & Analisis</button>` : ''}</div>
+    <p class="muted" style="font-size:12.5px;margin:-4px 0 12px">${esc(svTAKet())}. Dipakai hasil terakhir tiap guru per instrumen. <b>Nilai akhir</b> = rata-rata nilai observasi dan nilai perangkat (rata-rata instrumen perangkat yang dinilai).</p>
+    ${isAdmin() ? `<div class="sv-grid"><div class="sv-box"><h4>${ic('chart', 16)} Sebaran predikat</h4>${bar('Amat Baik', sb['Amat Baik'], 'var(--ok)')}${bar('Baik', sb.Baik, '#2f6fd6')}${bar('Cukup', sb.Cukup, 'var(--warn)')}${bar('Kurang', sb.Kurang, 'var(--bad)')}${bar('Belum disupervisi', sb.Belum, '#B8C4D6')}</div>
+    <div class="sv-box"><h4>${ic('target', 16)} Prioritas pembinaan <small>(rata-rata skor terendah)</small></h4>${prio.length ? prio.map(svBtrRow).join('') : '<p class="muted" style="font-size:13px">Belum ada butir dengan rata-rata di bawah 3.</p>'}</div>
+    <div class="sv-box"><h4>${ic('star', 16)} Kekuatan umum</h4>${kuat.length ? kuat.map(svBtrRow).join('') : '<p class="muted" style="font-size:13px">Belum ada data.</p>'}</div></div>` : ''}
+    ${R.length ? `<div class="tbl-wrap"><table class="tbl sv-hs"><thead><tr><th>Guru</th><th class="c">Observasi</th><th class="c">Perangkat</th><th class="c">Nilai akhir</th><th>Predikat</th><th>Kekuatan</th><th>Perlu ditingkatkan (skor \u2264 2)</th><th class="c">Tindak lanjut</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : empty('chart', 'Belum ada hasil supervisi', 'Hasil observasi dan pemeriksaan perangkat yang selesai dinilai akan dianalisis di sini.')}</div>`;
+}
+ACT.svGuruDet = el => {
+  const d = S._sv || {}, v = S.sv, L = svFil(v.semua ? d.svAll : d.sv), r = svRekap(L).find(x => x.g.id === el.dataset.g); if (!r) return;
+  const all = L.filter(x => x.guru_id === r.g.id).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))), tl = (v.semua ? d.tlAll : d.tl).filter(t => t.guru_id === r.g.id);
+  openModal(`Hasil Supervisi \u2014 ${esc(r.g.nama || '-')}`, `<div class="sv-det"><div class="sv-meta"><div><small>Observasi</small><b>${svNum(r.obsN)}</b></div><div><small>Perangkat</small><b>${svNum(r.prk)}</b></div><div><small>Nilai akhir</small><b>${svNum(r.akhir)} ${r.akhir != null ? svPredB(r.akhir) : ''}</b></div><div><small>Lembar</small><b>${all.length}</b></div></div>
+    <div class="sv-grid2"><div class="sv-box"><h4>${ic('star', 15)} Kekuatan (skor 4)</h4>${r.kuat.length ? `<ul class="sv-ul">${r.kuat.map(x => `<li>${esc(x.b)} <small class="muted">(${esc(x.ins === 'Pelaksanaan' ? 'Observasi' : x.ins)})</small></li>`).join('')}</ul>` : '<p class="muted">-</p>'}</div>
+    <div class="sv-box"><h4>${ic('target', 15)} Perlu ditingkatkan (skor \u2264 2)</h4>${r.lemah.length ? `<ul class="sv-ul">${r.lemah.map(x => `<li>${esc(x.b)} <small class="muted">(skor ${x.s}, ${esc(x.ins === 'Pelaksanaan' ? 'Observasi' : x.ins)})</small></li>`).join('')}</ul>` : '<p class="muted">Tidak ada.</p>'}</div></div>
+    <h4 style="margin:14px 0 6px">Riwayat lembar supervisi</h4><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Instrumen</th><th>Supervisor</th><th class="c">Nilai</th><th></th></tr></thead><tbody>${all.map(x => `<tr><td>${esc(fmtD(x.tanggal))}</td><td>${svInsB(x.instrumen)}</td><td style="font-size:12.5px">${esc(svOleh(x))}</td><td class="c">${x.status === 'Selesai' ? `${svNum(x.nilai)} ${svPredB(x.nilai)}` : '<span class="badge b-warn">Draf</span>'}</td><td class="r"><button class="btn sm" data-act="svLihat" data-id="${x.id}">${ic('eye', 14)}</button></td></tr>`).join('')}</tbody></table></div>
+    ${tl.length ? `<h4 style="margin:14px 0 6px">Tindak lanjut</h4>${tl.map(t => `<div class="sv-txt" style="margin-bottom:6px"><b>${esc(t.aspek)}</b> \u2022 ${esc(t.bentuk)} \u2022 <span class="badge ${TL_ST[t.status] || ''}">${esc(t.status)}</span><br>${esc(t.rencana)}</div>`).join('')}` : ''}
+    <div class="m-f" style="padding:14px 0 4px"><span class="sp"></span>${svSup() && r.lemah[0] ? `<button class="btn pri" data-act="tlEdit" data-sv="${r.lemah[0].sv}">${ic('flag', 15)} Rencanakan Tindak Lanjut</button>` : ''}</div></div>`, { wide: true });
+};
+ACT.svHasilPrint = () => {
+  const d = S._sv || {}, v = S.sv, R = svRekap(svFil(v.semua ? d.svAll : d.sv)), A = svButirAnalisis(R);
+  const body = tableHTML(['No', 'Nama Guru', 'NIP', 'Observasi', 'Perangkat', 'Nilai Akhir', 'Predikat', 'Perlu Ditingkatkan'], R.map((r, i) => [i + 1, r.g.nama || '-', r.g.nip || '-', svNum(r.obsN), svNum(r.prk), svNum(r.akhir), r.akhir == null ? 'Belum disupervisi' : svPred(r.akhir), r.lemah.slice(0, 3).map(x => x.b).join('; ') || '-']))
+    + `<h3 style="font-size:12.5px;margin:14px 0 6px">Analisis butir (rata-rata skor 1\u20134, terendah di atas)</h3>` + tableHTML(['No', 'Instrumen', 'Butir', 'Rata-rata', 'Jumlah guru', 'Skor \u2264 2'], A.map((o, i) => [i + 1, SV_INS_L[o.ins] || o.ins, o.b, svNum(o.avg), o.n, o.low]));
+  printHTML(`HASIL & ANALISIS SUPERVISI AKADEMIK \u2014 ${svTAKet().toUpperCase()}`, body, true, svTtdOleh(v.oleh));
+};
+
+/* --- Tindak Lanjut & Pembinaan --- */
+const TL_ST = { Direncanakan: 'b-warn', Berjalan: 'b-vio', Selesai: 'b-ok' };
+const TL_BENTUK = ['Pembinaan individual', 'Pembinaan kelompok', 'Coaching / mentoring', 'Contoh praktik baik', 'KKG / komunitas belajar', 'Pelatihan / workshop', 'Supervisi ulang'];
+const tlRec = id => ((S._sv || {}).tlAll || []).find(x => x.id === id);
+function svTL(d) {
+  const v = S.sv, nTl = d.tl.filter(x => x.status !== 'Selesai').length, nPb = d.pb.filter(x => x.status !== 'Selesai').length;
+  const sub = `<div class="subtabs"><button class="${v.tls !== 'pembinaan' ? 'on' : ''}" data-act="tab" data-p="sv.tls" data-v="rencana">${ic('flag', 15)} Rencana Tindak Lanjut${nTl ? ` <em>${nTl}</em>` : ''}</button><button class="${v.tls === 'pembinaan' ? 'on' : ''}" data-act="tab" data-p="sv.tls" data-v="pembinaan">${ic('msg', 15)} Catatan Pembinaan Pengawas${nPb ? ` <em>${nPb}</em>` : ''}</button></div>`;
+  if (v.tls === 'pembinaan') return sub + svBinaan(d);
+  const src = v.semua ? d.tlAll : d.tl, L = svFil(src).filter(x => (!v.tst || x.status === v.tst) && (!v.guru || x.guru_id === v.guru));
+  const linked = new Set(d.tlAll.map(x => x.supervisi_id).filter(Boolean));
+  const ring = v.tst && v.tst !== 'Direncanakan' ? [] : svFil(v.semua ? d.svAll : d.sv).filter(x => x.tindak_lanjut && x.status === 'Selesai' && !linked.has(x.id) && (!v.guru || x.guru_id === v.guru));
+  const gOpts = (D.akun || []).filter(g => ['guru', 'kepsek'].includes(g.peran || 'guru')).map(g => ({ v: g.id, l: g.nama || g.username }));
+  const card = x => { const lewat = x.status !== 'Selesai' && x.target_tanggal && x.target_tanggal < today();
+    return `<div class="pb-card"><div class="pb-h"><span class="bub g-mint" style="width:40px;height:40px">${ic('flag', 18)}</span><div style="flex:1;min-width:0"><b>${esc(x.aspek)}</b><small>${isAdmin() ? esc(svNama(x.guru_id)) + ' \u2022 ' : ''}${esc(x.bentuk)} \u2022 ${esc(fmtD(x.tanggal))}${x.target_tanggal ? ` \u2192 target ${esc(fmtD(x.target_tanggal))}` : ''} \u2022 oleh ${esc(svOleh(x))}</small></div><span class="badge ${TL_ST[x.status] || ''}">${esc(x.status)}</span>${lewat ? '<span class="badge b-bad">Lewat target</span>' : ''}</div>
+    <p><span>Rencana tindak lanjut</span>${esc(x.rencana)}</p>${x.hasil ? `<p><span>Hasil / realisasi</span>${esc(x.hasil)}</p>` : ''}${x.tanggapan_guru ? `<p class="pb-tg"><span>Tanggapan guru</span>${esc(x.tanggapan_guru)}</p>` : ''}
+    <div class="pb-f">${x.supervisi_id && svRec(x.supervisi_id) ? `<button class="btn sm ghost" data-act="svLihat" data-id="${x.supervisi_id}">${ic('eye', 14)} Hasil supervisi</button>` : ''}${x.guru_id === myId() ? `<button class="btn sm pri" data-act="tlTanggap" data-id="${x.id}">${ic('msg', 14)} ${x.tanggapan_guru ? 'Ubah tanggapan' : 'Tanggapi'}</button>` : ''}${svMilik(x) ? `<button class="btn sm" data-act="tlEdit" data-id="${x.id}">${ic('edit', 14)} Ubah / catat hasil</button><button class="btn sm bad" data-act="tlDel" data-id="${x.id}">${ic('trash', 14)} Hapus</button>` : ''}</div></div>`; };
+  const ringC = x => `<div class="pb-card sv-ring"><div class="pb-h"><span class="bub g-ora" style="width:40px;height:40px">${ic('clipcheck', 18)}</span><div style="flex:1;min-width:0"><b>Rencana singkat di lembar supervisi</b><small>${isAdmin() ? esc(svNama(x.guru_id)) + ' \u2022 ' : ''}${esc(SV_INS_L[x.instrumen] || x.instrumen)} \u2022 ${esc(fmtD(x.tanggal))} \u2022 oleh ${esc(svOleh(x))}</small></div><span class="badge">Belum dirinci</span></div>
+    <p>${esc(x.tindak_lanjut)}</p><div class="pb-f"><button class="btn sm ghost" data-act="svLihat" data-id="${x.id}">${ic('eye', 14)} Hasil supervisi</button>${svMilik(x) ? `<button class="btn sm pri" data-act="tlEdit" data-sv="${x.id}">${ic('flag', 14)} Rinci jadi tindak lanjut</button>` : ''}</div></div>`;
+  const cnt = s => src.filter(x => x.status === s).length;
+  return `${sub}<div class="card"><div class="toolbar"><select class="inp" data-ch="set" data-p="sv.tst" aria-label="Status">${optHTML(Object.keys(TL_ST).map(k => ({ v: k, l: k })), v.tst || '', 'Semua status')}</select>${isAdmin() ? `<select class="inp" data-ch="set" data-p="sv.guru" aria-label="Guru">${optHTML(gOpts, v.guru, 'Semua guru')}</select>` : ''}${svOlehSel()}${svTAChk()}
+    <span class="sp"></span><span class="muted" style="font-size:12.5px">${cnt('Direncanakan')} direncanakan \u2022 ${cnt('Berjalan')} berjalan \u2022 ${cnt('Selesai')} selesai</span>${L.length && isAdmin() ? `<button class="btn" data-act="tlPrint">${ic('print', 16)} Cetak Rekap</button>` : ''}</div>
+    ${L.length || ring.length ? `<div class="pb-list">${L.map(card).join('')}${ring.map(ringC).join('')}</div>` : empty('flag', 'Belum ada tindak lanjut', svSup() ? 'Buat rencana tindak lanjut dari tab Hasil & Analisis atau klik Tambah Tindak Lanjut.' : isAdmin() ? 'Kepala Sekolah / Pengawas belum mencatat tindak lanjut.' : 'Rencana tindak lanjut supervisi untuk Anda akan tampil di sini.')}</div>`;
+}
+const tlSvOpt = g => ((S._sv || {}).svAll || []).filter(x => x.guru_id === g && x.status === 'Selesai').map(x => ({ v: x.id, l: `${fmtD(x.tanggal)} \u2022 ${SV_INS_L[x.instrumen] || x.instrumen} \u2022 ${svNum(x.nilai)}` }));
+CH.tlGuru = el => { const f = el.form; f.elements.supervisi_id.innerHTML = optHTML(tlSvOpt(el.value), '', '\u2014 Tanpa lembar supervisi \u2014'); };
+ACT.tlEdit = el => {
+  if (!svSup()) return;
+  const rec = el.dataset.id ? tlRec(el.dataset.id) : null, sv = el.dataset.sv ? svRec(el.dataset.sv) : null;
+  if (rec && !svMilik(rec)) { toast('Tindak lanjut ini milik supervisor lain', 'bad'); return; }
+  if (sv && !svMilik(sv)) { toast('Lembar supervisi ini milik supervisor lain', 'bad'); return; }
+  const lemah = sv ? (Array.isArray(sv.butir) ? sv.butir : []).filter(b => Number(b.s) > 0 && Number(b.s) <= 2).sort((a, b) => a.s - b.s).map(b => b.b) : [];
+  const x = rec || { guru_id: (sv && sv.guru_id) || el.dataset.guru || '', supervisi_id: sv ? sv.id : '', tanggal: today(), target_tanggal: addDays(today(), 30), status: 'Direncanakan', bentuk: 'Pembinaan individual',
+    aspek: lemah.slice(0, 2).join('; ') || (sv ? SV_INS_L[sv.instrumen] || '' : ''), rencana: (sv && sv.tindak_lanjut) || '' };
+  closeModal();
+  openForm({
+    title: rec ? 'Ubah Tindak Lanjut Supervisi' : 'Rencana Tindak Lanjut Supervisi', wide: true, values: x,
+    note: lemah.length > 2 ? `<div class="note">Butir lain dengan skor \u2264 2: ${esc(lemah.slice(2).join('; '))}</div>` : '',
+    fields: [{ k: 'guru_id', l: 'Guru', t: 'select', req: 1, ch: 'tlGuru', o: svSasaran(x.guru_id).map(g => ({ v: g.id, l: (g.nama || g.username) + (g.peran === 'kepsek' ? ' (Kepala Sekolah)' : '') })), ph: '\u2014 Pilih guru \u2014' },
+      { k: 'supervisi_id', l: 'Berdasarkan lembar supervisi', t: 'select', o: tlSvOpt(x.guru_id), ph: '\u2014 Tanpa lembar supervisi \u2014' },
+      { k: 'aspek', l: 'Aspek yang ditingkatkan', req: 1, w: 'full', ph: 'mis. Pembelajaran berdiferensiasi; asesmen formatif' },
+      { k: 'bentuk', l: 'Bentuk tindak lanjut', t: 'select', req: 1, o: TL_BENTUK.map(v => ({ v, l: v })) }, { k: 'status', l: 'Status', t: 'select', o: Object.keys(TL_ST).map(v => ({ v, l: v })) },
+      { k: 'tanggal', l: 'Tanggal rencana', t: 'date', req: 1 }, { k: 'target_tanggal', l: 'Target selesai', t: 'date' },
+      { k: 'rencana', l: 'Rencana kegiatan tindak lanjut', t: 'textarea', req: 1, w: 'full', rows: 3, ph: 'Langkah konkret, siapa pendamping, kapan dilakukan' },
+      { k: 'hasil', l: 'Hasil / realisasi (diisi setelah dilaksanakan)', t: 'textarea', w: 'full', rows: 2 }],
+    onSubmit: async v => {
+      if (v.target_tanggal && v.tanggal && v.target_tanggal < v.tanggal) throw new Error('Target selesai tidak boleh sebelum tanggal rencana');
+      if (v.status === 'Selesai' && !v.hasil) throw new Error('Isi hasil / realisasi sebelum menandai Selesai');
+      if (rec) await dbUpdate('supervisi_tl', rec.id, v);
+      else { const ta = taAktif(); await dbInsert('supervisi_tl', [{ ...v, tahun_ajaran_id: ta ? ta.id : null }]); }
+      S.sv.tab = 'tl'; S.sv.tls = 'rencana'; toast('Tindak lanjut tersimpan'); renderView(true);
+    },
+    onDelete: rec ? async () => { await dbDelete('supervisi_tl', [['id', 'eq', rec.id]]); toast('Tindak lanjut dihapus'); renderView(true); } : null
+  });
+};
+ACT.tlDel = async el => {
+  const x = tlRec(el.dataset.id); if (!svMilik(x) || !await confirmBox('Hapus rencana tindak lanjut ini?')) return;
+  try { await dbDelete('supervisi_tl', [['id', 'eq', x.id]]); toast('Tindak lanjut dihapus'); renderView(true); } catch (e) { toastErr(e); }
+};
+ACT.tlTanggap = el => {
+  const x = tlRec(el.dataset.id); if (!x || x.guru_id !== myId()) return;
+  openForm({
+    title: 'Tanggapan atas Tindak Lanjut', values: { tanggapan_guru: x.tanggapan_guru || '' },
+    note: `<div class="note"><b>${esc(x.aspek)}</b> \u2022 ${esc(x.bentuk)}<br>${esc(x.rencana)}</div>`,
+    fields: [{ k: 'tanggapan_guru', l: 'Tanggapan / refleksi / kendala', t: 'textarea', req: 1, w: 'full', rows: 4, ph: 'mis. Sudah mencoba LKPD berjenjang di kelas 6A; perlu contoh asesmen formatif' }],
+    onSubmit: async v => { await dbUpdate('supervisi_tl', x.id, { tanggapan_guru: v.tanggapan_guru }); toast('Tanggapan tersimpan'); renderView(true); }
+  });
+};
+ACT.tlPrint = () => {
+  const d = S._sv || {}, v = S.sv, L = svFil(v.semua ? d.tlAll : d.tl || []).filter(x => (!v.tst || x.status === v.tst) && (!v.guru || x.guru_id === v.guru));
+  printHTML(`REKAP TINDAK LANJUT SUPERVISI AKADEMIK \u2014 ${svTAKet().toUpperCase()}`, tableHTML(['No', 'Guru', 'Aspek', 'Bentuk', 'Rencana', 'Target', 'Status', 'Hasil', 'Tanggapan Guru', 'Supervisor'],
+    L.map((x, i) => [i + 1, svNama(x.guru_id), x.aspek, x.bentuk, x.rencana, x.target_tanggal ? fmtD(x.target_tanggal) : '-', x.status, x.hasil || '-', x.tanggapan_guru || '-', svOleh(x)])), true, svTtdOleh(v.oleh));
 };
 /* --- Catatan Pembinaan (Pengawas menulis; Kepala Sekolah menanggapi; guru membaca yang ditujukan kepadanya) --- */
 const PB_ST = { Baru: 'b-warn', Ditindaklanjuti: 'b-vio', Selesai: 'b-ok' };
@@ -5965,6 +6345,129 @@ ACT.pbPrint = () => {
   const pb = (S._sv || {}).pb || [], pw = pb.find(x => x.pengawas_id === myId()) ? S.user : (GR((pb[0] || {}).pengawas_id) || { nama: (pb[0] || {}).pengawas_nama });
   printHTML('REKAP CATATAN PEMBINAAN PENGAWAS', tableHTML(['No', 'Tanggal', 'Sasaran', 'Topik', 'Temuan', 'Rekomendasi', 'Tanggapan Sekolah', 'Status'], pb.map((x, i) => [i + 1, fmtD(x.tanggal), pbSasaran(x), x.topik, x.temuan || '-', x.rekomendasi, x.tanggapan || '-', x.status])), true,
     { jab: 'Pengawas Sekolah', nama: (pw && pw.nama) || '..............', nip: (pw && pw.nip) || '-' });
+};
+
+
+/* --- Laporan Supervisi --- */
+/* penanda tangan laporan/rekap sesuai filter supervisor */
+function svTtdOleh(o) {
+  if (o === 'saya' || (svSup() && !o)) return svTtdPimpinan();
+  if (o === 'pengawas') {
+    const d = S._sv || {}, nm = [...new Set([...(d.svAll || []), ...(d.jdAll || []), ...(d.tlAll || [])].filter(x => svPeran(x) === 'pengawas').map(x => x.supervisor_nama).filter(Boolean))];
+    return { jab: 'Pengawas Sekolah', nama: nm.length === 1 ? nm[0] : '..............', nip: '-' };
+  }
+  const s = D.sekolah || {};
+  return { jab: 'Kepala Sekolah', nama: s.kepala_sekolah || '..............', nip: s.nip_kepsek || '-', kiri: '-' };
+}
+const svLapKey = () => { const ta = taAktif(); return `ag_svlap:${S.sid || ''}:${myId() || S.role}:${(ta && ta.id) || ''}:${S.sv.semua ? 'semua' : 'ta'}:${S.sv.lo || ''}`; };
+function svLapData(d) {
+  const v = S.sv, o = v.lo, jd = svFil(v.semua ? d.jdAll : d.jd, o), L = svFil(v.semua ? d.svAll : d.sv, o), tl = svFil(v.semua ? d.tlAll : d.tl, o);
+  const R = svRekap(L), A = svButirAnalisis(R), pb = (isPW() && o === 'saya') || o === 'pengawas' ? d.pb.filter(x => o !== 'saya' || x.pengawas_id === myId()) : [];
+  const tg = [...jd.map(x => x.tanggal), ...L.map(x => x.tanggal)].filter(Boolean).sort();
+  return { jd, L, tl, R, A, pb, sb: svSebaran(R), dari: tg[0], sampai: tg[tg.length - 1] };
+}
+function svLapAuto(X) {
+  const ada = X.R.filter(r => r.akhir != null), N = X.R.length, avg = svAvg(ada.map(r => r.akhir)), sb = X.sb;
+  const kecil = t => t.charAt(0).toLowerCase() + t.slice(1), prio = X.A.filter(o => o.avg < 3).slice(0, 3).map(o => kecil(o.b)), kuat = X.A.slice().reverse().filter(o => o.avg >= 3.5).slice(0, 2).map(o => kecil(o.b));
+  const jt = X.jd.length, js = X.jd.filter(x => x.status === 'Selesai').length, tlS = X.tl.filter(x => x.status === 'Selesai').length;
+  const p1 = `Supervisi akademik telah dilaksanakan terhadap ${ada.length} dari ${N} guru${N ? ` (${Math.round(ada.length / N * 100)}%)` : ''}${jt ? `, dengan ${js} dari ${jt} jadwal terlaksana` : ''}. Rata-rata nilai akhir ${svNum(avg)}${avg != null ? ` (${svPred(avg)})` : ''}; sebaran predikat: Amat Baik ${sb['Amat Baik']}, Baik ${sb.Baik}, Cukup ${sb.Cukup}, Kurang ${sb.Kurang}${sb.Belum ? `, belum disupervisi ${sb.Belum}` : ''}.`;
+  const p2 = `${kuat.length ? `Kekuatan yang menonjol: ${kuat.join('; ')}. ` : ''}${prio.length ? `Aspek yang paling perlu ditingkatkan: ${prio.join('; ')}.` : 'Belum ada aspek dengan rata-rata skor di bawah 3.'}`;
+  const p3 = `Saran: (1) ${prio.length ? `melaksanakan pendampingan / coaching pada aspek ${prio[0]}` : 'mempertahankan praktik baik yang sudah berjalan'}; (2) memanfaatkan KKG / komunitas belajar untuk berbagi contoh praktik baik antarguru; (3) melakukan supervisi ulang bagi guru berpredikat Cukup atau Kurang${X.tl.length ? `; (4) menuntaskan ${X.tl.length - tlS} rencana tindak lanjut yang masih berjalan` : ''}.`;
+  return [p1, p2, p3].join('\n\n');
+}
+function svLapTeks(X) { try { const t = localStorage.getItem(svLapKey()); if (t != null) return t; } catch (e) { /* abaikan */ } return svLapAuto(X); }
+function svLapBody(X, teks) {
+  const s = D.sekolah || {}, ta = taAktif(), tt = svTtdOleh(S.sv.lo), h = t => `<h3 class="sv-lh">${t}</h3>`, T = (hd, rows) => rows.length ? tableHTML(hd, rows) : '<p><i>Belum ada data.</i></p>';
+  const idn = [['Nama sekolah', s.nama_sekolah || '-'], ['NPSN', s.npsn || '-'], ['Kepala sekolah', s.kepala_sekolah || '-'], ['Supervisor', `${tt.nama} (${tt.jab})`], ['Tahun pelajaran', S.sv.semua || !ta ? 'Semua tahun ajaran' : `${ta.tahun} semester ${ta.semester}`],
+    ['Periode pelaksanaan', X.dari ? `${fmtD(X.dari)}${X.sampai && X.sampai !== X.dari ? ' s.d. ' + fmtD(X.sampai) : ''}` : '-']];
+  return `<table class="sv-idn">${idn.map(([a, b]) => `<tr><td style="width:150px;border:0;padding:2px 0">${esc(a)}</td><td style="border:0;padding:2px 0">: ${esc(b)}</td></tr>`).join('')}</table>
+  ${h('A. Jadwal dan Pelaksanaan')}<p>${X.jd.length} jadwal supervisi, ${X.jd.filter(x => x.status === 'Selesai').length} terlaksana; ${X.L.filter(x => x.status === 'Selesai').length} lembar supervisi selesai dinilai.</p>
+  ${T(['No', 'Tanggal', 'Guru', 'Kelas / Mapel', 'Jenis', 'Status'], X.jd.slice().sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal))).map((x, i) => [i + 1, fmtD(x.tanggal) + (jdWaktu(x) ? ' ' + jdWaktu(x) : ''), svNama(x.guru_id), svKM(x), x.jenis, x.status]))}
+  ${h('B. Rekap Hasil Supervisi')}${T(['No', 'Nama Guru', 'NIP', 'Observasi', 'Perangkat', 'Nilai Akhir', 'Predikat'], X.R.map((r, i) => [i + 1, r.g.nama || '-', r.g.nip || '-', svNum(r.obsN), svNum(r.prk), svNum(r.akhir), r.akhir == null ? 'Belum disupervisi' : svPred(r.akhir)]))}
+  ${h('C. Analisis Hasil')}<p>Sebaran predikat: Amat Baik ${X.sb['Amat Baik']}, Baik ${X.sb.Baik}, Cukup ${X.sb.Cukup}, Kurang ${X.sb.Kurang}${X.sb.Belum ? `, belum disupervisi ${X.sb.Belum}` : ''}.</p>
+  ${T(['No', 'Butir prioritas pembinaan (rata-rata terendah)', 'Instrumen', 'Rata-rata', 'Guru skor \u2264 2'], X.A.filter(o => o.avg < 3).slice(0, 8).map((o, i) => [i + 1, o.b, SV_INS_L[o.ins] || o.ins, svNum(o.avg), o.low]))}
+  ${h('D. Tindak Lanjut')}${T(['No', 'Guru', 'Aspek', 'Bentuk', 'Target', 'Status'], X.tl.map((x, i) => [i + 1, svNama(x.guru_id), x.aspek, x.bentuk, x.target_tanggal ? fmtD(x.target_tanggal) : '-', x.status]))}
+  ${X.pb.length ? `<p style="margin-top:6px">Catatan pembinaan pengawas:</p>${tableHTML(['No', 'Tanggal', 'Sasaran', 'Topik', 'Status'], X.pb.map((x, i) => [i + 1, fmtD(x.tanggal), pbSasaran(x), x.topik, x.status]))}` : ''}
+  ${h('E. Kesimpulan dan Saran')}<div id="svLapE">${String(teks || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+}
+function svLaporan(d) {
+  const v = S.sv, X = svLapData(d), teks = svLapTeks(X); S._svLap = X;
+  return `<div class="card"><div class="toolbar">${svOlehSel('sv.lo', v.lo)}${svTAChk()}<span class="sp"></span><button class="btn" data-act="svLapAuto">${ic('undo', 16)} Isi otomatis</button><button class="btn pri" data-act="svLapPrint">${ic('print', 16)} Cetak Laporan</button></div>
+    <div class="frm"><div class="fld full"><label>Kesimpulan dan saran (bisa diubah; tersimpan di perangkat ini)</label><textarea id="svLapT" rows="6" data-in="svLap">${esc(teks)}</textarea></div></div></div>
+    <div class="card sv-lap"><h2>LAPORAN HASIL SUPERVISI AKADEMIK</h2>${svLapBody(X, teks)}</div>`;
+}
+INP.svLap = el => { try { localStorage.setItem(svLapKey(), el.value); } catch (e) { /* abaikan */ } const e = $('#svLapE'); if (e) e.innerHTML = el.value.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join(''); };
+ACT.svLapAuto = () => { const X = S._svLap, t = $('#svLapT'); if (!X || !t) return; t.value = svLapAuto(X); INP.svLap(t); toast('Kesimpulan & saran diisi ulang dari data'); };
+ACT.svLapPrint = () => {
+  const X = S._svLap; if (!X) return; const t = $('#svLapT');
+  printHTML('LAPORAN HASIL SUPERVISI AKADEMIK', `<style>.sv-lh{font-size:12.5px;margin:14px 0 6px}p{margin:4px 0;line-height:1.5}</style>${svLapBody(X, t ? t.value : svLapTeks(X))}`, false, svTtdOleh(S.sv.lo));
+};
+
+/* ===================== DATA GURU (Pengawas: semua sekolah binaan, hanya lihat) ===================== */
+async function dgMuat() {
+  const ids = (D.sekolahList || []).map(x => x.id);
+  const [akun, kelas, pg, mapel, sv] = await Promise.all([
+    qcGet('pengguna', 'rpc:daftar:binaan', async () => { const r = await dbRpc('daftar_pengguna', {}); return Array.isArray(r) ? r : []; }),
+    dbListIn('kelas', 'sekolah_id', ids), dbListIn('penugasan', 'sekolah_id', ids), dbListIn('mapel', 'sekolah_id', ids), dbListIn('supervisi', 'sekolah_id', ids)]);
+  const ta = taAktif(), KK = new Map(kelas.map(k => [k.id, k])), MM = new Map(mapel.map(m => [m.id, m]));
+  return akun.filter(a => ['guru', 'kepsek'].includes(a.peran || 'guru')).map(a => {
+    const gk = kelas.filter(k => k.guru_kelas_id === a.id).sort(kSort), my = pg.filter(p => p.guru_id === a.id);
+    const mp = new Map(); my.forEach(p => { const m = MM.get(p.mapel_id); if (!m || mTipe(m) !== 'mapel') return; const l = mp.get(m.id) || { m, k: [] }; const k = KK.get(p.kelas_id); if (k) l.k.push(k.nama); mp.set(m.id, l); });
+    const svs = sv.filter(x => x.guru_id === a.id).sort((p, q) => String(q.tanggal).localeCompare(String(p.tanggal))), svTA = svs.filter(x => !ta || !x.tahun_ajaran_id || x.tahun_ajaran_id === ta.id);
+    const last = svTA.find(x => x.status === 'Selesai');
+    return { a, sek: SEK(a.sekolah_id) || {}, gk, mp: [...mp.values()].sort((p, q) => byUrut(p.m, q.m)), jml: my.length, svs, svTA, last };
+  }).sort((p, q) => String(p.sek.nama_sekolah || '').localeCompare(String(q.sek.nama_sekolah || '')) || (p.a.peran === 'kepsek' ? -1 : q.a.peran === 'kepsek' ? 1 : 0) || String(p.a.nama || '').localeCompare(String(q.a.nama || '')));
+}
+const dgTugas = r => [r.a.peran === 'kepsek' ? 'Kepala Sekolah' : '', r.gk.length ? `Guru Kelas ${r.gk.map(k => k.nama).join(', ')}` : '', ...r.mp.map(x => `${x.m.nama}${x.k.length ? ' (' + x.k.join(', ') + ')' : ''}`)].filter(Boolean).join(' \u2022 ');
+function dgSaring(L) {
+  const f = S.dg, q = (f.q || '').trim().toLowerCase();
+  return L.filter(r => (!f.sek || r.a.sekolah_id === f.sek) && (!f.peran || (f.peran === 'kepsek' ? r.a.peran === 'kepsek' : f.peran === 'gk' ? r.gk.length : f.peran === 'gm' ? r.mp.length && !r.gk.length && r.a.peran !== 'kepsek' : true))
+    && (f.st === 'semua' || (f.st === 'nonaktif' ? r.a.aktif === false : r.a.aktif !== false)) && (!f.sv || (f.sv === 'sudah' ? !!r.last : !r.last))
+    && (!q || [r.a.nama, r.a.nip, r.a.username, r.sek.nama_sekolah].some(x => String(x || '').toLowerCase().includes(q))));
+}
+PAGES.dataguru = {
+  async render() {
+    if (!isPW()) return empty('users', 'Khusus Pengawas', 'Menu ini menampilkan guru di sekolah binaan Pengawas.');
+    const f = S.dg || (S.dg = { q: '', sek: '', peran: '', st: 'aktif', sv: '' });
+    const all = await dgMuat(); S._dg = all; const L = dgSaring(all), ak = all.filter(r => r.a.aktif !== false);
+    const sekOpt = (D.sekolahList || []).map(x => ({ v: x.id, l: x.nama_sekolah }));
+    const rows = L.map((r, i) => `<tr><td class="c muted">${i + 1}</td><td><div class="who">${avatar(r.a.nama || r.a.username)}<div><b>${esc(r.a.nama || r.a.username)}</b><small>${r.a.nip ? 'NIP ' + esc(r.a.nip) : esc(r.a.username)}</small></div></div></td>
+      <td style="font-size:12.5px;min-width:150px"><b>${esc(r.sek.nama_sekolah || '-')}</b><br><span class="muted">${esc(r.sek.kecamatan || '')}</span></td>
+      <td>${r.a.peran === 'kepsek' ? '<span class="badge b-vio">Kepala Sekolah</span>' : r.gk.length ? '<span class="badge b-ok">Guru Kelas</span>' : r.mp.length ? '<span class="badge b-ora">Guru Mapel</span>' : '<span class="badge">Belum ada tugas</span>'}</td>
+      <td style="font-size:12.5px;min-width:200px">${esc(dgTugas(r).replace(/^Kepala Sekolah( \u2022 )?/, '')) || '<span class="muted">-</span>'}</td>
+      <td>${r.a.aktif !== false ? '<span class="badge b-ok">Aktif</span>' : '<span class="badge b-bad">Nonaktif</span>'}</td>
+      <td style="font-size:12.5px;white-space:nowrap">${r.last ? `${svNum(r.last.nilai)} ${svPredB(r.last.nilai)}<br><span class="muted">${esc(fmtD(r.last.tanggal))} \u2022 ${r.svTA.length} lembar</span>` : '<span class="badge b-warn">Belum</span>'}</td>
+      <td class="r" style="white-space:nowrap"><button class="btn sm" data-act="dgLihat" data-id="${r.a.id}">${ic('eye', 14)} Detail</button>${r.a.sekolah_id !== S.sid ? `<button class="ib" data-act="setSek" data-id="${r.a.sekolah_id}" title="Buka sekolah ini">${ic('school', 16)}</button>` : ''}</td></tr>`).join('');
+    return `${phead('Data Guru', 'Guru di semua sekolah binaan Anda (hanya lihat)', roTag('Data dikelola Operator Sekolah'))}
+      <div class="sumcards"><div class="stat">${bub('users', 'g-blue')}<div><b>${ak.length}</b><small>Guru & kepala sekolah aktif</small></div></div><div class="stat">${bub('school', 'g-vio')}<div><b>${new Set(ak.map(r => r.a.sekolah_id)).size}/${(D.sekolahList || []).length}</b><small>Sekolah binaan berguru</small></div></div>
+      <div class="stat">${bub('clipcheck', 'g-mint')}<div><b>${ak.filter(r => r.last).length}</b><small>Sudah disupervisi (semester ini)</small></div></div><div class="stat">${bub('alert', 'g-coral')}<div><b>${ak.filter(r => !r.last).length}</b><small>Belum disupervisi</small></div></div></div>
+      <div class="card"><div class="toolbar"><input class="inp" placeholder="Cari nama / NIP / sekolah\u2026" value="${esc(f.q)}" data-in="dgQ" aria-label="Cari guru" style="min-width:220px">
+      <select class="inp" data-ch="set" data-p="dg.sek" aria-label="Sekolah">${optHTML(sekOpt, f.sek, 'Semua sekolah binaan')}</select>
+      <select class="inp" data-ch="set" data-p="dg.peran" aria-label="Tugas">${optHTML([{ v: 'gk', l: 'Guru Kelas' }, { v: 'gm', l: 'Guru Mapel' }, { v: 'kepsek', l: 'Kepala Sekolah' }], f.peran, 'Semua tugas')}</select>
+      <select class="inp" data-ch="set" data-p="dg.st" aria-label="Status">${optHTML([{ v: 'aktif', l: 'Aktif' }, { v: 'nonaktif', l: 'Nonaktif' }, { v: 'semua', l: 'Semua status' }], f.st)}</select>
+      <select class="inp" data-ch="set" data-p="dg.sv" aria-label="Supervisi">${optHTML([{ v: 'sudah', l: 'Sudah disupervisi' }, { v: 'belum', l: 'Belum disupervisi' }], f.sv, 'Semua (supervisi)')}</select>
+      <span class="sp"></span><span class="muted" style="font-size:12.5px">${L.length} dari ${all.length} akun</span>${L.length ? `<button class="btn" data-act="dgXlsx">${ic('dl', 16)} Ekspor Excel</button><button class="btn" data-act="dgPrint">${ic('print', 16)} Cetak</button>` : ''}</div>
+      ${L.length ? `<div class="tbl-wrap"><table class="tbl dg-tb"><thead><tr><th class="c">No</th><th>Guru</th><th>Sekolah</th><th>Peran</th><th>Tugas mengajar</th><th>Status</th><th>Supervisi semester ini</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : empty('users', all.length ? 'Tidak ada guru yang cocok' : 'Belum ada guru', all.length ? 'Ubah kata kunci atau filter.' : 'Operator Sekolah di sekolah binaan belum menambahkan akun guru.')}</div>`;
+  }
+};
+INP.dgQ = el => { S.dg.q = el.value; clearTimeout(S._dgT); S._dgT = setTimeout(() => { renderView(true).then(() => { const i = $('[data-in=dgQ]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 350); };
+ACT.dgLihat = el => {
+  const r = (S._dg || []).find(x => x.a.id === el.dataset.id); if (!r) return;
+  openModal(`${esc(r.a.nama || r.a.username)}`, `<div class="sv-det"><div class="sv-meta"><div><small>NIP</small><b>${esc(r.a.nip || '-')}</b></div><div><small>Sekolah</small><b>${esc(r.sek.nama_sekolah || '-')}</b></div><div><small>Peran</small><b>${r.a.peran === 'kepsek' ? 'Kepala Sekolah' : 'Guru'}</b></div><div><small>Status</small><b>${r.a.aktif !== false ? 'Aktif' : 'Nonaktif'}</b></div></div>
+    <div class="frm"><div class="fld full"><label>Tugas mengajar</label><div class="sv-txt">${esc(dgTugas(r) || 'Belum ada penugasan')}${r.jml ? `\n${r.jml} penugasan kelas-mapel` : ''}</div></div></div>
+    <h4 style="margin:14px 0 6px">Riwayat supervisi</h4>${r.svs.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tanggal</th><th>Instrumen</th><th>Supervisor</th><th class="c">Nilai</th></tr></thead><tbody>${r.svs.map(x => `<tr><td>${esc(fmtD(x.tanggal))}</td><td>${svInsB(x.instrumen)}</td><td style="font-size:12.5px">${esc(svOleh(x))}</td><td class="c">${x.status === 'Selesai' ? `${svNum(x.nilai)} ${svPredB(x.nilai)}` : '<span class="badge b-warn">Draf</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Belum pernah disupervisi.</p>'}
+    <div class="m-f" style="padding:14px 0 4px"><span class="sp"></span>${r.a.sekolah_id !== S.sid ? `<button class="btn pri" data-act="dgBuka" data-id="${r.a.sekolah_id}">${ic('school', 15)} Buka sekolah & supervisi</button>` : `<button class="btn pri" data-act="dgBuka" data-id="${r.a.sekolah_id}">${ic('clipcheck', 15)} Ke Supervisi Akademik</button>`}</div></div>`, { wide: true });
+};
+ACT.dgBuka = async el => { closeModal(); if (el.dataset.id !== S.sid) await setSekolah(el.dataset.id, 'supervisi'); else { S.sv.tab = 'jadwal'; go('supervisi'); } };
+const dgBaris = () => dgSaring(S._dg || []).map((r, i) => [i + 1, r.a.nama || r.a.username, r.a.nip || '-', r.sek.nama_sekolah || '-', r.sek.kecamatan || '-', r.a.peran === 'kepsek' ? 'Kepala Sekolah' : r.gk.length ? 'Guru Kelas' : r.mp.length ? 'Guru Mapel' : '-', dgTugas(r).replace(/^Kepala Sekolah( \u2022 )?/, '') || '-', r.a.aktif !== false ? 'Aktif' : 'Nonaktif', r.last ? `${svNum(r.last.nilai)} (${svPred(r.last.nilai)})` : 'Belum']);
+const DG_HEAD = ['No', 'Nama', 'NIP', 'Sekolah', 'Kecamatan', 'Peran', 'Tugas Mengajar', 'Status', 'Supervisi Semester Ini'];
+ACT.dgPrint = () => printHTML('DATA GURU SEKOLAH BINAAN', tableHTML(DG_HEAD, dgBaris()), true, { jab: 'Pengawas Sekolah', nama: S.user.nama || S.user.username, nip: S.user.nip || '-', kiri: '-', kop: 'PENGAWAS SEKOLAH', kopSub: S.user.nama || '' });
+ACT.dgXlsx = async el => {
+  el.disabled = true;
+  try { const X = await loadXLSX(), ws = X.utils.aoa_to_sheet([['DATA GURU SEKOLAH BINAAN'], [`Pengawas: ${S.user.nama || S.user.username}`], [], DG_HEAD, ...dgBaris()]); ws['!cols'] = [5, 28, 22, 26, 16, 14, 40, 10, 20].map(w => ({ wch: w }));
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Data Guru'); X.writeFile(wb, `data-guru-binaan-${today()}.xlsx`); } catch (e) { toastErr(e); }
+  el.disabled = false;
 };
 
 /* ===================== WILAYAH (Admin Dinas: semua sekolah • Pengawas: sekolah binaan) =====================
