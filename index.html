@@ -1338,12 +1338,12 @@ function qcGet(t, key, fn, meta) {
 }
 function qcSegarkan(k, e, fn) {   // baca ulang di latar (stale-while-revalidate)
   if (e.rv) return; e.rv = true; const ep = QC_EPOCH;
-  fn().then(v => {
-    e.rv = false; if (ep !== QC_EPOCH || QC.get(k) !== e) return;
+  e.rvP = fn().then(v => {
+    e.rv = false; e.rvP = null; if (ep !== QC_EPOCH || QC.get(k) !== e) return;
     const beda = JSON.stringify(v) !== JSON.stringify(e.v);
     e.v = v; e.at = Date.now(); e.p = Promise.resolve(v);
     if (beda && VIEW_KEYS.has(k)) segarkanDiam();
-  }, () => { e.rv = false; });
+  }, () => { e.rv = false; e.rvP = null; });
 }
 // nilai cache yang sudah ada (segar / basi) tanpa memicu permintaan
 const qcPeek = (t, o) => { const e = QC.get(t + '|' + qcKey(o)); return e && e.v !== undefined && Date.now() - e.at < QC_MAKS ? e.v : undefined; };
@@ -1977,7 +1977,10 @@ FORM.login = async f => {
     await enterApp();
   } catch (e) { console.error('Login:', e); loginErr(loginMsg(e)); btn.disabled = false; btn.innerHTML = lbl; }
 };
-async function bootAuth() {
+function preconnect() {
+  try { if (IS_PREVIEW || !/^https:\/\//.test(SUPABASE_URL)) return; const l = document.createElement('link'); l.rel = 'preconnect'; l.href = new URL(SUPABASE_URL).origin; l.crossOrigin = 'anonymous'; document.head.appendChild(l); } catch (e) { /* abaikan */ }
+}
+async function bootAuth(snap) {
   if (!IS_PREVIEW && sb) {
     let saved = null; try { saved = JSON.parse(localStorage.getItem('ag_sess') || 'null'); } catch (e) { /* abaikan */ }
     if (!saved || !TABEL_ROLE.includes(saved.role)) {
@@ -1988,7 +1991,9 @@ async function bootAuth() {
     const o = JSON.parse(localStorage.getItem('ag_sess') || 'null');
     if (o && TABEL_ROLE.includes(o.role) && o.user) {
       GURU_TOKEN = o.user.token || null;
-      if (!IS_PREVIEW) { // pastikan token sesi masih berlaku
+      const role0 = TABEL_ROLE.includes(o.user.peran) ? o.user.peran : (TABEL_ROLE.includes(o.role) ? o.role : 'guru');
+      if (!IS_PREVIEW && snap && snap.uk === snapUK(o.user, role0)) S._cekSesi = true;   // F5: sesi diperiksa di latar setelah layar tampil
+      else if (!IS_PREVIEW) { // pastikan token sesi masih berlaku
         let ok = false; try { ok = await dbRpc('sesi_valid', {}); } catch (e) { ok = false; }
         if (!ok) { GURU_TOKEN = null; localStorage.removeItem('ag_sess'); return false; }
       }
@@ -2003,6 +2008,7 @@ ACT.logout = async () => {
   try { if (!IS_PREVIEW && sb && S.role === 'admin') await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* abaikan */ }
   try { if (TABEL_ROLE.includes(S.role)) await dbRpc('logout_guru', {}); } catch (e) { /* abaikan */ }
   try { localStorage.removeItem('ag_sess'); } catch (e) { /* abaikan */ }
+  snapHapus(); pfReset();
   GURU_TOKEN = null; S.user = null; S.role = null; S.route = 'dashboard'; S.notif = []; S.foto = undefined; S._fotoP = null; S.sid = null; qcClear();
   resetUI(); D.sekolahList = []; D.gugus = []; D.sekolah = {};
   closePop(); renderLogin();
@@ -2015,15 +2021,25 @@ function resetUI() {
   D.kelas = []; D.siswa = []; D.mapel = []; D.jadwal = []; D.penugasan = []; D.pgKelas = []; D.guru = []; D.akun = []; D.jam_pelajaran = [];
 }
 const sidKey = () => 'ag_sid:' + (S.user ? (S.user.id || S.user.email || '') : '');
-async function enterApp() {
-  root.innerHTML = `<div class="boot"><span class="boot-logo">SIM</span><b>SIM Sekolah Terpadu</b><span class="spin"></span></div>`; qcClear(); S.foto = undefined; S._fotoP = null;
-  S.sid = multi() ? null : ((S.user && S.user.sekolah_id) || null);
-  try { await reload('tahun_ajaran', 'gugus', 'sekolahList'); } catch (e) { toastErr(e); }
-  if (multi()) {   // Admin Dinas & Pengawas: sekolah terakhir yang dibuka (bila masih terlihat)
-    let sv = ''; try { sv = localStorage.getItem(sidKey()) || ''; } catch (e) { /* abaikan */ }
-    S.sid = D.sekolahList.some(x => x.id === sv) ? sv : (isPW() && D.sekolahList.length === 1 ? D.sekolahList[0].id : null);
+async function enterApp(snap) {
+  pfReset();
+  if (snap && snap.uk === snapUK()) {   // F5 dengan sesi yang sama: gambar seketika dari salinan sesi, periksa ulang di latar
+    qcClear(); S.foto = undefined; S._fotoP = null; snapPasang(snap);
+    if (!navFor().some(n => n.id === S.route)) S.route = (navFor()[0] || {}).id || 'dashboard';
+    if (multi() && !S.sid) S.route = 'wilayah';
+    renderShell(); await go(S.route); snapSegarkan(); return;
   }
-  await muatSekolah();
+  snapHapus();
+  root.innerHTML = `<div class="boot"><span class="boot-logo">SIM</span><b>SIM Sekolah Terpadu</b><span class="spin"></span></div>`; qcClear(); S.foto = undefined; S._fotoP = null;
+  let sv = ''; if (multi()) { try { sv = localStorage.getItem(sidKey()) || ''; } catch (e) { /* abaikan */ } }
+  S.sid = multi() ? (sv || null) : ((S.user && S.user.sekolah_id) || null);
+  // SATU gelombang: daftar umum + data sekolah (untuk Admin Dinas/Pengawas: sekolah terakhir, divalidasi sesudahnya)
+  const umum = reload('tahun_ajaran', 'gugus', 'sekolahList').catch(e => toastErr(e)), sek = S.sid ? muatSekolah() : null;
+  await Promise.all([umum, sek]);
+  if (multi()) {   // Admin Dinas & Pengawas: sekolah terakhir yang dibuka (bila masih terlihat)
+    const sid = D.sekolahList.some(x => x.id === sv) ? sv : (isPW() && D.sekolahList.length === 1 ? D.sekolahList[0].id : null);
+    if (sid !== S.sid || !sek) { S.sid = sid; await muatSekolah(); }
+  }
   if (!navFor().some(n => n.id === S.route)) S.route = (navFor()[0] || {}).id || 'dashboard';
   if (multi() && !S.sid) S.route = 'wilayah';
   renderShell(); await go(S.route);
@@ -2036,7 +2052,7 @@ async function muatSekolah() {
 /* Admin Dinas / Pengawas berpindah sekolah */
 async function setSekolah(id, route) {
   S.sid = id || null; try { localStorage.setItem(sidKey(), S.sid || ''); } catch (e) { /* abaikan */ }
-  closeModal(); closePop(); closeSheet(); qcClear(); resetUI();
+  closeModal(); closePop(); closeSheet(); qcClear(); pfReset(); resetUI();
   const v = $('#view'); if (v) v.innerHTML = `<div class="loading"><span class="spin"></span></div>`;
   await muatSekolah();
   renderShell(); await go(route || (S.sid ? 'dashboard' : 'wilayah'));
@@ -2103,6 +2119,7 @@ async function renderView(keep, diam) {
   // Data dari cache tampil tanpa kedip; spinner / peredupan hanya muncul bila memuat > 90 ms
   const lambat = diam ? null : setTimeout(() => { if (tok !== S._tok) return; if (keep) v.classList.add('memuat'); else { v.classList.remove('memuat'); v.innerHTML = `<div class="loading"><span class="spin"></span></div>`; } }, keep ? 120 : 90);
   if (!keep && !diam) v.classList.add('memuat');
+  const kering = PF.jalan.get(S.route); if (kering) { await kering; if (tok !== S._tok) return; }
   const rec = QC_REC = new Set();
   try {
     const html = await p.render();
@@ -2120,6 +2137,7 @@ async function renderView(keep, diam) {
   } finally { clearTimeout(lambat); }
   if (!diam) refreshNotif();
   if (PAGES[S.route] && PAGES[S.route].prefetch) idle(() => { if (tok === S._tok) PAGES[S.route].prefetch(); });
+  snapSimpan(); if (!diam) pfIdle();
 }
 // jalankan saat peramban menganggur (ambil-lebih-dulu tidak mengganggu interaksi)
 const idle = fn => (window.requestIdleCallback ? requestIdleCallback(() => fn(), { timeout: 2000 }) : setTimeout(fn, 600));
@@ -2147,6 +2165,101 @@ async function refreshNotif() {
   } catch (e) { S.notif = []; }
   const d = $('#bdot'); if (d) d.style.display = S.notif.length ? 'block' : 'none';
 }
+
+/* ---- F5 tanpa menunggu (standar gas-scale-turbo2 §4.3): salinan sesi per TAB ----
+   Setelah layar tergambar, data master (D), cache baca terbaru, sekolah & menu aktif disalin ke sessionStorage tab ini
+   (hilang saat tab ditutup atau pengguna keluar; tidak pernah ke localStorage). Saat halaman dimuat ulang dengan sesi yang
+   sama, aplikasi langsung menggambar dari salinan itu (0 menunggu), lalu sesi & data diperiksa ulang diam-diam di latar dan
+   layar disegarkan bila ada perubahan. Mode preview ikut menyalin data uji agar tetap konsisten setelah F5. */
+const SNAP_KEY = 'ag_snap', SNAP_VER = 1, SNAP_MAKS = 3500000;
+const SNAP_D = ['tahun_ajaran', 'gugus', 'sekolahList', 'sekolah', 'kelas', 'siswa', 'mapel', 'jam_pelajaran', 'jadwal', 'penugasan', 'pgKelas', 'guru', 'akun'];
+const snapUK = (u = S.user, r = S.role) => u ? `${u.id || u.email || u.username || ''}|${r}` : '';
+let SNAP_T = null, SNAP_SIG = '';
+function snapSimpan() { clearTimeout(SNAP_T); SNAP_T = setTimeout(() => idle(snapTulis), 1500); }
+function snapTulis() {
+  clearTimeout(SNAP_T);
+  if (!S.user || !S.route || !$('#view')) return;
+  let maxAt = 0; QC.forEach(e => { if (e.at > maxAt) maxAt = e.at; });
+  const sig = [snapUK(), S.route, S.sid, QC.size, QC_EPOCH, maxAt].join('|');
+  if (sig === SNAP_SIG) return;   // tidak ada yang berubah sejak salinan terakhir
+  try {
+    const Dd = {}; SNAP_D.forEach(k => { Dd[k] = D[k]; });
+    const o = { ver: SNAP_VER, uk: snapUK(), at: Date.now(), sid: S.sid, route: S.route, D: Dd, QC: [] };
+    if (IS_PREVIEW) o.MEM = MEM;
+    let size = JSON.stringify(o).length;
+    if (size > SNAP_MAKS) { sessionStorage.removeItem(SNAP_KEY); return; }   // terlalu besar: F5 memakai alur biasa
+    const ent = [...QC.entries()].filter(([, e]) => e.v !== undefined && e.meta).sort((a, b) => (VIEW_KEYS.has(b[0]) - VIEW_KEYS.has(a[0])) || (b[1].at - a[1].at)).slice(0, 60);
+    for (const [k, e] of ent) { const n = JSON.stringify(e.v).length + k.length + 80; if (size + n > SNAP_MAKS) continue; o.QC.push([k, e.t, e.meta, e.v]); size += n; }
+    sessionStorage.setItem(SNAP_KEY, JSON.stringify(o)); SNAP_SIG = sig;
+  } catch (e) { try { sessionStorage.removeItem(SNAP_KEY); } catch (x) { /* abaikan */ } }
+}
+function snapBaca() { try { const o = JSON.parse(sessionStorage.getItem(SNAP_KEY) || 'null'); return o && o.ver === SNAP_VER && o.uk && o.D ? o : null; } catch (e) { return null; } }
+function snapHapus() { clearTimeout(SNAP_T); SNAP_SIG = ''; try { sessionStorage.removeItem(SNAP_KEY); } catch (e) { /* abaikan */ } }
+/* isi D & cache dari salinan; semua entri dianggap basi → dibaca ulang di latar saat pertama kali dipakai */
+function snapPasang(o) {
+  SNAP_D.forEach(k => { if (o.D[k] !== undefined) D[k] = o.D[k]; });
+  S.sid = o.sid || null; if (o.route) S.route = o.route;
+  const basi = Date.now() - QC_SEGAR - 1;
+  (o.QC || []).forEach(([k, t, meta, v]) => { QC.set(k, { t, meta, at: basi, v, p: Promise.resolve(v) }); });
+}
+/* latar setelah F5: (1) sesi masih berlaku? (2) data master dibaca ulang; layar & bilah sekolah disegarkan bila berubah */
+async function snapSegarkan() {
+  const uk = snapUK();
+  if (S._cekSesi) {
+    S._cekSesi = false; let ok = true;
+    try { ok = await dbRpc('sesi_valid', {}); } catch (e) { ok = true; /* jaringan putus: biarkan, dicek lagi saat menyimpan */ }
+    if (!ok) { snapHapus(); await ACT.logout(); toast('Sesi Anda berakhir. Silakan masuk kembali.', 'bad'); return; }
+  }
+  if (snapUK() !== uk) return;
+  const sig = () => JSON.stringify(SNAP_D.map(k => D[k])), awal = sig(), sek = S.sid;
+  const muat = () => Promise.all([reload('tahun_ajaran', 'gugus', 'sekolahList'), S.sid ? reload('sekolah', 'kelas', 'siswa', 'mapel', 'jam_pelajaran', 'jadwal', 'penugasan', 'guru') : null]);
+  try {
+    await muat();                                                                  // memicu baca ulang latar untuk entri basi
+    await Promise.all([...QC.values()].map(e => e.rvP).filter(Boolean));           // tunggu hasilnya
+    if (snapUK() !== uk || S.sid !== sek) return;
+    await muat();                                                                  // D dari nilai terbaru
+    if (sig() !== awal) { const b = $('#schbar'); if (b) b.innerHTML = schBar(); segarkanDiam(); }
+  } catch (e) { console.warn('segarkan setelah F5:', e); }
+}
+
+/* ---- Ambil-lebih-dulu menu (standar gas-scale-turbo2 §4.4) ----
+   render() halaman dijalankan "kering" (HTML dibuang) hanya untuk mengisi cache dengan kunci yang PERSIS sama seperti saat
+   halaman itu dibuka. Saat diam: beberapa menu utama per peran, satu per satu; saat kursor / jari / fokus keyboard mendekati
+   sebuah menu: menu itu segera. Render hanya membaca data; halaman yang sedang terbuka tidak pernah dirender kering. */
+const PF = { t: new Map(), jalan: new Map(), idle: false };
+const PF_PERAN = { guru: ['jurnal', 'absensi', 'nilai', 'kaldik', 'bimbingan', 'supervisi'], operator: ['siswa', 'jurnal', 'absensi', 'kaldik', 'transkrip', 'supervisi'],
+  kepsek: ['supervisi', 'jurnal', 'absensi', 'kaldik', 'nilai', 'transkrip'], pengawas: ['supervisi', 'dataguru', 'jurnal', 'absensi', 'kaldik', 'wilayah'], admin: ['wilayah', 'jurnal', 'absensi', 'kaldik', 'supervisi'] };
+function pfHalaman(id) {
+  if (!S.user || !PAGES[id] || id === S.route || PF.jalan.has(id) || !navFor().some(n => n.id === id)) return null;
+  const t = PF.t.get(id + '|' + S.sid); if (t && Date.now() - t < QC_SEGAR) return null;
+  PF.t.set(id + '|' + S.sid, Date.now());
+  const uk = snapUK(), sid = S.sid;
+  const pr = Promise.resolve().then(() => (snapUK() === uk && S.sid === sid && S.route !== id ? PAGES[id].render() : null))
+    .catch(e => { PF.t.delete(id + '|' + sid); console.debug('ambil-lebih-dulu', id, e && e.message); })
+    .finally(() => { PF.jalan.delete(id); });
+  PF.jalan.set(id, pr); return pr;
+}
+function pfIdle() {
+  if (PF.idle || !S.user) return; PF.idle = true;
+  const hemat = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  if (hemat) return;
+  const daftar = (PF_PERAN[S.role] || []).slice(), uk = snapUK();
+  const lanjut = async () => {
+    while (daftar.length) {
+      if (!S.user || snapUK() !== uk || !PF.idle) return;
+      if (document.hidden) { setTimeout(() => idle(lanjut), 3000); return; }
+      const p = pfHalaman(daftar.shift());
+      if (p) { await p; await new Promise(r => setTimeout(r, 250)); await new Promise(r => idle(r)); }
+    }
+  };
+  setTimeout(() => idle(lanjut), 1500);
+}
+const pfReset = () => { PF.t.clear(); PF.idle = false; };
+['mouseover', 'touchstart', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
+  const a = e.target && e.target.closest && e.target.closest('[data-go]'); if (a && a.dataset.go) pfHalaman(a.dataset.go);
+}, { passive: true, capture: true }));
+addEventListener('pagehide', () => { if (S.user) snapTulis(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.user) snapTulis(); });
 
 /* sesi mengajar (gabungan jam berurutan) untuk satu hari */
 function sessionsOf(hi, jur = [], abs = [], har = []) {
@@ -5751,7 +5864,7 @@ PAGES.pengaturan = {
     else if (t === 'akun') {
       if (adm) {
         await reload('guru'); const fp = S.pg.peran || ''; S._peng = D.akun.filter(p => !fp || (p.peran || 'guru') === fp);
-        const [fa, fg] = await Promise.all([fotoMuat(), berkasLoad(D.akun.map(p => 'foto_guru_' + p.id)).catch(e => { console.warn('foto akun:', e); return {}; })]); S._fotoG = fg;
+        const [fa, fg] = await Promise.all([fotoMuat(), berkasLoad(D.akun.map(p => 'foto_guru_' + p.id)).catch(e => { console.warn('foto akun:', e); return {}; })]); S._fotoG = { ...(S._fotoG || {}), ...fg };
         const jml = r => D.akun.filter(p => (p.peran || 'guru') === r).length, ksAktif = D.akun.find(p => p.peran === 'kepsek' && p.aktif !== false);
         const pTabs = [['', `Semua <em>${D.akun.length}</em>`], ['guru', `Guru <em>${jml('guru')}</em>`], ['kepsek', `Kepala Sekolah <em>${jml('kepsek')}</em>`], ['operator', `Operator <em>${jml('operator')}</em>`]];
         const bisa = p => dn || ((p.peran || 'guru') !== 'operator');   // operator hanya mengelola akun guru & kepala sekolah
@@ -5837,7 +5950,9 @@ async function svMuat() {
 }
 PAGES.supervisi = {
   async render() {
-    const ok = svDefaults(), v = S.sv, data = await svMuat(); S._sv = data;
+    const ok = svDefaults(), v = S.sv;
+    if (v.tab === 'monitor') svMonData().catch(() => {});   // data bulan dimuat BERSAMAAN dengan data supervisi (1 gelombang)
+    const data = await svMuat(); S._sv = data;
     const nTL = data.tl.filter(x => x.status !== 'Selesai').length + data.pb.filter(x => x.status !== 'Selesai').length;
     const nJd = data.jd.filter(x => x.status === 'Dijadwalkan' && x.tanggal >= today()).length;
     const em = t => t === 'tl' && nTL ? ` <em>${nTL}</em>` : t === 'jadwal' && nJd ? ` <em>${nJd}</em>` : '';
@@ -5867,10 +5982,10 @@ CH.svSemua = el => { S.sv.semua = el.checked; renderView(true); };
 const svTAKet = () => { const ta = taAktif(); return S.sv.semua || !ta ? 'Semua tahun ajaran' : `Tahun ajaran ${ta.tahun} ${ta.semester}`; };
 
 /* --- Monitoring Administrasi: per guru pada bulan terpilih --- */
+const svMonData = () => { const [d0, d1] = monthRange(S.sv.bln), f = [['tanggal', 'gte', d0], ['tanggal', 'lte', d1]]; return Promise.all([dbList('jurnal', { f }), dbList('absensi', { f }), dbList('absensi_harian', { f }), dbList('penilaian', { f })]); };
 async function svMonitor({ sv, pb }) {
   const bln = S.sv.bln, [d0, d1full] = monthRange(bln), t = today(), d1 = d1full < t ? d1full : t;
-  const f = [['tanggal', 'gte', d0], ['tanggal', 'lte', d1full]];
-  const [jur, abs, har, pen] = await Promise.all([dbList('jurnal', { f }), dbList('absensi', { f }), dbList('absensi_harian', { f }), dbList('penilaian', { f })]);
+  const [jur, abs, har, pen] = await svMonData();
   // jumlah hari (Senin–Sabtu) per hari-ke dalam rentang bulan s.d. hari ini
   const hariN = [0, 0, 0, 0, 0, 0, 0, 0];
   if (d0 <= d1) for (let d = d0; d <= d1; d = addDays(d, 1)) hariN[hariIdx(d)]++;
@@ -6491,6 +6606,8 @@ PAGES.wilayah = {
   async render() {
     const dn = isDinas(), w = S.wl, tabs = dn ? [['ringkasan', 'Ringkasan'], ['sekolah', 'Sekolah'], ['gugus', 'Gugus'], ['pengawas', 'Pengawas & Binaan']] : [['ringkasan', 'Ringkasan']];
     if (!tabs.some(([v]) => v === w.tab)) w.tab = 'ringkasan';
+    const pre = w.tab === 'ringkasan' ? wlAll() : (w.tab === 'gugus' || w.tab === 'pengawas') ? Promise.all([wlPw(), dbList('pengawas_binaan')]) : null;   // 1 gelombang
+    if (pre) pre.catch(() => {});
     await reload('gugus', 'sekolahList');
     let body;
     if (w.tab === 'sekolah') body = wlSekolah();
@@ -6606,7 +6723,7 @@ ACT.gugusLihat = el => { Object.assign(S.wl, { tab: 'sekolah', gugus: el.dataset
 const wlPw = async () => (S._pwList = await dbList('pengguna', { f: [['peran', 'eq', 'pengawas']], order: [['nama']] }));
 async function wlPengawas() {
   const [pw, bn] = await Promise.all([wlPw(), dbList('pengawas_binaan')]);
-  const fg = await berkasLoad(pw.map(p => 'foto_guru_' + p.id)).catch(() => ({})); S._fotoG = fg;
+  const fg = await berkasLoad(pw.map(p => 'foto_guru_' + p.id)).catch(() => ({})); S._fotoG = { ...(S._fotoG || {}), ...fg };
   const sek = id => (D.sekolahList || []).find(x => x.id === id);
   const total = pid => { const B = bn.filter(b => b.pengawas_id === pid), gs = B.filter(b => b.gugus_id).map(b => b.gugus_id); return new Set([...(D.sekolahList || []).filter(x => gs.includes(x.gugus_id)).map(x => x.id), ...B.filter(b => b.sekolah_id).map(b => b.sekolah_id)]).size; };
   return `<div class="card"><div class="toolbar"><span class="muted" style="font-size:12.5px">Pengawas melihat sekolah di <b>gugus binaannya</b> ditambah <b>sekolah binaan</b> yang ditetapkan satu per satu.</span><span class="sp"></span><button class="btn pri" data-act="edit" data-t="pengguna" data-pengawas="1">${ic('plus', 16)} Tambah Pengawas</button></div>
@@ -7368,13 +7485,15 @@ ACT.trCetak = async el => {
 /* ================================= MULAI ================================= */
 (async function init() {
   try { document.body.style.overflow = 'hidden'; } catch (e) { /* abaikan */ }
-  setupPWA(); await sbReady;
+  preconnect(); setupPWA(); await sbReady;
   if (sbError) { root.innerHTML = `<div class="login"><div class="lcard"><h2>Tidak dapat memuat Supabase</h2><p class="sub">${esc(sbError.message || sbError)}</p><p class="sub">Periksa koneksi internet lalu muat ulang halaman.</p></div></div>`; return; }
   if (!IS_PREVIEW && (SUPABASE_URL.startsWith('URL_') || SUPABASE_ANON_KEY.startsWith('ANON_'))) {
     root.innerHTML = `<div class="login"><div class="lcard"><h2>Supabase belum dikonfigurasi</h2><p class="sub">Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas skrip, atau kembalikan IS_PREVIEW = true.</p></div></div>`; return;
   }
-  const [, masuk] = await Promise.all([autoSetupDatabase(), bootAuth()]);
-  if (masuk) await enterApp(); else renderLogin();
+  const snap = snapBaca();
+  if (IS_PREVIEW && snap && snap.MEM) { Object.keys(MEM).forEach(k => { delete MEM[k]; }); Object.assign(MEM, snap.MEM); }   // data uji tetap ada setelah F5 (tab yang sama)
+  const [, masuk] = await Promise.all([autoSetupDatabase(), bootAuth(snap)]);
+  if (masuk) await enterApp(snap); else { snapHapus(); renderLogin(); }
 })();
 </script>
 <!-- Latar Piagam Peringkat (desain sekolah, WebP base64). Tidak dijalankan; hanya dibaca saat mencetak piagam. -->
