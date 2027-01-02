@@ -891,6 +891,31 @@
   .lb-dl{margin-top:12px;width:100%;justify-content:center;white-space:normal}
   .lb-riw{display:flex;flex-wrap:wrap;gap:6px}.lb-riw .chip{border:1px solid #D5E2F3;cursor:pointer}.lb-riw .chip.on{background:var(--vio2);color:#fff;border-color:var(--vio2)}
   @media (max-width:860px){.lb-2,.lb-frm{grid-template-columns:1fr}.lb-grid .lb-lb{min-width:150px}.lb-hadir .lb-nm{min-width:128px}.lb-card{padding:12px}}
+  .ab-ban{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 14px;padding:10px 14px;border-radius:16px;background:#E8F7F0;color:#13664A;font-size:13.5px;border:1px solid #BFE8D6}
+  .ab-ban.belum{background:#FFF5E3;color:#8A5D0E;border-color:#F4DDB0}.ab-ban span{flex:1;min-width:180px}.ab-ban svg{flex:none}
+  .ab-tabs{margin-bottom:14px}
+  .ab-today{margin-bottom:14px}
+  .ab-jam{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .ab-jam>div{background:#F4F8FD;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+  .ab-jam span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.ab-jam b{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ab-jam small{font-size:11.5px;color:var(--text)}
+  .ab-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .ab-big{padding:14px 22px;font-size:15.5px;border-radius:16px;min-width:200px;justify-content:center}
+  .ab-pl{background:linear-gradient(145deg,#2E9E6B,#1F7A52)!important}
+  .ab-done{font-size:13px;padding:8px 14px}
+  .ab-note{display:flex;align-items:flex-start;gap:8px;background:#F4F8FD;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 10px;line-height:1.5}.ab-note svg{flex:none;margin-top:2px}
+  .ab-note.bad{background:#FFEEF1;color:#B3263E}
+  .ab-p{font-size:12.5px;margin-top:8px;line-height:1.5}
+  .ab-h{font-size:15px;color:var(--ink);margin-bottom:10px}
+  .ab-fut{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.ab-fut:last-child{border-bottom:0}.ab-fut .muted{flex:1;min-width:140px}
+  .ab-tb td{vertical-align:middle}.ab-tb tr.ab-off td{background:#FAFBFD;color:var(--muted);font-size:12.5px}
+  .ab-sm{display:block;font-size:11px;color:var(--muted);font-weight:500}
+  @media (max-width:640px){.ab-jam b{font-size:26px}.ab-big{flex:1;min-width:0}}
+  .lb-d.lb-j{color:var(--ink);font-weight:600;min-width:36px;line-height:1.05;padding:2px 1px!important}.lb-d.lb-j b{display:block;font-size:10.5px;font-weight:700;color:#1D4F9E}.lb-d.lb-j small{display:block;font-size:9.5px;color:var(--text)}
+  .lb-d.lb-kos{color:#D8435F;font-weight:800;background:#FFF7F8}.lb-d.lb-nan{background:#FCFDFE}.lb-d.lb-man{color:var(--text)}
+  .lb-nmw{display:flex;align-items:center;gap:4px}.lb-ur{display:flex;flex-direction:column;gap:0;flex:none}.lb-ur .ib{width:22px;height:18px;padding:0;border-radius:6px}.lb-ur .ib:disabled{opacity:.25}
+  .lb-kr2{color:#D8435F;font-weight:700}
+  .lb-leg i.lb-j{width:auto;padding:0 3px;margin-right:-4px}.lb-leg i.lb-j b{font-size:9.5px}
 }
 </style>
 </head>
@@ -932,6 +957,7 @@ const NAV = [
   { id: 'wilayah', l: 'Wilayah & Sekolah', lp: 'Sekolah Binaan', i: 'pin', c: 'g-blue', r: 'w' },
   { id: 'dataguru', l: 'Data Guru', i: 'users', c: 'g-mint', r: 'pw' },
   { id: 'dashboard', l: 'Dashboard', i: 'dash', c: 'g-coral' },
+  { id: 'absenku', l: 'Absen Digital', i: 'clock', c: 'g-mint', r: 'ab' },
   { id: 'kelas', l: 'Data Kelas', i: 'school', c: 'g-vio', r: 'a' },
   { id: 'siswa', l: 'Data Siswa', i: 'users', c: 'g-blue' },
   { id: 'mapel', l: 'Mapel & TP', lg: 'Mapel & TP Saya', i: 'grad', c: 'g-coral' },
@@ -1014,7 +1040,7 @@ const multi = () => isDinas() || isPW();                                  // dap
 const KEC_MAJENE = ['Kec. Banggae', 'Kec. Banggae Timur', 'Kec. Pamboang', 'Kec. Sendana', 'Kec. Tammerodo Sendana', 'Kec. Tubo Sendana', 'Kec. Malunda', 'Kec. Ulumanda'];
 const SCH_KEY = ['logo_pemda', 'logo_kementerian', 'ttd_kepsek', 'stempel'];   // berkas milik sekolah (lainnya milik akun)
 const SCH_T = new Set(['kelas', 'siswa', 'mapel', 'jam_pelajaran', 'jadwal', 'penugasan', 'jurnal', 'absensi', 'absensi_harian', 'penilaian', 'nilai', 'bimbingan',
-  'analisis_soal', 'analisis_jawaban', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'supervisi', 'pembinaan', 'transkrip', 'kenaikan_kelas', 'jadwal_supervisi', 'supervisi_tl', 'laporan_bulanan']);
+  'analisis_soal', 'analisis_jawaban', 'rapor_setting', 'rapor_nilai', 'rapor_catatan', 'kokurikuler', 'kokurikuler_nilai', 'supervisi', 'pembinaan', 'transkrip', 'kenaikan_kelas', 'jadwal_supervisi', 'supervisi_tl', 'laporan_bulanan', 'absen_pegawai']);
 // filter sekolah aktif ditambahkan otomatis ke setiap baca tabel data sekolah (RLS di server tetap membatasi)
 const scF = (t, f) => (SCH_T.has(t) && S.sid && !(f || []).some(([c]) => c === 'sekolah_id')) ? [...(f || []), ['sekolah_id', 'eq', S.sid]] : (f || []);
 const SEK = id => (D.sekolahList || []).find(x => x.id === id) || (D.sekolah && D.sekolah.id === id ? D.sekolah : null);
@@ -1034,7 +1060,7 @@ const guruTtd = id => {
 const isWali = () => !!ME() && D.kelas.some(k => k.guru_kelas_id === ME());   // guru yang menjadi guru kelas
 const navFor = () => {
   if (multi() && !S.sid) return NAV.filter(n => n.r === 'w' || (n.r === 'pw' && isPW()) || (isDinas() && ['kaldik', 'pengaturan'].includes(n.id)));
-  return NAV.filter(n => !(n.np && isPW()) && (n.r === 'pw' ? isPW() : n.r === 'ks' ? isKS() : n.r === 'w' ? multi() : (!n.r || isAdmin() || (n.r === 'gk' && isWali()) || (n.r === 't6' && trGuru6()))));
+  return NAV.filter(n => !(n.np && isPW()) && (n.r === 'pw' ? isPW() : n.r === 'ks' ? isKS() : n.r === 'ab' ? abBisa() : n.r === 'w' ? multi() : (!n.r || isAdmin() || (n.r === 'gk' && isWali()) || (n.r === 't6' && trGuru6()))));
 };
 const navLabel = n => (isPim() && n.lp) || (!isAdmin() && n.lg) || n.l;
 const bnavItems = () => (multi() && !S.sid) ? [['wilayah', 'pin', isPW() ? 'Binaan' : 'Wilayah'], ...(isPW() ? [['dataguru', 'users', 'Guru']] : [])]
@@ -1189,9 +1215,9 @@ const CASCADE = {
   jadwal_supervisi: [['supervisi', 'jadwal_id', 'null']],
   analisis_soal: [['analisis_jawaban', 'analisis_id', 'del'], ['rapor_setting', 'analisis_id', 'null']],
   rapor_setting: [['rapor_nilai', 'rapor_id', 'del']],
-  sekolah: [['kelas', 'sekolah_id', 'del'], ['siswa', 'sekolah_id', 'del'], ['mapel', 'sekolah_id', 'del'], ['jam_pelajaran', 'sekolah_id', 'del'], ['pengguna', 'sekolah_id', 'del'], ['pengawas_binaan', 'sekolah_id', 'del'], ['berkas_sekolah', 'sekolah_id', 'del'], ['supervisi', 'sekolah_id', 'del'], ['pembinaan', 'sekolah_id', 'del'], ['laporan_bulanan', 'sekolah_id', 'del']],
+  sekolah: [['kelas', 'sekolah_id', 'del'], ['siswa', 'sekolah_id', 'del'], ['mapel', 'sekolah_id', 'del'], ['jam_pelajaran', 'sekolah_id', 'del'], ['pengguna', 'sekolah_id', 'del'], ['pengawas_binaan', 'sekolah_id', 'del'], ['berkas_sekolah', 'sekolah_id', 'del'], ['supervisi', 'sekolah_id', 'del'], ['pembinaan', 'sekolah_id', 'del'], ['laporan_bulanan', 'sekolah_id', 'del'], ['absen_pegawai', 'sekolah_id', 'del']],
   gugus: [['sekolah', 'gugus_id', 'null'], ['pengawas_binaan', 'gugus_id', 'del']],
-  pengguna: [['pengawas_binaan', 'pengawas_id', 'del'], ['penugasan', 'guru_id', 'del'], ['siswa', 'guru_wali_id', 'null'], ['kelas', 'guru_kelas_id', 'null'], ['supervisi', 'guru_id', 'del'], ['supervisi', 'supervisor_id', 'null'], ['jadwal_supervisi', 'guru_id', 'del'], ['jadwal_supervisi', 'supervisor_id', 'null'], ['supervisi_tl', 'guru_id', 'del'], ['supervisi_tl', 'supervisor_id', 'null'], ['pembinaan', 'guru_id', 'null'], ['pembinaan', 'pengawas_id', 'null']],
+  pengguna: [['pengawas_binaan', 'pengawas_id', 'del'], ['penugasan', 'guru_id', 'del'], ['siswa', 'guru_wali_id', 'null'], ['kelas', 'guru_kelas_id', 'null'], ['supervisi', 'guru_id', 'del'], ['supervisi', 'supervisor_id', 'null'], ['jadwal_supervisi', 'guru_id', 'del'], ['jadwal_supervisi', 'supervisor_id', 'null'], ['supervisi_tl', 'guru_id', 'del'], ['supervisi_tl', 'supervisor_id', 'null'], ['pembinaan', 'guru_id', 'null'], ['pembinaan', 'pengawas_id', 'null'], ['absen_pegawai', 'pengguna_id', 'del']],
   mapel: [['jadwal_supervisi', 'mapel_id', 'null'], ['rapor_setting', 'mapel_id', 'del'], ['analisis_soal', 'mapel_id', 'del'], ['penugasan', 'mapel_id', 'del'], ['jadwal', 'mapel_id', 'del'], ['jurnal', 'mapel_id', 'del'], ['absensi', 'mapel_id', 'del'], ['penilaian', 'mapel_id', 'del']]
 };
 const UNIQ = { transkrip: [['siswa_id']], siswa: [['sekolah_id', 'nis']], mapel: [['sekolah_id', 'kode']], jam_pelajaran: [['sekolah_id', 'jam_ke']], sekolah: [['npsn']], gugus: [['nama']], jadwal: [['hari', 'jam_ke', 'kelas_id']], penugasan: [['mapel_id', 'kelas_id']], pengguna: [['username']], analisis_jawaban: [['analisis_id', 'siswa_id']], absensi_harian: [['tanggal', 'siswa_id']], rapor_nilai: [['rapor_id', 'siswa_id']], rapor_catatan: [['siswa_id', 'tahun_ajaran_id']], kokurikuler_nilai: [['kokurikuler_id', 'siswa_id']] };
@@ -1254,6 +1280,7 @@ function pvScope(t, rows, wr = false) {
   if (t === 'jam_pelajaran') return rows.filter(r => vis.includes(r.sekolah_id));
   if (t === 'transkrip' && isPW()) return [];   // Pengawas tidak membaca transkrip
   if (t === 'laporan_bulanan') return isKS() ? rows.filter(r => r.sekolah_id === mySid) : [];   // = kepsek_kelola_laporan_bulanan
+  if (t === 'absen_pegawai') return rows.filter(r => r.pengguna_id === (S.user && S.user.id) || (isKS() && r.sekolah_id === mySid));   // = pemilik_baca_absen / kepsek_baca_absen
   if (t === 'transkrip' && (isKS() || isOp())) return rows.filter(r => r.sekolah_id === mySid);
   if (isPim() || isOp()) {   // pantau: semua data sekolah yang terlihat
     if (t === 'pengguna') throw new Error('permission denied for table pengguna');
@@ -1319,6 +1346,7 @@ function pvCols(t, obj) {
 }
 function pvWriteOK(t, row) {
   if (!S.role) return;
+  if (t === 'absen_pegawai') throw new Error('permission denied for table absen_pegawai');   // hanya lewat fungsi absen_digital dkk.
   if (S.role === 'admin') { if (INPUT_T.includes(t) || PIM_T.includes(t) || t === 'laporan_bulanan') throw new Error('permission denied for table ' + t); return; }
   const me = S.user && S.user.id, mySid = pvSid(), rls = () => new Error(`new row violates row-level security policy for table "${t}"`);
   if (['gugus', 'pengawas_binaan', 'tahun_ajaran', 'kalender_pendidikan', 'pengguna'].includes(t)) throw new Error('permission denied for table ' + t);
@@ -1604,6 +1632,11 @@ async function dbRpc(name, args) {
     case 'siapkan_sekolah': pvSiapkan(args.p_sekolah); return true;
     case 'daftar_kelas_sekolah': return (MEM.kelas || []).filter(k => k.sekolah_id === pvSid()).map(k => ({ id: k.id, nama: k.nama })).sort(kSort);
     case 'proses_kenaikan': return pvKenaikan(args.p_ta, args.p_peta);
+    case 'absen_digital': return pvAbsen(args);
+    case 'ajukan_izin': return pvIzin(args);
+    case 'batal_izin': return pvBatalIzin(args);
+    case 'kepsek_set_absen': return pvKsAbsen(args);
+    case 'absen_hari_ini': return abHari();
     case 'ringkasan_sekolah': {
       const vis = S.role === 'admin' ? (MEM.sekolah || []).map(x => x.id) : (isPim() || isOp()) ? pvVis() : [], d0 = args.p_dari || today().slice(0, 8) + '01', d1 = args.p_sampai || today();
       const ta = (MEM.tahun_ajaran || []).find(t => t.aktif), cnt = (tb, fn) => (MEM[tb] || []).filter(fn).length;
@@ -1686,7 +1719,7 @@ function seedPreview() {
   const mk = (name, rows) => { MEM[name] = rows.map(r => ({ id: uid(), created_at: new Date().toISOString(), ...(sid1 && SCH_T.has(name) ? { sekolah_id: sid1 } : {}), ...r })); return MEM[name]; };
   const mka = (name, rows) => { const add = rows.map(r => ({ id: uid(), created_at: new Date().toISOString(), ...(sid1 && SCH_T.has(name) ? { sekolah_id: sid1 } : {}), ...r })); MEM[name] = (MEM[name] || []).concat(add); return add; };
   const gg = mk('gugus', [{ nama: 'Gugus I Banggae', kecamatan: 'Kec. Banggae' }, { nama: 'Gugus I Banggae Timur', kecamatan: 'Kec. Banggae Timur' }]);
-  mk('sekolah', [{ nama_sekolah: 'SD Negeri 1 Contoh', npsn: '10000001', status_sekolah: 'NEGERI', gugus_id: gg[0].id, nss: '101191901031', alamat: 'Jl. Pendidikan No. 1, Majene', kelurahan: 'Banggae', kecamatan: 'Kec. Banggae', kabupaten: 'Kab. Majene', provinsi: 'Prov. Sulawesi Barat', website: 'http://sdn1contoh.sch.id', email: 'sdn1contoh@gmail.com', kota: 'Majene', kepala_sekolah: 'Drs. Ahmad Fauzi, M.Pd.', nip_kepsek: '19700101 199512 1 001', bobot_tugas: 20, bobot_uh: 25, bobot_uts: 20, bobot_uas: 25, bobot_praktik: 10 }]);
+  mk('sekolah', [{ nama_sekolah: 'SD Negeri 1 Contoh', npsn: '10000001', status_sekolah: 'NEGERI', gugus_id: gg[0].id, nss: '101191901031', absen_lat: -3.5406, absen_lng: 118.9707, absen_radius: 150, alamat: 'Jl. Pendidikan No. 1, Majene', kelurahan: 'Banggae', kecamatan: 'Kec. Banggae', kabupaten: 'Kab. Majene', provinsi: 'Prov. Sulawesi Barat', website: 'http://sdn1contoh.sch.id', email: 'sdn1contoh@gmail.com', kota: 'Majene', kepala_sekolah: 'Drs. Ahmad Fauzi, M.Pd.', nip_kepsek: '19700101 199512 1 001', bobot_tugas: 20, bobot_uh: 25, bobot_uts: 20, bobot_uas: 25, bobot_praktik: 10 }]);
   sid1 = MEM.sekolah[0].id;
   const [sk2, sk3] = mka('sekolah', [{ nama_sekolah: 'SD Negeri 2 Contoh', npsn: '10000002', status_sekolah: 'NEGERI', gugus_id: gg[0].id, alamat: 'Jl. Poros Majene', kelurahan: 'Totoli', kecamatan: 'Kec. Banggae', kabupaten: 'Kab. Majene', provinsi: 'Prov. Sulawesi Barat', kota: 'Majene' },
     { nama_sekolah: 'SD Negeri 3 Contoh', npsn: '10000003', status_sekolah: 'NEGERI', gugus_id: gg[1].id, alamat: 'Jl. Jend. Sudirman', kelurahan: 'Lembang', kecamatan: 'Kec. Banggae Timur', kabupaten: 'Kab. Majene', provinsi: 'Prov. Sulawesi Barat', kota: 'Majene' }]);
@@ -1703,6 +1736,9 @@ function seedPreview() {
   const pgs = [];
   kl.forEach(k => { if (k.guru_kelas_id) mp.filter(m => m.pengampu === 'kelas').forEach(m => pgs.push({ mapel_id: m.id, kelas_id: k.id, guru_id: k.guru_kelas_id })); pgs.push({ mapel_id: pjk, kelas_id: k.id, guru_id: g2.id }); });
   mk('penugasan', pgs);
+  { let hk = addDays(t, -1); while (pd(hk).getDay() === 0) hk = addDays(hk, -1);   // 1 contoh absen digital: hari kerja terakhir
+    const iso = j => new Date(`${hk}T${j}:00+08:00`).toISOString();
+    mk('absen_pegawai', [{ pengguna_id: g1.id, tanggal: hk, status: 'H', jam_datang: iso('07:05'), jam_pulang: iso('14:10'), jarak_datang: 18, jarak_pulang: 25, akurasi_datang: 10, akurasi_pulang: 12, keterangan: null, sumber: 'gps', diubah_oleh: g1.id }]); }
   const F = ['Ahmad', 'Budi', 'Citra', 'Dewi', 'Eka', 'Fajar', 'Gita', 'Hadi', 'Intan', 'Joko', 'Kiki', 'Lestari', 'Maya', 'Nanda', 'Oka', 'Putri', 'Rizky', 'Sari', 'Tegar', 'Utami', 'Vina', 'Wahyu', 'Yusuf', 'Zahra'];
   const L = ['Pratama', 'Saputra', 'Wulandari', 'Nugroho', 'Hidayat', 'Ramadhan', 'Kusuma', 'Lestari', 'Maharani', 'Setiawan'];
   const sis = [];
@@ -2277,8 +2313,8 @@ async function snapSegarkan() {
    halaman itu dibuka. Saat diam: beberapa menu utama per peran, satu per satu; saat kursor / jari / fokus keyboard mendekati
    sebuah menu: menu itu segera. Render hanya membaca data; halaman yang sedang terbuka tidak pernah dirender kering. */
 const PF = { t: new Map(), jalan: new Map(), idle: false };
-const PF_PERAN = { guru: ['jurnal', 'absensi', 'nilai', 'kaldik', 'bimbingan', 'supervisi'], operator: ['siswa', 'jurnal', 'absensi', 'kaldik', 'transkrip', 'supervisi'],
-  kepsek: ['supervisi', 'lapbulan', 'jurnal', 'absensi', 'kaldik', 'nilai', 'transkrip'], pengawas: ['supervisi', 'dataguru', 'jurnal', 'absensi', 'kaldik', 'wilayah'], admin: ['wilayah', 'jurnal', 'absensi', 'kaldik', 'supervisi'] };
+const PF_PERAN = { guru: ['absenku', 'jurnal', 'absensi', 'nilai', 'kaldik', 'bimbingan', 'supervisi'], operator: ['siswa', 'jurnal', 'absensi', 'kaldik', 'transkrip', 'supervisi'],
+  kepsek: ['absenku', 'supervisi', 'lapbulan', 'jurnal', 'absensi', 'kaldik', 'nilai', 'transkrip'], pengawas: ['supervisi', 'dataguru', 'jurnal', 'absensi', 'kaldik', 'wilayah'], admin: ['wilayah', 'jurnal', 'absensi', 'kaldik', 'supervisi'] };
 function pfHalaman(id) {
   if (!S.user || !PAGES[id] || id === S.route || PF.jalan.has(id) || !navFor().some(n => n.id === id)) return null;
   const t = PF.t.get(id + '|' + S.sid); if (t && Date.now() - t < QC_SEGAR) return null;
@@ -2402,6 +2438,7 @@ PAGES.dashboard = {
       dbCount('jurnal', [['tanggal', 'gte', mStart], ['tanggal', 'lte', t]]), dbCount('jurnal', [['tanggal', 'gte', dstr(lm)], ['tanggal', 'lte', lmEnd]]),
       dbList('absensi_harian', { f: [['tanggal', 'eq', sel]] }), dbList('jurnal', { f: [['tanggal', 'gte', w0], ['tanggal', 'lte', w1]] }), fotoMuat()
     ]);
+    const abB = await abBanner();
     const ses = sessionsOf(hi, jur, abs, har); S._ses = ses;
     const aktif = D.siswa.filter(s => s.aktif !== false), hx = har.length ? har : abs, hN = hx.filter(a => a.status === 'H' || a.status === 'D').length;
     const dd = pd(sel), jam = now.getHours(), salam = jam < 11 ? ['Pagi', '☀️'] : jam < 15 ? ['Siang', '🌤️'] : jam < 18 ? ['Sore', '🌇'] : ['Malam', '🌙'];
@@ -2425,7 +2462,7 @@ PAGES.dashboard = {
     const belum = ses.filter(s => (!s.absen || !s.jurnal) && st(s) !== 'up');
     const tgl = `${HARI[hi]}, ${dd.getDate()} ${BLN[dd.getMonth()].slice(0, 3)}`;
     const emptyTl = hi === 7 ? empty('cal', 'Hari Minggu', 'Libur — tidak ada jadwal mengajar.') : empty('cal', 'Tidak ada jadwal', adm ? 'Belum ada jadwal mengajar pada hari ini.' : 'Belum ada jadwal mengajar Anda pada hari ini. Jadwal diatur oleh Admin.');
-    return `<div class="db-head"><h1>Dashboard 👋</h1><p>Selamat datang kembali, ${esc(nama)}! 💙</p></div>
+    return `<div class="db-head"><h1>Dashboard 👋</h1><p>Selamat datang kembali, ${esc(nama)}! 💙</p></div>${abB}
     <div class="db-top">
       <div class="db-hero"><div class="art${foto ? ' foto' : ''}">${foto ? fotoFrame(foto, 'Foto ' + esc(nama)) : ART.sun}</div><h2>Selamat ${salam[0]}! ${salam[1]}</h2><p>Mari jadikan hari ini luar biasa! 💙</p><span class="chip">${esc(HARI[hariIdx(t)])}, ${d0.getDate()} ${BLN[d0.getMonth()]} ${d0.getFullYear()}</span></div>
       <div class="db-stat t-lav"><span class="lbl">${adm ? 'Total Kelas' : 'Kelas Diampu'}</span><span class="clay g-vio">${ic('school', 26)}</span><span class="num">${kelasScope().length}</span><div class="db-tr db-nt" style="color:#2563B8">${aktif.length} siswa aktif</div><div class="sub">${adm ? 'di semua kelas' : 'di kelas yang Anda ampu'}</div></div>
@@ -5907,7 +5944,7 @@ PAGES.pengaturan = {
     if (S.pg.tab === 'mapel' || S.pg.tab === 'penilaian' || !tabs.some(([v]) => v === S.pg.tab)) S.pg.tab = tabs[0][0];
     const t = S.pg.tab;
     let body = '';
-    if (t === 'profil') body = `<div class="card">${isOp() ? `<div class="note" style="margin:0 0 14px">${ic('lock', 14)} <b>Nama sekolah</b> dan <b>NPSN</b> mengikuti data resmi Dinas dan hanya dapat diubah oleh Admin Dinas.</div>` : ''}${roForm('profil', profilFields(), D.sekolah, 'Simpan Profil')}</div>${await profilLogoHTML()}`;
+    if (t === 'profil') body = `<div class="card">${isOp() ? `<div class="note" style="margin:0 0 14px">${ic('lock', 14)} <b>Nama sekolah</b> dan <b>NPSN</b> mengikuti data resmi Dinas dan hanya dapat diubah oleh Admin Dinas.</div>` : ''}${roForm('profil', profilFields(), D.sekolah, 'Simpan Profil')}</div>${absenLokHTML()}${await profilLogoHTML()}`;
     else if (t === 'ta') body = `<div class="card">${dn ? `<div class="toolbar"><button class="btn pri" data-act="edit" data-t="ta">${ic('plus', 16)} Tambah Tahun Ajaran</button><span class="muted" style="font-size:12.5px">Berlaku untuk semua sekolah di Kab. Majene.</span></div>` : '<div class="note" style="margin:0 0 12px">Tahun ajaran berlaku se-kabupaten dan diatur oleh Admin Dinas.</div>'}
       ${D.tahun_ajaran.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tahun Ajaran</th><th>Semester</th><th>Status</th><th></th></tr></thead><tbody>${D.tahun_ajaran.map(x => `<tr><td><b>${esc(x.tahun)}</b></td><td>${esc(x.semester)}</td><td>${x.aktif ? '<span class="badge b-ok">\u2713 Aktif</span>' : '<span class="badge">Tidak aktif</span>'}</td><td class="r">${dn ? `${x.aktif ? '' : `<button class="btn sm" data-act="taAktif" data-id="${x.id}">Jadikan aktif</button>`}<button class="ib" data-act="edit" data-t="ta" data-id="${x.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="del" data-t="tahun_ajaran" data-id="${x.id}" data-msg="Hapus tahun ajaran ini?">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('cal', 'Belum ada tahun ajaran', '')}</div>`;
     else if (t === 'jam') body = `<div class="card">${adm ? `<div class="toolbar"><button class="btn" data-act="edit" data-t="jam" data-jenis="istirahat">${ic('coffee', 16)} Tambah Istirahat</button><button class="btn pri" data-act="edit" data-t="jam">${ic('plus', 16)} Tambah Jam</button><span class="muted" style="font-size:12px">Istirahat tampil di Jadwal Pelajaran semua hari. Upacara & Kokurikuler diatur di menu Jadwal Pelajaran.</span></div>` : '<div class="note" style="margin:0 0 12px">Jam pelajaran diatur oleh Operator Sekolah.</div>'}${D.jam_pelajaran.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th class="c">Jam ke-</th><th>Mulai</th><th>Selesai</th><th>Keterangan</th><th></th></tr></thead><tbody>${jamUrut().map(j => `<tr class="${j.jam_ke == null ? 'jt-ist' : ''}"><td class="c">${j.jam_ke == null ? `<span class="badge b-ora">${ic('coffee', 12)} Istirahat</span>` : `<b>${j.jam_ke}</b>`}</td><td>${hm(j.mulai)}</td><td>${hm(j.selesai)}</td><td class="muted">${esc(j.keterangan || '')}</td><td class="r">${adm ? `<button class="ib" data-act="edit" data-t="jam" data-id="${j.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="del" data-t="jam_pelajaran" data-id="${j.id}" data-rl="jam_pelajaran" data-msg="Hapus jam ke-${j.jam_ke}?">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('clock', 'Belum ada jam pelajaran', '')}</div>`;
@@ -5926,8 +5963,8 @@ PAGES.pengaturan = {
         ${S._peng.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>NIP</th><th class="c">Tugas</th><th>Status</th><th></th></tr></thead><tbody>${S._peng.map(p => `<tr><td><b>${esc(p.username)}</b></td><td><button class="foto-pick" data-act="fotoGuru" data-id="${p.id}" title="Atur foto profil ${esc(p.nama || p.username)}">${fotoAv(p.nama || p.username, fg['foto_guru_' + p.id], 34)}<span>${esc(p.nama || '-')}</span></button></td><td>${peranBadge(p.peran)}</td><td class="muted">${esc(p.nip || '-')}</td><td class="c">${tugas(p)}</td><td>${bisa(p) ? `<button class="badge ${p.aktif === false ? 'b-bad' : 'b-ok'}" data-act="pengAktif" data-id="${p.id}">${p.aktif === false ? 'Nonaktif' : 'Aktif'}</button>` : `<span class="badge ${p.aktif === false ? 'b-bad' : 'b-ok'}">${p.aktif === false ? 'Nonaktif' : 'Aktif'}</span>`}</td><td class="r">${bisa(p) ? `<button class="ib" data-act="edit" data-t="pengguna" data-id="${p.id}">${ic('edit', 16)}</button><button class="ib bad" data-act="akunDel" data-id="${p.id}" data-msg="Hapus akun ${esc(p.username)}? ${(p.peran || 'guru') === 'guru' ? 'Penugasan mapel guru ini dan hasil supervisinya ikut dihapus (jurnal, absensi, nilai tetap tersimpan).' : 'Catatan supervisi / pembinaan yang ditulisnya tetap tersimpan.'}">${ic('trash', 16)}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('user', fp ? `Belum ada akun ${PERAN_L[fp]}` : 'Belum ada akun', 'Tambahkan akun guru, Kepala Sekolah, dan Pengawas. Mapel & kelas guru ditetapkan di menu Mapel & TP.')}
         <div class="note">${dn ? `Anda masuk sebagai <b>Admin Dinas</b> (${esc(S.user.email || '')}). Password Admin Dinas dikelola di Supabase \u2192 Authentication \u2192 Users. Akun Pengawas dikelola di menu <b>Wilayah \u2192 Pengawas</b>.` : `Anda masuk sebagai <b>Operator Sekolah</b>. Anda dapat menambah dan mengubah akun guru serta kepala sekolah di sekolah ini.`} Semua akun selain Admin Dinas masuk memakai <b>username</b> &amp; password; username berlaku se-kabupaten (tidak boleh sama dengan sekolah lain).</div></div>`;
       } else body = `<div class="card" style="max-width:520px;margin-bottom:14px"><h3 style="color:var(--ink);margin-bottom:12px">Profil Saya</h3><div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)">${fotoCardHTML(fotoKey(), S.user.nama || S.user.username, await fotoMuat(), 'Tampil di kartu sapaan Dashboard dan tombol akun (pojok kanan atas). Foto otomatis dipotong persegi dan diperkecil.')}</div><div class="irow" style="margin-bottom:8px">${bub('user', 'g-vio')}<div><small>Nama</small><b>${esc(S.user.nama || '-')}</b></div></div><div class="irow" style="margin-bottom:8px">${bub('file', 'g-blue')}<div><small>Username \u2022 NIP</small><b>${esc(S.user.username || '-')} \u2022 ${esc(S.user.nip || '-')}</b></div></div><div class="irow" style="margin-bottom:8px">${bub('shield', 'g-ora')}<div><small>Peran</small><b>${esc(PERAN_L[S.role] || 'Guru')}</b></div></div><p class="muted">Nama dan NIP ini tampil pada tanda tangan laporan cetak. Perubahan data diminta ke Admin.</p></div>
-      ${isKS() ? `<div style="max-width:620px;margin-bottom:14px">${await profilLogoHTML([['ttd_kepsek', 'Tanda tangan Kepala Sekolah', 'Scan tanda tangan (tinta gelap di kertas putih / PNG transparan). Dicetak di rapor, lembar supervisi, dan laporan bila dipilih di Pengaturan Hasil Cetak.']], 'Tanda Tangan Kepala Sekolah', 'Tanda tangan ini sama dengan yang diatur Admin di Pengaturan \u2192 Profil Sekolah.')}</div>` : ''}
-      ${isWali() ? `<div style="max-width:620px;margin-bottom:14px">${await profilLogoHTML([['ttd_guru_' + ME(), 'Tanda tangan saya', 'Scan tanda tangan (tinta gelap di kertas putih / PNG transparan).']], 'Tanda Tangan Wali Kelas', 'Dicetak di rapor bila <b>Isi Tanda Tangan</b> di Pengaturan Hasil Cetak memuat Wali Kelas. Hanya Anda dan Admin yang dapat melihatnya.')}</div>` : ''}
+      ${isKS() ? `<div style="max-width:620px;margin-bottom:14px">${await profilLogoHTML([['ttd_kepsek', 'Tanda tangan Kepala Sekolah', 'Scan tanda tangan (tinta gelap di kertas putih / PNG transparan). Dicetak di rapor, lembar supervisi, dan laporan bila dipilih di Pengaturan Hasil Cetak, serta sebagai paraf Kepala Sekolah di Daftar Hadir Laporan Bulanan.']], 'Tanda Tangan Kepala Sekolah', 'Tanda tangan ini sama dengan yang diatur Admin di Pengaturan \u2192 Profil Sekolah.')}</div>` : ''}
+      ${ME() ? `<div style="max-width:620px;margin-bottom:14px">${await profilLogoHTML([['ttd_guru_' + ME(), 'Tanda tangan saya', 'Scan tanda tangan (tinta gelap di kertas putih / PNG transparan).']], isWali() ? 'Tanda Tangan (Rapor & Paraf Daftar Hadir)' : 'Tanda Tangan (Paraf Daftar Hadir)', `${isWali() ? 'Dicetak di rapor bila <b>Isi Tanda Tangan</b> di Pengaturan Hasil Cetak memuat Wali Kelas, dan ' : 'Dicetak '}sebagai paraf di Daftar Hadir Laporan Bulanan untuk hari Anda absen digital (tanpa tanda tangan: inisial nama). Dapat dilihat Anda, Kepala Sekolah, Operator Sekolah, dan Admin.`)}</div>` : ''}
       <div class="card" style="max-width:460px"><h3 style="color:var(--ink);margin-bottom:12px">Ganti Password</h3><form data-form="gantiPw" style="display:flex;flex-direction:column;gap:12px"><div class="fld"><label>Password lama</label><input name="lama" type="password" required autocomplete="current-password"></div><div class="fld"><label>Password baru</label><input name="baru" type="password" required minlength="6" autocomplete="new-password"></div><div class="fld"><label>Ulangi password baru</label><input name="ulang" type="password" required autocomplete="new-password"></div><button class="btn pri" type="submit">Simpan Password</button></form></div>`;
     } else body = `<div class="card" style="max-width:560px"><h3 style="color:var(--ink);margin-bottom:6px">Cadangan Data</h3><p style="margin-bottom:14px">Unduh seluruh data sekolah yang sedang dibuka (kelas, siswa, jadwal, jurnal, absensi, nilai, rapor, analisis soal, bimbingan, supervisi) sebagai file JSON.</p><button class="btn pri" data-act="backup">${ic('dl', 16)} Unduh Cadangan</button>
       <div class="note"><b>Mode:</b> ${IS_PREVIEW ? 'Preview (data uji di memori browser \u2014 tidak tersimpan)' : 'Terhubung ke Supabase'}<br><b>Peran:</b> ${esc(PERAN_L[S.role] || 'Guru')}</div></div>`;
@@ -6635,6 +6672,251 @@ ACT.dgXlsx = async el => {
   el.disabled = false;
 };
 
+/* ===================== ABSEN DIGITAL (guru & Kepala Sekolah) =====================
+   Datang / pulang dari akun masing-masing: lokasi HP (GPS) harus dalam radius titik sekolah (Profil Sekolah, diatur Operator /
+   Admin Dinas), jam dicatat server dalam WITA. Guru mengajukan Sakit / Izin; Kepala Sekolah mengoreksi kehadiran akun di sekolahnya
+   dan menandai Alpa. Semua penulisan lewat fungsi SQL absen_digital / ajukan_izin / batal_izin / kepsek_set_absen (tabel
+   absen_pegawai tidak bisa ditulis langsung). Dipakai Daftar Hadir di Laporan Bulanan. Koordinat HP tidak disimpan, hanya jaraknya. */
+const AB_TZ = 'Asia/Makassar';
+const AB_ST = { H: 'Hadir', S: 'Sakit', I: 'Izin', A: 'Alpa' }, AB_B = { H: 'b-ok', S: 'b-warn', I: 'b-vio', A: 'b-bad' };
+const abHari = () => new Intl.DateTimeFormat('en-CA', { timeZone: AB_TZ }).format(new Date());
+const abJam = ts => ts ? new Intl.DateTimeFormat('en-GB', { timeZone: AB_TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ts)).replace(':', '.') : '';
+const abBisa = () => (S.role === 'guru' || isKS()) && !!myId() && !!S.sid;
+const abLokSekolah = () => { const s = D.sekolah || {}; return s.absen_lat != null && s.absen_lng != null ? { lat: Number(s.absen_lat), lng: Number(s.absen_lng), r: Number(s.absen_radius) || 100 } : null; };
+const abJarak = (a, b, c, d) => { const R = 6371000, r = x => x * Math.PI / 180, h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(h))); };
+const abBulanRentang = key => { const [y, m] = key.split('-').map(Number); return [`${key}-01`, `${key}-${pad(new Date(y, m, 0).getDate())}`]; };
+const abAkunSekolah = () => (D.akun || []).filter(a => a.aktif !== false && ['guru', 'kepsek'].includes(a.peran || 'guru'))
+  .sort((p, q) => (p.peran === 'kepsek' ? -1 : q.peran === 'kepsek' ? 1 : 0) || String(p.nama || '').localeCompare(String(q.nama || ''), 'id'));
+function abLokasi() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) { rej(new Error('Perangkat / peramban ini tidak mendukung lokasi GPS')); return; }
+    navigator.geolocation.getCurrentPosition(p => res(p.coords), e => rej(new Error(e && e.code === 1 ? 'Izin lokasi ditolak. Izinkan akses lokasi untuk situs ini di pengaturan peramban, lalu coba lagi.'
+      : e && e.code === 3 ? 'Lokasi belum didapat (waktu habis). Pastikan GPS aktif dan sinyal baik, lalu coba lagi.' : 'Lokasi tidak dapat dibaca. Pastikan GPS / layanan lokasi HP aktif.')), { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+}
+/* ---- Emulasi fungsi SQL (mode preview) ---- */
+function pvAbAkun() { const u = (MEM.pengguna || []).find(x => x.id === (S.user && S.user.id)); if (!u || !['guru', 'kepsek'].includes(u.peran || 'guru') || !u.sekolah_id) return null; return u; }
+const pvAbRow = (uid, tgl) => (MEM.absen_pegawai = MEM.absen_pegawai || []).find(r => r.pengguna_id === uid && r.tanggal === tgl);
+const abMinggu = tgl => pd(tgl).getDay() === 0;
+function pvAbsen(a) {
+  const u = pvAbAkun(); if (!u) throw new Error('Absen digital hanya untuk akun guru dan kepala sekolah yang sedang masuk');
+  if (!['datang', 'pulang'].includes(a.p_jenis)) throw new Error('Jenis absen tidak dikenal');
+  const tgl = abHari(); if (abMinggu(tgl)) throw new Error('Hari Minggu tidak ada absen');
+  const s = (MEM.sekolah || []).find(x => x.id === u.sekolah_id) || {};
+  if (s.absen_lat == null || s.absen_lng == null) throw new Error('Titik lokasi absen sekolah belum diatur. Minta Operator Sekolah mengisinya di Pengaturan > Profil Sekolah.');
+  if (a.p_lat == null || a.p_lng == null) throw new Error('Lokasi perangkat tidak terbaca');
+  const d = abJarak(Number(s.absen_lat), Number(s.absen_lng), a.p_lat, a.p_lng), rad = Number(s.absen_radius) || 100;
+  if (d > rad) throw new Error(`Lokasi Anda ${Math.round(d)} m dari titik sekolah (batas ${rad} m). Absen hanya bisa di lingkungan sekolah.`);
+  const ak = a.p_akurasi == null ? null : Math.round(a.p_akurasi), now = new Date().toISOString(); let r = pvAbRow(u.id, tgl);
+  if (a.p_jenis === 'datang') {
+    if (r && r.jam_datang) throw new Error(`Anda sudah absen datang hari ini pukul ${abJam(r.jam_datang)}`);
+    if (r && r.status !== 'H') throw new Error(`Hari ini tercatat ${AB_ST[r.status]}. Minta Kepala Sekolah mengubahnya bila Anda hadir.`);
+    if (r) Object.assign(r, { status: 'H', jam_datang: now, jarak_datang: Math.round(d), akurasi_datang: ak, sumber: 'gps', diubah_oleh: u.id, updated_at: now });
+    else { r = { id: uid(), created_at: now, updated_at: now, sekolah_id: u.sekolah_id, pengguna_id: u.id, tanggal: tgl, status: 'H', jam_datang: now, jam_pulang: null, jarak_datang: Math.round(d), jarak_pulang: null, akurasi_datang: ak, akurasi_pulang: null, keterangan: null, sumber: 'gps', diubah_oleh: u.id }; MEM.absen_pegawai.push(r); }
+  } else {
+    if (!r || !r.jam_datang) throw new Error('Absen datang dulu sebelum absen pulang');
+    if (r.jam_pulang) throw new Error(`Anda sudah absen pulang hari ini pukul ${abJam(r.jam_pulang)}`);
+    Object.assign(r, { jam_pulang: now, jarak_pulang: Math.round(d), akurasi_pulang: ak, diubah_oleh: u.id, updated_at: now });
+  }
+  return { ...r };
+}
+function pvIzin(a) {
+  const u = pvAbAkun(); if (!u) throw new Error('Pengajuan hanya untuk akun guru dan kepala sekolah yang sedang masuk');
+  if (!['S', 'I'].includes(a.p_status)) throw new Error('Pilih Sakit atau Izin');
+  if (!String(a.p_keterangan || '').trim()) throw new Error('Keterangan wajib diisi');
+  const t = abHari(), tg = a.p_tanggal; if (!tg || tg < addDays(t, -7) || tg > addDays(t, 31)) throw new Error('Tanggal pengajuan hanya 7 hari lalu s.d. 31 hari ke depan');
+  if (abMinggu(tg)) throw new Error('Hari Minggu tidak perlu pengajuan');
+  let r = pvAbRow(u.id, tg); const now = new Date().toISOString();
+  if (r && r.jam_datang) throw new Error('Anda sudah absen datang pada tanggal itu');
+  if (r && r.sumber === 'kepsek' && r.diubah_oleh !== u.id) throw new Error('Kehadiran tanggal itu sudah diisi Kepala Sekolah');
+  const v = { status: a.p_status, keterangan: String(a.p_keterangan).trim().slice(0, 300), sumber: 'pengajuan', diubah_oleh: u.id, updated_at: now };
+  if (r) Object.assign(r, v); else { r = { id: uid(), created_at: now, sekolah_id: u.sekolah_id, pengguna_id: u.id, tanggal: tg, jam_datang: null, jam_pulang: null, jarak_datang: null, jarak_pulang: null, akurasi_datang: null, akurasi_pulang: null, ...v }; MEM.absen_pegawai.push(r); }
+  return { ...r };
+}
+function pvBatalIzin(a) {
+  const u = pvAbAkun(); if (!u) throw new Error('Hanya untuk akun guru dan kepala sekolah yang sedang masuk');
+  const r = pvAbRow(u.id, a.p_tanggal); if (!r || r.sumber !== 'pengajuan' || r.jam_datang) throw new Error('Tidak ada pengajuan yang dapat dibatalkan pada tanggal itu');
+  MEM.absen_pegawai = MEM.absen_pegawai.filter(x => x !== r); return true;
+}
+function pvKsAbsen(a) {
+  const u = pvAbAkun(); if (!u || u.peran !== 'kepsek') throw new Error('Koreksi kehadiran hanya untuk Kepala Sekolah');
+  const t = (MEM.pengguna || []).find(x => x.id === a.p_pengguna);
+  if (!t || t.sekolah_id !== u.sekolah_id || !['guru', 'kepsek'].includes(t.peran || 'guru')) throw new Error('Akun tersebut bukan guru / kepala sekolah di sekolah Anda');
+  const tg = a.p_tanggal, hr = abHari(); if (!tg || tg > addDays(hr, 31)) throw new Error('Tanggal tidak valid');
+  const st = String(a.p_status || '').trim(); let r = pvAbRow(t.id, tg);
+  if (!st) { if (r) MEM.absen_pegawai = MEM.absen_pegawai.filter(x => x !== r); return r ? { ...r } : null; }
+  if (!AB_ST[st]) throw new Error('Status harus Hadir, Sakit, Izin, atau Alpa');
+  if (abMinggu(tg)) throw new Error('Hari Minggu bukan hari kerja');
+  if ((st === 'H' || st === 'A') && tg > hr) throw new Error('Hadir / Alpa tidak bisa diisi untuk tanggal yang akan datang');
+  let jd = null, jp = null;
+  if (st === 'H') {
+    const ok = x => /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(x || '').trim()) && Number(String(x).split(':')[0]) < 24 && Number(String(x).split(':')[1]) < 60;
+    if (!String(a.p_jam_datang || '').trim()) throw new Error('Isi jam datang');
+    if (!ok(a.p_jam_datang) || (String(a.p_jam_pulang || '').trim() && !ok(a.p_jam_pulang))) throw new Error('Format jam harus JJ:MM, mis. 07:15');
+    const iso = j => new Date(`${tg}T${String(j).trim().slice(0, 5).padStart(5, '0')}:00+08:00`).toISOString();
+    jd = iso(a.p_jam_datang); jp = String(a.p_jam_pulang || '').trim() ? iso(a.p_jam_pulang) : null;
+    if (jp && jp < jd) throw new Error('Jam pulang harus setelah jam datang');
+  }
+  const now = new Date().toISOString(), ket = String(a.p_keterangan || '').trim().slice(0, 300) || null;
+  if (r) {
+    const sama = st === 'H' && jd === r.jam_datang && jp === r.jam_pulang;
+    Object.assign(r, { status: st, jam_datang: jd, jam_pulang: jp, jarak_datang: jd === r.jam_datang ? r.jarak_datang : null, akurasi_datang: jd === r.jam_datang ? r.akurasi_datang : null,
+      jarak_pulang: jp === r.jam_pulang ? r.jarak_pulang : null, akurasi_pulang: jp === r.jam_pulang ? r.akurasi_pulang : null, keterangan: ket, sumber: sama ? r.sumber : 'kepsek', diubah_oleh: u.id, updated_at: now });
+  } else { r = { id: uid(), created_at: now, updated_at: now, sekolah_id: u.sekolah_id, pengguna_id: t.id, tanggal: tg, status: st, jam_datang: jd, jam_pulang: jp, jarak_datang: null, jarak_pulang: null, akurasi_datang: null, akurasi_pulang: null, keterangan: ket, sumber: 'kepsek', diubah_oleh: u.id }; MEM.absen_pegawai.push(r); }
+  return { ...r };
+}
+/* ---- Halaman Absen Digital ---- */
+const abSet = () => { if (!S.abd) S.abd = { tab: 'saya', bln: abHari().slice(0, 7), tgl: abHari() }; return S.abd; };
+async function abHariLibur(key) {   // { tanggal: keterangan } hari libur Kalender Pendidikan (selain Minggu)
+  const [y, m] = key.split('-').map(Number), kd = await lbKaldik(y, m), o = {};
+  (kd ? kd.libur : []).forEach(d => { o[`${key}-${pad(d)}`] = kd.ket[d] || 'Libur'; }); return o;
+}
+PAGES.absenku = {
+  async render() {
+    if (!abBisa()) return empty('clock', 'Khusus guru & Kepala Sekolah', 'Absen digital dilakukan dari akun guru atau Kepala Sekolah.');
+    const f = abSet(), me = myId(), hr = abHari(), [a0, a1] = abBulanRentang(f.bln), ks = isKS();
+    if (!ks) f.tab = 'saya';
+    const [mine, lib] = await Promise.all([dbList('absen_pegawai', { f: [['pengguna_id', 'eq', me], ['tanggal', 'gte', a0 < hr.slice(0, 8) + '01' ? a0 : hr.slice(0, 8) + '01'], ['tanggal', 'lte', a1 > addDays(hr, 31) ? a1 : addDays(hr, 31)]] }), abHariLibur(f.bln)]);
+    const by = new Map(mine.map(r => [r.tanggal, r])), now = by.get(hr), lok = abLokSekolah(), mg = abMinggu(hr);
+    const tabs = ks ? `<div class="tabs sv-tabs ab-tabs">${[['saya', 'Absen Saya'], ['guru', 'Kehadiran Guru']].map(([v, l]) => `<button class="tab ${f.tab === v ? 'on' : ''}" data-act="tab" data-p="abd.tab" data-v="${v}">${l}</button>`).join('')}</div>` : '';
+    const head = phead('Absen Digital', `${esc(fmtLong(hr))} \u2022 waktu WITA`, `<button class="btn" data-act="abIzin">${ic('msg', 16)} Ajukan Sakit / Izin</button>`);
+    if (f.tab === 'guru' && ks) return head + tabs + await abTabGuru(f, lib);
+    const jrk = (j, a) => j == null ? '' : `<small>${j} m dari sekolah${a != null ? ` \u2022 akurasi \u00b1${a} m` : ''}</small>`;
+    let aksi = '';
+    if (mg) aksi = `<p class="ab-note">${ic('cal', 15)} Hari Minggu \u2014 tidak ada absen.</p>`;
+    else if (lib[hr]) aksi = `<p class="ab-note">${ic('cal', 15)} Hari libur: ${esc(lib[hr])}. Absen tetap dapat dilakukan bila ada kegiatan.</p>`;
+    if (!mg) {
+      if (!lok) aksi += `<p class="ab-note bad">${ic('alert', 15)} Titik lokasi absen sekolah belum diatur. Minta Operator Sekolah mengisinya di Pengaturan \u2192 Profil Sekolah.</p>`;
+      else if (now && now.status !== 'H') aksi += `<p class="ab-note">${ic('alert', 15)} Hari ini tercatat <b>${AB_ST[now.status]}</b>${now.keterangan ? ` (${esc(now.keterangan)})` : ''}. ${now.sumber === 'pengajuan' ? `<button class="lb-lnk" data-act="abBatal" data-t="${hr}">Batalkan pengajuan</button> bila Anda hadir.` : 'Hubungi Kepala Sekolah bila Anda hadir.'}</p>`;
+      else aksi += `<div class="ab-btns">${!now || !now.jam_datang ? `<button class="btn pri ab-big" data-act="abAbsen" data-j="datang">${ic('pin', 20)} Absen Datang</button>` : ''}${now && now.jam_datang && !now.jam_pulang ? `<button class="btn pri ab-big ab-pl" data-act="abAbsen" data-j="pulang">${ic('out', 20)} Absen Pulang</button>` : ''}${now && now.jam_pulang ? `<span class="badge b-ok ab-done">${ic('ok', 14)} Absen hari ini lengkap</span>` : ''}</div>
+        <p class="muted ab-p">Tombol membaca lokasi GPS HP; absen diterima bila Anda berada dalam ${lok.r} m dari titik sekolah. Jam dicatat server, bukan jam HP.</p>`;
+    }
+    const kartu = `<div class="card ab-today"><div class="ab-jam"><div><span>Datang</span><b>${now && now.jam_datang ? abJam(now.jam_datang) : '--.--'}</b>${now ? jrk(now.jarak_datang, now.akurasi_datang) : ''}</div>
+      <div><span>Pulang</span><b>${now && now.jam_pulang ? abJam(now.jam_pulang) : '--.--'}</b>${now ? jrk(now.jarak_pulang, now.akurasi_pulang) : ''}</div></div>${aksi}</div>`;
+    const bl = [], [y, m] = f.bln.split('-').map(Number), nh = new Date(y, m, 0).getDate();
+    for (let d = 1; d <= nh; d++) bl.push(`${f.bln}-${pad(d)}`);
+    const hit = { H: 0, S: 0, I: 0, A: 0, B: 0 };
+    const rows = bl.map(t => {
+      const r = by.get(t), mgu = abMinggu(t), li = lib[t], lalu = t <= hr;
+      if (r) hit[r.status]++; else if (lalu && !mgu && !li) hit.B++;
+      if (!r && !lalu) return '';
+      if (!r && (mgu || li)) return `<tr class="ab-off"><td>${esc(fmtLong(t))}</td><td colspan="4" class="muted">${mgu ? 'Minggu' : esc(li)}</td><td></td></tr>`;
+      const st = r ? `<span class="badge ${AB_B[r.status]}">${AB_ST[r.status]}</span>${r.sumber === 'kepsek' ? ' <small class="muted">oleh Kepala Sekolah</small>' : r.sumber === 'pengajuan' ? ' <small class="muted">pengajuan</small>' : ''}` : '<span class="badge b-bad">Belum absen</span>';
+      return `<tr><td>${esc(fmtLong(t))}</td><td class="c">${r && r.jam_datang ? abJam(r.jam_datang) : '-'}</td><td class="c">${r && r.jam_pulang ? abJam(r.jam_pulang) : '-'}</td><td>${st}</td><td style="font-size:12.5px">${esc((r && r.keterangan) || '')}</td>
+        <td class="r">${r && r.sumber === 'pengajuan' && !r.jam_datang && t >= addDays(hr, -7) ? `<button class="btn sm" data-act="abBatal" data-t="${t}">Batalkan</button>` : ''}</td></tr>`;
+    }).join('');
+    const ops = Array.from({ length: 13 }, (_, i) => { const d = new Date(Number(hr.slice(0, 4)), Number(hr.slice(5, 7)) - 1 - i + 1, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; });
+    const nanti = mine.filter(r => r.tanggal > hr).sort((p, q) => p.tanggal.localeCompare(q.tanggal));
+    return `${head}${tabs}${kartu}
+      ${nanti.length ? `<div class="card"><h3 class="ab-h">Pengajuan yang akan datang</h3>${nanti.map(r => `<div class="ab-fut"><span class="badge ${AB_B[r.status]}">${AB_ST[r.status]}</span><b>${esc(fmtLong(r.tanggal))}</b><span class="muted">${esc(r.keterangan || '')}</span>${r.sumber === 'pengajuan' ? `<button class="btn sm" data-act="abBatal" data-t="${r.tanggal}">Batalkan</button>` : '<small class="muted">diisi Kepala Sekolah</small>'}</div>`).join('')}</div>` : ''}
+      <div class="card"><div class="toolbar"><h3 class="ab-h" style="margin:0">Riwayat</h3><select class="inp" data-ch="set" data-p="abd.bln" aria-label="Bulan">${ops.map(k => `<option value="${k}" ${k === f.bln ? 'selected' : ''}>${BLN[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}</option>`).join('')}</select><span class="sp"></span>
+        ${[['H', 'Hadir', 'b-ok'], ['S', 'Sakit', 'b-warn'], ['I', 'Izin', 'b-vio'], ['A', 'Alpa', 'b-bad'], ['B', 'Belum absen', '']].map(([k, l, c]) => `<span class="badge ${c}">${l}: ${hit[k]}</span>`).join('')}</div>
+        <div class="tbl-wrap"><table class="tbl ab-tb"><thead><tr><th>Tanggal</th><th class="c">Datang</th><th class="c">Pulang</th><th>Status</th><th>Keterangan</th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="6">${empty('clock', 'Belum ada catatan', '')}</td></tr>`}</tbody></table></div></div>`;
+  }
+};
+async function abTabGuru(f, lib) {
+  const tg = f.tgl || abHari(), A = abAkunSekolah(), rows = await dbList('absen_pegawai', { f: [['tanggal', 'eq', tg]] }), by = new Map(rows.map(r => [r.pengguna_id, r]));
+  const mg = abMinggu(tg), hit = { H: 0, S: 0, I: 0, A: 0, B: 0 };
+  A.forEach(a => { const r = by.get(a.id); if (r) hit[r.status]++; else if (!mg && !lib[tg] && tg <= abHari()) hit.B++; });
+  const tr = A.map((a, i) => { const r = by.get(a.id);
+    return `<tr><td class="c muted">${i + 1}</td><td><div class="who">${avatar(a.nama || a.username)}<div><b>${esc(a.nama || a.username)}</b><small>${a.peran === 'kepsek' ? 'Kepala Sekolah' : a.nip ? 'NIP ' + esc(a.nip) : esc(a.username)}</small></div></div></td>
+      <td>${r ? `<span class="badge ${AB_B[r.status]}">${AB_ST[r.status]}</span>` : mg || lib[tg] ? '<span class="muted">Libur</span>' : tg > abHari() ? '<span class="muted">-</span>' : '<span class="badge b-bad">Belum absen</span>'}</td>
+      <td class="c">${r && r.jam_datang ? `<b>${abJam(r.jam_datang)}</b>${r.jarak_datang != null ? `<small class="ab-sm">${r.jarak_datang} m</small>` : ''}` : '-'}</td><td class="c">${r && r.jam_pulang ? `<b>${abJam(r.jam_pulang)}</b>${r.jarak_pulang != null ? `<small class="ab-sm">${r.jarak_pulang} m</small>` : ''}` : '-'}</td>
+      <td style="font-size:12.5px">${esc((r && r.keterangan) || '')}${r && r.sumber === 'kepsek' ? '<small class="ab-sm">diisi Kepala Sekolah</small>' : r && r.sumber === 'pengajuan' ? '<small class="ab-sm">pengajuan guru</small>' : ''}</td>
+      <td class="r">${mg ? '' : `<button class="btn sm" data-act="abKor" data-u="${a.id}" data-t="${tg}">${ic('pen', 14)} Ubah</button>`}</td></tr>`; }).join('');
+  return `<div class="card"><div class="toolbar"><input class="inp" type="date" value="${esc(tg)}" data-ch="set" data-p="abd.tgl" aria-label="Tanggal" max="${addDays(abHari(), 31)}"><span class="muted">${esc(fmtLong(tg))}${mg ? ' \u2022 Minggu' : lib[tg] ? ' \u2022 ' + esc(lib[tg]) : ''}</span><span class="sp"></span>
+    ${[['H', 'Hadir', 'b-ok'], ['S', 'Sakit', 'b-warn'], ['I', 'Izin', 'b-vio'], ['A', 'Alpa', 'b-bad'], ['B', 'Belum absen', '']].map(([k, l, c]) => `<span class="badge ${c}">${l}: ${hit[k]}</span>`).join('')}</div>
+    <p class="muted ab-p">Kepala Sekolah dapat mengisi atau mengoreksi kehadiran guru (mis. lupa absen, sakit tanpa pengajuan) dan menandai Alpa. Jarak = jarak HP ke titik sekolah saat absen.</p>
+    ${A.length ? `<div class="tbl-wrap"><table class="tbl ab-tb"><thead><tr><th class="c">No</th><th>Nama</th><th>Status</th><th class="c">Datang</th><th class="c">Pulang</th><th>Keterangan</th><th></th></tr></thead><tbody>${tr}</tbody></table></div>` : empty('users', 'Belum ada akun guru', 'Akun guru dibuat Operator Sekolah.')}</div>`;
+}
+function abKoreksi(uid, tg, after) {
+  const a = (D.akun || []).find(x => x.id === uid) || {}, L = (S._abKor = { uid, tg });
+  const muat = dbList('absen_pegawai', { f: [['pengguna_id', 'eq', uid], ['tanggal', 'eq', tg]] });
+  return muat.then(([r]) => {
+    if (S._abKor !== L) return;
+    const inJ = ts => ts ? abJam(ts).replace('.', ':') : '';
+    openForm({
+      title: `Kehadiran ${esc(a.nama || a.username || '')} \u2022 ${esc(fmtLong(tg))}`, submit: 'Simpan',
+      values: { status: r ? r.status : 'H', jd: r ? inJ(r.jam_datang) : '', jp: r ? inJ(r.jam_pulang) : '', ket: r ? r.keterangan || '' : '' },
+      fields: [{ k: 'status', l: 'Status', t: 'select', ph: '\u2014 Kosongkan (hapus catatan) \u2014', o: Object.entries(AB_ST).map(([v, l]) => ({ v, l })) },
+        { k: 'jd', l: 'Jam datang (untuk Hadir)', t: 'time' }, { k: 'jp', l: 'Jam pulang', t: 'time' }, { k: 'ket', l: 'Keterangan', t: 'textarea', w: 'full', ph: 'mis. lupa absen, surat dokter, dinas luar' }],
+      note: r && r.sumber === 'gps' ? `<p class="muted" style="font-size:12px;margin-top:6px">Tercatat dari absen GPS${r.jarak_datang != null ? ` (${r.jarak_datang} m dari sekolah)` : ''}. Mengubah jam menghapus catatan jarak.</p>` : '',
+      onSubmit: async v => {
+        await dbRpc('kepsek_set_absen', { p_pengguna: uid, p_tanggal: tg, p_status: v.status || '', p_jam_datang: v.status === 'H' ? v.jd || '' : '', p_jam_pulang: v.status === 'H' ? v.jp || '' : '', p_keterangan: v.ket || '' });
+        toast(v.status ? 'Kehadiran tersimpan' : 'Catatan kehadiran dihapus'); closeModal(); after ? after() : renderView(true);
+      }
+    });
+  });
+}
+ACT.abKor = el => { if (isKS()) abKoreksi(el.dataset.u, el.dataset.t).catch(toastErr); };
+ACT.abAbsen = async el => {
+  if (!abBisa()) return; const j = el.dataset.j === 'pulang' ? 'pulang' : 'datang', old = el.innerHTML;
+  el.disabled = true; el.innerHTML = `${ic('pin', 20)} Membaca lokasi\u2026`;
+  try {
+    const c = await abLokasi(); el.innerHTML = `${ic('pin', 20)} Menyimpan\u2026`;
+    const r = await dbRpc('absen_digital', { p_jenis: j, p_lat: c.latitude, p_lng: c.longitude, p_akurasi: c.accuracy });
+    toast(`Absen ${j} tercatat pukul ${abJam(j === 'datang' ? r.jam_datang : r.jam_pulang)} (${j === 'datang' ? r.jarak_datang : r.jarak_pulang} m dari sekolah)`);
+    await renderView(true);
+  } catch (e) { toastErr(e); if (el.isConnected) { el.disabled = false; el.innerHTML = old; } }
+};
+ACT.abIzin = () => {
+  if (!abBisa()) return; const hr = abHari();
+  openForm({
+    title: 'Ajukan Sakit / Izin', submit: 'Kirim Pengajuan', values: { tgl: hr, st: 'S' },
+    fields: [{ k: 'tgl', l: 'Tanggal', t: 'date', req: 1, min: addDays(hr, -7), max: addDays(hr, 31) }, { k: 'st', l: 'Jenis', t: 'select', req: 1, o: [{ v: 'S', l: 'Sakit' }, { v: 'I', l: 'Izin' }] },
+      { k: 'ket', l: 'Keterangan', t: 'textarea', req: 1, w: 'full', ph: 'mis. demam, surat dokter menyusul / mengantar keluarga berobat' }],
+    note: '<p class="muted" style="font-size:12px;margin-top:6px">Pengajuan dapat diubah atau dibatalkan selama belum diisi Kepala Sekolah. Untuk beberapa hari, kirim satu pengajuan per tanggal.</p>',
+    onSubmit: async v => { await dbRpc('ajukan_izin', { p_tanggal: v.tgl, p_status: v.st, p_keterangan: v.ket || '' }); toast(`Pengajuan ${AB_ST[v.st]} ${fmtD(v.tgl)} terkirim`); closeModal(); renderView(true); }
+  });
+};
+ACT.abBatal = async el => {
+  if (!await confirmBox(`Batalkan pengajuan tanggal ${fmtD(el.dataset.t)}?`, 'Batalkan', { icon: 'x' })) return;
+  try { await dbRpc('batal_izin', { p_tanggal: el.dataset.t }); toast('Pengajuan dibatalkan'); renderView(true); } catch (e) { toastErr(e); }
+};
+/* Kartu ringkas di Beranda (guru & Kepala Sekolah) */
+async function abBanner() {
+  if (!abBisa()) return '';
+  const hr = abHari(); let r = null;
+  try { [r] = await dbList('absen_pegawai', { f: [['pengguna_id', 'eq', myId()], ['tanggal', 'eq', hr]] }); } catch (e) { return ''; }
+  if (abMinggu(hr)) return '';
+  const txt = r && r.status !== 'H' ? `Hari ini tercatat <b>${AB_ST[r.status]}</b>` : r && r.jam_pulang ? `Datang <b>${abJam(r.jam_datang)}</b> \u2022 pulang <b>${abJam(r.jam_pulang)}</b>` : r && r.jam_datang ? `Datang <b>${abJam(r.jam_datang)}</b> \u2022 belum absen pulang` : 'Anda belum absen datang hari ini';
+  return `<div class="ab-ban${!r ? ' belum' : ''}">${ic('clock', 18)}<span>Absen digital: ${txt}</span><button class="btn sm${!r || (r.status === 'H' && !r.jam_pulang) ? ' pri' : ''}" data-go="absenku">${!r ? 'Absen sekarang' : 'Buka'}</button></div>`;
+}
+/* Titik lokasi absen di Profil Sekolah (Operator Sekolah & Admin Dinas) */
+const absenLokFields = () => [{ k: 'absen_lat', l: 'Lintang (latitude)', t: 'number', step: 'any', ph: 'mis. -3.540600' }, { k: 'absen_lng', l: 'Bujur (longitude)', t: 'number', step: 'any', ph: 'mis. 118.970000' },
+  { k: 'absen_radius', l: 'Radius absen (meter)', t: 'number', min: 20, max: 2000, step: 1 }];
+function absenLokHTML() {
+  const s = D.sekolah || {}, ed = isAdm(), ada = s.absen_lat != null && s.absen_lng != null;
+  const peta = ada ? `<a class="btn" href="https://www.google.com/maps?q=${Number(s.absen_lat)},${Number(s.absen_lng)}" target="_blank" rel="noopener">${ic('pin', 16)} Lihat di peta</a>` : '';
+  return `<div class="card" style="margin-top:14px"><h3 style="color:var(--ink);margin-bottom:4px">Lokasi Absen Digital</h3>
+    <p class="muted" style="margin-bottom:12px">Guru & Kepala Sekolah hanya bisa absen datang/pulang bila HP berada dalam radius ini dari titik sekolah. ${ada ? '' : '<b>Belum diatur</b> \u2014 absen digital belum dapat dipakai.'} Jam dicatat server (WITA); yang disimpan hanya jarak HP ke titik sekolah, bukan lokasinya.</p>
+    <form data-form="absenLok" autocomplete="off" ${ed ? '' : 'data-ro="1"'}><div class="frm frm3">${absenLokFields().map(f => fieldHTML({ ...f, ...(ed ? {} : { ro: 1 }) }, f.k === 'absen_radius' ? (s.absen_radius ?? 100) : s[f.k])).join('')}</div>
+    <div class="m-f" style="padding:14px 0 0;flex-wrap:wrap;gap:8px">${ed ? `<button class="btn" type="button" data-act="abLokSaya">${ic('pin', 16)} Pakai lokasi saya sekarang</button>` : ''}${peta}<span class="sp"></span>${ed ? `${ada ? `<button class="btn ghost" type="button" data-act="abLokHapus">Kosongkan</button>` : ''}<button class="btn pri" type="submit">Simpan Lokasi</button>` : ''}</div></form>
+    ${ed ? '<p class="muted" style="font-size:12px;margin-top:8px">Tips: berdiri di tengah halaman sekolah lalu klik <b>Pakai lokasi saya sekarang</b>, atau salin koordinat dari Google Maps (klik kanan titik sekolah). Radius 100\u2013200 m umumnya cukup; GPS di dalam gedung bisa meleset 20\u201350 m.</p>' : ''}</div>`;
+}
+FORM.absenLok = async f => {
+  if (!adminOnly()) return; const b = f.querySelector('[type=submit]'); b.disabled = true;
+  try {
+    const v = readForm(f, absenLokFields());
+    if ((v.absen_lat == null) !== (v.absen_lng == null)) throw new Error('Isi lintang dan bujur sekaligus');
+    if (v.absen_lat != null && (Math.abs(v.absen_lat) > 90 || Math.abs(v.absen_lng) > 180)) throw new Error('Koordinat tidak valid');
+    v.absen_radius = Math.round(v.absen_radius ?? 100); if (!(v.absen_radius >= 20 && v.absen_radius <= 2000)) throw new Error('Radius 20\u20132000 meter');
+    await dbUpdate('sekolah', D.sekolah.id, v); await reload('sekolah'); toast('Lokasi absen tersimpan'); renderView(true);
+  } catch (e) { toastErr(e); } b.disabled = false;
+};
+ACT.abLokSaya = async el => {
+  el.disabled = true;
+  try {
+    const c = await abLokasi(), fm = el.closest('form');
+    fm.elements.absen_lat.value = c.latitude.toFixed(6); fm.elements.absen_lng.value = c.longitude.toFixed(6);
+    toast(`Lokasi terbaca (akurasi \u00b1${Math.round(c.accuracy)} m). Klik Simpan Lokasi.`);
+  } catch (e) { toastErr(e); }
+  el.disabled = false;
+};
+ACT.abLokHapus = async () => {
+  if (!adminOnly() || !await confirmBox('Kosongkan titik lokasi absen? Guru tidak bisa absen digital sampai titik diisi lagi.', 'Kosongkan', { icon: 'pin' })) return;
+  try { await dbUpdate('sekolah', D.sekolah.id, { absen_lat: null, absen_lng: null }); await reload('sekolah'); toast('Titik lokasi dikosongkan'); renderView(true); } catch (e) { toastErr(e); }
+};
 /* ===================== LAPORAN BULANAN SEKOLAH (Kepala Sekolah) =====================
    Format standar laporan bulanan SD: 6 sheet (Daftar Hadir, Laporan Bulanan, Data PTK, Data Tendik, Keadaan Ruang,
    Daftar Inventaris Barang), kertas F4. Templat Excel asli ditanam di LB_TPL lalu diisi ExcelJS di browser (lbIsi, port
@@ -6788,11 +7070,11 @@ function lbCalc(W) {
 function lbCalcDOM() {
   const W = S._lb; if (!W || !W.app) return;
   const C = lbCalc(W), s = W.d.siswa, bad = (n, i) => n === 'akhir' || n === 'wni' || n === 'islam' ? C[n][i] < 0 : n === 'usiaJ' ? C.usiaJ[i] !== C.akhir[i] : n === 'klrJ' ? C.klrJ[i] !== s.keluar[i] : n === 'selisih' ? C.selisih[i] !== 0 : false;
-  $$('[data-lbc]').forEach(el => { const n = el.dataset.lbc, i = Number(el.dataset.i), v = C[n][i]; el.textContent = n === 'selisih' && v > 0 ? '+' + v : v; el.classList.toggle('lb-bad', bad(n, i)); });
+  $$('[data-lbc]').forEach(el => { const n = el.dataset.lbc, i = Number(el.dataset.i), v = C[n][i]; el.textContent = !v ? '-' : n === 'selisih' && v > 0 ? '+' + v : v; el.classList.toggle('lb-bad', bad(n, i)); });
   $$('[data-lbt]').forEach(el => {
     const k = el.dataset.lbt, a = k[0] === '@' ? C[k.slice(1)] : lbGet(W.d, k) || [], j = el.dataset.j;
     const L = a.reduce((t, v, i) => t + (i % 2 ? 0 : v), 0), P = a.reduce((t, v, i) => t + (i % 2 ? v : 0), 0), v = j === 'L' ? L : j === 'P' ? P : L + P;
-    el.textContent = k === '@selisih' && v > 0 ? '+' + v : v;
+    el.textContent = !v ? '-' : k === '@selisih' && v > 0 ? '+' + v : v;
   });
   const sb = $('#lbSelisih'); if (sb) sb.hidden = !C.selisih.some(v => v !== 0);
 }
@@ -6801,12 +7083,15 @@ PAGES.lapbulan = {
     if (!isKS()) return empty('file', 'Khusus Kepala Sekolah', 'Laporan bulanan sekolah disusun oleh Kepala Sekolah.');
     if (!S.sid) return empty('school', 'Sekolah belum dipilih', '');
     const f = lbPer();
-    const [L, kd, naik] = await Promise.all([dbList('laporan_bulanan', { order: [['tahun'], ['bulan']] }), lbKaldik(f.th, f.bl), dbList('kenaikan_kelas', { f: [['status', 'eq', 'tinggal']] })]);
+    const aw = `${f.th}-${pad(f.bl)}-01`, ak = `${f.th}-${pad(f.bl)}-${pad(new Date(f.th, f.bl, 0).getDate())}`;
+    const [L, kd, naik, absD] = await Promise.all([dbList('laporan_bulanan', { order: [['tahun'], ['bulan']] }), lbKaldik(f.th, f.bl), dbList('kenaikan_kelas', { f: [['status', 'eq', 'tinggal']] }),
+      dbList('absen_pegawai', { f: [['tanggal', 'gte', aw], ['tanggal', 'lte', ak]] })]);
     const key = lbKunci(), row = L.find(r => r.tahun === f.th && r.bulan === f.bl), app = lbSiswaApp(f.th, f.bl, naik);
     let W = S._lb;
     if (!W || W.key !== key || (!W.dirty && (W.id !== (row ? row.id : null) || W.upd !== (row ? row.updated_at : null))))
       W = S._lb = { key, th: f.th, bl: f.bl, id: row ? row.id : null, upd: row ? row.updated_at : null, d: row ? lbNorm(klonLb(row.data)) : lbDrafBaru(f.th, f.bl, L, app, kd), dirty: false };
-    Object.assign(W, { app, kd, L });
+    const abs = new Map(); absD.forEach(r => { if (!abs.has(r.pengguna_id)) abs.set(r.pengguna_id, {}); abs.get(r.pengguna_id)[Number(r.tanggal.slice(8, 10))] = r; });
+    Object.assign(W, { app, kd, L, abs });
     const thn = [...new Set([new Date().getFullYear(), f.th, ...(D.tahun_ajaran || []).flatMap(t => String(t.tahun || '').split('/').map(Number).filter(Boolean)), ...L.map(r => r.tahun)])].sort((a, b) => b - a);
     const ada = new Set(L.filter(r => r.tahun === f.th).map(r => r.bulan));
     const acts = `<span class="lb-per"><select class="inp" data-ch="lbPer" data-k="bl" data-v="${f.bl}" aria-label="Bulan">${BLN.map((b, i) => `<option value="${i + 1}" ${i + 1 === f.bl ? 'selected' : ''}>${ada.has(i + 1) ? '\u2713 ' : ''}${b}</option>`).join('')}</select>
@@ -6827,41 +7112,63 @@ function lbSumberTxt(W) {
   const a = s.lalu === 'laporan' ? 'Siswa akhir bulan lalu dari laporan bulan sebelumnya' : s.lalu === 'awal' ? 'Awal tahun pelajaran: siswa akhir bulan lalu dari Data Siswa (setelah kenaikan kelas)' : s.lalu === 'aplikasi' ? 'Siswa akhir bulan lalu dari Data Siswa (laporan bulan sebelumnya belum ada)' : '';
   return [a, s.salin ? `Data tetap disalin dari laporan ${s.salin}` : ''].filter(Boolean).join(' \u2022 ');
 }
-/* ---------- Tab Daftar Hadir ---------- */
+/* ---------- Tab Daftar Hadir ----------
+   Pegawai ber-akun (guru & Kepala Sekolah): dari Absen Digital — jam datang/pulang atau S/I/A; klik kotak = isi / koreksi kehadiran.
+   Pegawai tanpa akun (tenaga kependidikan): kosong = hadir (diparaf di kertas), klik kotak = sakit → izin → alpa → kosong. */
 const lbMerah = (W, d) => new Date(W.th, W.bl - 1, d).getDay() === 0 || W.d.libur.includes(d);
-const LB_ABS = { S: 'S', I: 'I', A: 'A' };
+const lbAkun = p => p && p.akun_id ? (D.akun || []).find(a => a.id === p.akun_id) || null : null;
+const lbInisial = n => String(n || '').split(',')[0].replace(/\b(Drs|Dra|Dr|Hj|H|Ir|Prof)\.?(?=\s)/gi, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const lbTglD = (W, d) => `${W.th}-${pad(W.bl)}-${pad(d)}`;
+function lbHadirTot(W, p) {
+  const NH = new Date(W.th, W.bl, 0).getDate(), t = { H: 0, S: 0, I: 0, A: 0, B: 0 }, a = lbAkun(p), m = a ? (W.abs && W.abs.get(a.id)) || {} : null, hr = abHari();
+  for (let d = 1; d <= NH; d++) {
+    if (lbMerah(W, d)) continue;
+    if (!m) { t[p.absen[d] || 'H']++; continue; }
+    const r = m[d];
+    if (r && r.status === 'H') { if (r.jam_datang) t.H++; } else if (r) t[r.status]++; else if (lbTglD(W, d) <= hr) t.B++;
+  }
+  return t;
+}
 function lbTabHadir(W) {
-  const NH = new Date(W.th, W.bl, 0).getDate(), P = W.d.pegawai, hr = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const NH = new Date(W.th, W.bl, 0).getDate(), P = W.d.pegawai, hr = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], hi = abHari();
   const kd = W.kd, kdTxt = kd ? (kd.libur.length ? `Kalender Pendidikan TP ${esc(kd.tp)}: libur ${kd.libur.map(d => `<b>${d}</b> (${esc(kd.ket[d] || 'Libur')})`).join(', ')}` : `Kalender Pendidikan TP ${esc(kd.tp)}: tidak ada hari libur selain Minggu di bulan ini`) : 'Kalender Pendidikan tahun pelajaran ini belum dibuat \u2014 hari libur selain Minggu ditandai manual.';
   const beda = kd && JSON.stringify(kd.libur) !== JSON.stringify(W.d.libur);
   if (!P.length) return `${empty('users', 'Belum ada pegawai', 'Tambahkan pegawai di tab Data Pegawai.', `<button class="btn pri" data-act="lbTab" data-v="pegawai">${ic('users', 16)} Buka Data Pegawai</button>`)}`;
   const head = Array.from({ length: NH }, (_, i) => { const d = i + 1, w = new Date(W.th, W.bl - 1, d).getDay(), m = lbMerah(W, d);
     return `<th class="lb-dh${m ? ' lb-m' : ''}"${w ? ` data-act="lbLibur" data-d="${d}" title="${W.d.libur.includes(d) ? 'Batalkan hari libur' : 'Tandai hari libur'} tanggal ${d}"` : ' title="Minggu"'}>${d}<small>${hr[w]}</small></th>`; }).join('');
+  const manual = P.some(p => !lbAkun(p));
   const rows = P.map((p, pi) => {
-    const sel = Array.from({ length: NH }, (_, i) => { const d = i + 1; if (lbMerah(W, d)) return '<td class="lb-m"></td>'; const v = p.absen[d] || '';
-      return `<td class="lb-d${v ? ' lb-' + v.toLowerCase() : ''}" data-act="lbAbs" data-p="${pi}" data-d="${d}">${v || '\u2713'}</td>`; }).join('');
+    const a = lbAkun(p), m = a ? W.abs.get(a.id) || {} : null;
+    const sel = Array.from({ length: NH }, (_, i) => {
+      const d = i + 1; if (lbMerah(W, d)) return '<td class="lb-m"></td>';
+      if (!m) { const v = p.absen[d] || ''; return `<td class="lb-d lb-man${v ? ' lb-' + v.toLowerCase() : ''}" data-act="lbAbs" data-p="${pi}" data-d="${d}" title="${v ? AB_ST[v] : 'Hadir \u2014 diparaf di kertas'}">${v}</td>`; }
+      const r = m[d], tg = lbTglD(W, d), at = `data-act="lbKor" data-p="${pi}" data-d="${d}"`;
+      if (r && r.status === 'H') return `<td class="lb-d lb-j" ${at} title="Datang ${abJam(r.jam_datang)}${r.jam_pulang ? ' \u2022 pulang ' + abJam(r.jam_pulang) : ' \u2022 belum absen pulang'}${r.sumber === 'kepsek' ? ' (diisi Kepala Sekolah)' : ''}"><b>${abJam(r.jam_datang)}</b><small>${r.jam_pulang ? abJam(r.jam_pulang) : '\u2013'}</small></td>`;
+      if (r) return `<td class="lb-d lb-${r.status.toLowerCase()}" ${at} title="${AB_ST[r.status]}${r.keterangan ? ': ' + esc(r.keterangan) : ''}">${r.status}</td>`;
+      return tg <= hi ? `<td class="lb-d lb-kos" ${at} title="Belum absen \u2014 klik untuk mengisi">\u00b7</td>` : `<td class="lb-d lb-nan" ${at} title="Belum ada catatan"></td>`;
+    }).join('');
     const t = lbHadirTot(W, p);
-    return `<tr><td class="c muted">${pi + 1}</td><td class="lb-nm"><b>${esc(p.nama || '-')}</b><small>${p.nip ? 'NIP ' + esc(p.nip) : esc(p.jabatan || '')}</small></td>${sel}
-      ${['H', 'S', 'I', 'A'].map(k => `<td class="c lb-tt" data-lbh="${pi}" data-k="${k}">${t[k]}</td>`).join('')}</tr>`;
+    return `<tr><td class="c muted">${pi + 1}</td><td class="lb-nm"><div class="lb-nmw"><span class="lb-ur"><button class="ib" data-act="lbPgGeser" data-i="${pi}" data-a="-1" title="Naikkan urutan" aria-label="Naikkan ${esc(p.nama)}" ${pi ? '' : 'disabled'}>${ic('up', 14)}</button><button class="ib" data-act="lbPgGeser" data-i="${pi}" data-a="1" title="Turunkan urutan" aria-label="Turunkan ${esc(p.nama)}" ${pi < P.length - 1 ? '' : 'disabled'}>${ic('down', 14)}</button></span>
+      <span><b>${esc(p.nama || '-')}</b><small>${a ? (t.B ? `<span class="lb-kr2">${t.B} hari belum absen</span>` : 'Absen digital') : 'Tanpa akun \u2022 paraf di kertas'}</small></span></div></td>${sel}
+      ${['H', 'S', 'I', 'A'].map(k => `<td class="c lb-tt" data-lbh="${pi}" data-k="${k}">${t[k] || '-'}</td>`).join('')}</tr>`;
   }).join('');
-  return `<div class="lb-bar"><span class="lb-leg"><i class="lb-m"></i> Minggu / libur <i class="lb-d">\u2713</i> Hadir <i class="lb-d lb-s">S</i> Sakit <i class="lb-d lb-i">I</i> Izin <i class="lb-d lb-a">A</i> Alpa</span><span class="sp"></span>
-    ${kd ? `<button class="btn sm${beda ? ' pri' : ''}" data-act="lbLiburKd">${ic('calgrid', 15)} Ambil libur dari Kalender</button>` : ''}<button class="btn sm" data-act="lbHadirAll">${ic('check', 15)} Semua hadir</button></div>
-    <p class="muted lb-p">Klik kotak untuk mengganti: hadir \u2192 sakit \u2192 izin \u2192 alpa. Klik angka tanggal untuk menandai / membatalkan hari libur. ${kdTxt}</p>
-    <div class="tbl-wrap lb-hwrap"><table class="tbl lb-hadir"><thead><tr><th class="c">No</th><th class="lb-nm">Nama / NIP</th>${head}<th class="c">H</th><th class="c">S</th><th class="c">I</th><th class="c">A</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-function lbHadirTot(W, p) {
-  const NH = new Date(W.th, W.bl, 0).getDate(), t = { H: 0, S: 0, I: 0, A: 0 };
-  for (let d = 1; d <= NH; d++) { if (lbMerah(W, d)) continue; t[p.absen[d] || 'H']++; }
-  return t;
+  return `<div class="lb-bar"><span class="lb-leg"><i class="lb-m"></i> Minggu / libur <i class="lb-d lb-j"><b>07.15</b></i> Jam datang / pulang <i class="lb-d lb-s">S</i> Sakit <i class="lb-d lb-i">I</i> Izin <i class="lb-d lb-a">A</i> Alpa <i class="lb-d lb-kos">\u00b7</i> Belum absen</span><span class="sp"></span>
+    ${kd ? `<button class="btn sm${beda ? ' pri' : ''}" data-act="lbLiburKd">${ic('calgrid', 15)} Ambil libur dari Kalender</button>` : ''}${manual ? `<button class="btn sm" data-act="lbHadirAll">${ic('check', 15)} Kosongkan S/I/A tanpa akun</button>` : ''}</div>
+    <p class="muted lb-p">Guru & Kepala Sekolah terisi dari <b>Absen Digital</b>: di Excel baris Hadir/Pulang berisi jam, baris Paraf berisi tanda tangan digital (inisial bila belum diunggah). Klik kotak untuk mengisi atau mengoreksi kehadiran. Pegawai tanpa akun: kotak kosong diparaf di kertas, klik untuk sakit \u2192 izin \u2192 alpa. Urutan nama diatur dengan tombol \u25b2\u25bc. Klik angka tanggal untuk menandai / membatalkan hari libur. ${kdTxt}</p>
+    <div class="tbl-wrap lb-hwrap"><table class="tbl lb-hadir"><thead><tr><th class="c">No</th><th class="lb-nm">Nama</th>${head}<th class="c">H</th><th class="c">S</th><th class="c">I</th><th class="c">A</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 ACT.lbTab = el => { lbPer().tab = el.dataset.v; renderView(true); };
 ACT.lbAbs = el => {
-  const W = S._lb; if (!W) return; const p = W.d.pegawai[Number(el.dataset.p)], d = Number(el.dataset.d); if (!p) return;
+  const W = S._lb; if (!W) return; const p = W.d.pegawai[Number(el.dataset.p)], d = Number(el.dataset.d); if (!p || lbAkun(p)) return;
   const urut = ['', 'S', 'I', 'A'], v = urut[(urut.indexOf(p.absen[d] || '') + 1) % 4];
   if (v) p.absen[d] = v; else delete p.absen[d];
-  el.textContent = v || '\u2713'; el.className = 'lb-d' + (v ? ' lb-' + v.toLowerCase() : '');
-  const t = lbHadirTot(W, p); $$(`[data-lbh="${el.dataset.p}"]`).forEach(c => { c.textContent = t[c.dataset.k]; });
+  el.textContent = v; el.className = 'lb-d lb-man' + (v ? ' lb-' + v.toLowerCase() : ''); el.title = v ? AB_ST[v] : 'Hadir \u2014 diparaf di kertas';
+  const t = lbHadirTot(W, p); $$(`[data-lbh="${el.dataset.p}"]`).forEach(c => { c.textContent = t[c.dataset.k] || '-'; });
   lbTandai();
+};
+ACT.lbKor = el => {
+  const W = S._lb; if (!W) return; const p = W.d.pegawai[Number(el.dataset.p)], a = lbAkun(p); if (!a) return;
+  abKoreksi(a.id, lbTglD(W, Number(el.dataset.d)), () => renderView(true)).catch(toastErr);
 };
 ACT.lbLibur = el => {
   const W = S._lb; if (!W) return; const d = Number(el.dataset.d), L = W.d.libur;
@@ -6869,12 +7176,12 @@ ACT.lbLibur = el => {
 };
 ACT.lbLiburKd = () => { const W = S._lb; if (!W || !W.kd) return; W.d.libur = [...W.kd.libur]; lbTandai(); renderView(true); toast(W.kd.libur.length ? `Hari libur: tanggal ${W.kd.libur.join(', ')}` : 'Tidak ada hari libur selain Minggu'); };
 ACT.lbHadirAll = async () => {
-  const W = S._lb; if (!W) return;
-  if (W.d.pegawai.some(p => Object.keys(p.absen).length) && !await confirmBox('Kosongkan semua tanda sakit / izin / alpa bulan ini? Semua pegawai dianggap hadir.', 'Kosongkan', { icon: 'check' })) return;
-  W.d.pegawai.forEach(p => { p.absen = {}; }); lbTandai(); renderView(true);
+  const W = S._lb; if (!W) return; const P = W.d.pegawai.filter(p => !lbAkun(p));
+  if (P.some(p => Object.keys(p.absen).length) && !await confirmBox('Kosongkan tanda sakit / izin / alpa pegawai tanpa akun bulan ini?', 'Kosongkan', { icon: 'check' })) return;
+  P.forEach(p => { p.absen = {}; }); lbTandai(); renderView(true);
 };
 /* ---------- Tab Keadaan Siswa ---------- */
-const lbIn = (k, i, v, lbl) => `<input class="nl-in lb-n" type="number" min="0" inputmode="numeric" data-in="lbIn" data-k="${k}"${i != null ? ` data-i="${i}"` : ''} value="${v ? v : ''}" placeholder="0" aria-label="${esc(lbl)}">`;
+const lbIn = (k, i, v, lbl) => `<input class="nl-in lb-n" type="number" min="0" inputmode="numeric" data-in="lbIn" data-k="${k}"${i != null ? ` data-i="${i}"` : ''} value="${v ? v : ''}" placeholder="-" aria-label="${esc(lbl)}">`;
 function lbGrid(W, rows, opt = {}) {
   const th1 = LB_KOL.map(k => `<th class="c" colspan="2">${k}</th>`).join(''), th2 = LB_KOL.map(() => '<th class="c">L</th><th class="c">P</th>').join('');
   const tr = r => {
@@ -6894,9 +7201,9 @@ function lbTabSiswa(W) {
   if (w.agama) warn.push(`${w.agama} murid belum diisi agamanya (dihitung Islam)`);
   if (w.agamaLain) warn.push(`${w.agamaLain} murid beragama di luar baris format (mis. Konghucu) \u2014 format hanya memuat Islam, Protestan, Katolik, Hindu, Budha`);
   const rb = `<div class="tbl-wrap"><table class="tbl lb-grid lb-rb"><thead><tr><th>Banyaknya Rombel</th>${LB_KOL.map(k => `<th class="c">${k}</th>`).join('')}<th class="c">Jumlah</th></tr></thead>
-    <tbody><tr><td class="lb-lb">Rombongan belajar<small>dari Data Kelas</small></td>${s.rombel.map((v, i) => `<td class="c">${lbIn('siswa.rombel', i, v, `Rombel kelas ${LB_KOL[i]}`)}</td>`).join('')}<td class="c lb-cl lb-tot" data-lbr>${s.rombel.reduce((t, v) => t + v, 0)}</td></tr></tbody></table></div>`;
+    <tbody><tr><td class="lb-lb">Rombongan belajar<small>dari Data Kelas</small></td>${s.rombel.map((v, i) => `<td class="c">${lbIn('siswa.rombel', i, v, `Rombel kelas ${LB_KOL[i]}`)}</td>`).join('')}<td class="c lb-cl lb-tot" data-lbr>${s.rombel.reduce((t, v) => t + v, 0) || '-'}</td></tr></tbody></table></div>`;
   const pair = (k, labels, judul) => `<div class="tbl-wrap"><table class="tbl lb-grid lb-pair"><thead><tr><th>${esc(judul)}</th><th class="c">L</th><th class="c">P</th><th class="c">Jml</th></tr></thead><tbody>
-    ${labels.map((l, i) => `<tr><td class="lb-lb">${esc(l)}</td><td class="c">${lbIn(`siswa.${k}.${i}`, 0, s[k][i][0], `${judul} ${l} L`)}</td><td class="c">${lbIn(`siswa.${k}.${i}`, 1, s[k][i][1], `${judul} ${l} P`)}</td><td class="c lb-cl" data-lbp="${k}.${i}">${s[k][i][0] + s[k][i][1]}</td></tr>`).join('')}</tbody></table></div>`;
+    ${labels.map((l, i) => `<tr><td class="lb-lb">${esc(l)}</td><td class="c">${lbIn(`siswa.${k}.${i}`, 0, s[k][i][0], `${judul} ${l} L`)}</td><td class="c">${lbIn(`siswa.${k}.${i}`, 1, s[k][i][1], `${judul} ${l} P`)}</td><td class="c lb-cl" data-lbp="${k}.${i}">${s[k][i][0] + s[k][i][1] || '-'}</td></tr>`).join('')}</tbody></table></div>`;
   return `<div class="lb-bar"><span class="lb-h">A. Jumlah siswa</span><span class="sp"></span><button class="btn sm" data-act="lbHitungSiswa">${ic('refresh', 15)} Hitung ulang dari Data Siswa</button></div>
     ${warn.length ? `<div class="note lb-warn">${ic('alert', 14)} ${warn.map(esc).join('; ')}.</div>` : ''}
     ${lbGrid(W, [{ k: 'siswa.lalu', l: 'Pada akhir bulan lalu', no: 1 }, { k: 'siswa.masuk', l: 'Pindahan masuk bulan ini', s: 'otomatis: tanggal diterima di Data Siswa', no: 2 }, { k: 'siswa.keluar', l: 'Pindahan keluar bulan ini', s: 'isi manual + rincian sebab di bagian C', no: 3 },
@@ -6921,8 +7228,8 @@ INP.lbIn = el => {
   if (num && el.value !== '' && String(v) !== el.value) el.value = v || '';
   if (el.dataset.i != null) { const a = lbGet(W.d, k); if (!a) return; a[Number(el.dataset.i)] = v; } else setPath(W.d, k, v);
   lbTandai(); lbCalcDOM();
-  const pr = el.closest('tr') && el.closest('tr').querySelector('[data-lbp]'); if (pr) { const a = lbGet(W.d.siswa, pr.dataset.lbp); pr.textContent = a[0] + a[1]; }
-  if (k === 'siswa.rombel') { const r = $('[data-lbr]'); if (r) r.textContent = W.d.siswa.rombel.reduce((t, x) => t + x, 0); }
+  const pr = el.closest('tr') && el.closest('tr').querySelector('[data-lbp]'); if (pr) { const a = lbGet(W.d.siswa, pr.dataset.lbp); pr.textContent = a[0] + a[1] || '-'; }
+  if (k === 'siswa.rombel') { const r = $('[data-lbr]'); if (r) r.textContent = W.d.siswa.rombel.reduce((t, x) => t + x, 0) || '-'; }
   if (k.startsWith('inventaris.')) lbInvRow(el.closest('tr'));
 };
 ACT.lbHitungSiswa = async () => {
@@ -6999,7 +7306,7 @@ function lbTabRuang(W) {
 function lbInvRow(tr) {
   const W = S._lb; if (!W || !tr) return; const i = tr.querySelector('[data-in=lbIn]'); if (!i) return;
   const a = lbGet(W.d, i.dataset.k) || [], ada = a[1] * 6 + a[2] + a[3] + a[4] + a[5], baik = ada - a[6] - a[7] - a[8];
-  const x = tr.querySelector('[data-inv=ada]'), y = tr.querySelector('[data-inv=baik]'); if (x) x.textContent = ada; if (y) { y.textContent = baik; y.classList.toggle('lb-bad', baik < 0); }
+  const x = tr.querySelector('[data-inv=ada]'), y = tr.querySelector('[data-inv=baik]'); if (x) x.textContent = ada || '-'; if (y) { y.textContent = baik || '-'; y.classList.toggle('lb-bad', baik < 0); }
 }
 CH.lbKond = el => { const W = S._lb; if (!W) return; W.d.ruang[Number(el.dataset.i)][2] = el.value; lbTandai(); };
 /* ---------- Tab Tanda Tangan & Unduh ---------- */
@@ -7016,6 +7323,8 @@ function lbCek(W) {
   const wn = C.wni.findIndex(v => v < 0); if (wn >= 0) err.push(`Kewarganegaraan selain Indonesia melebihi jumlah siswa pada ${kol(wn)}`);
   const ig = C.islam.findIndex(v => v < 0); if (ig >= 0) err.push(`Agama selain Islam melebihi jumlah siswa pada ${kol(ig)}`);
   const cek = P.filter(p => p.cek).length; if (cek) warn.push(`${cek} pegawai hasil ambil akun belum diperiksa (status kepegawaian ditebak dari NIP)`);
+  const blm = P.filter(p => lbAkun(p)).map(p => [p.nama, lbHadirTot(W, p).B]).filter(([, n]) => n);
+  if (blm.length) warn.push(`Belum absen digital (hari kerja sampai hari ini): ${blm.map(([n, k]) => `${String(n).split(',')[0]} ${k} hari`).join(', ')} — isi lewat klik kotak di tab Daftar Hadir`);
   [['agama', 'agama'], ['kawin', 'status kawin'], ['ttl', 'tempat/tanggal lahir'], ['ijazah', 'ijazah']].forEach(([k, l]) => { const n = P.filter(p => !String(p[k] || '').trim()).length; if (n) warn.push(`${l} kosong pada ${n} pegawai`); });
   const gol = P.filter(p => LB_ASN(p) && !String(p.golongan || '').trim()).length; if (gol) warn.push(`golongan kosong pada ${gol} pegawai ASN/PPPK`);
   if (C.selisih.some(v => v)) warn.push('Siswa akhir bulan ini berbeda dengan Data Siswa aplikasi (tab Keadaan Siswa)');
@@ -7043,7 +7352,8 @@ function lbTabUnduh(W, C) {
       <ul class="lb-cek">${C.err.map(x => `<li class="e">${ic('x', 14)}<span>${esc(x)}</span></li>`).join('')}${C.warn.map(x => `<li class="w">${ic('alert', 14)}<span>${esc(x)}</span></li>`).join('')}${!C.err.length && !C.warn.length ? `<li class="o">${ic('ok', 14)}<span>Semua data terisi</span></li>` : ''}</ul>
       <p class="muted lb-p">Tanda silang wajib diperbaiki sebelum diunduh. Tanda seru = data yang masih kosong; laporan tetap dapat diunduh.</p>
       <button class="btn pri lb-dl" data-act="lbUnduh" ${C.err.length ? 'disabled' : ''}>${ic('dl', 17)} Unduh Laporan_Bulanan_${esc(BLN[W.bl - 1])}_${W.th}.xlsx</button>
-      <p class="muted lb-p">6 sheet: Daftar Hadir, Laporan Bulanan, Data PTK, Data Tendik, Keadaan Ruang, Daftar Inventaris Barang \u2022 kertas F4 \u2022 rumus tetap aktif di Excel.</p>
+      <p class="muted lb-p">6 sheet: Daftar Hadir, Laporan Bulanan, Data PTK, Data Tendik, Keadaan Ruang, Daftar Inventaris Barang \u2022 kertas F4 \u2022 rumus tetap aktif di Excel \u2022 angka 0 tampil "-".</p>
+      <p class="muted lb-p">Daftar Hadir: jam datang/pulang dari Absen Digital; paraf = tanda tangan yang diunggah guru di Pengaturan \u2192 Akun Saya (Kepala Sekolah: tanda tangan Kepala Sekolah di Profil Sekolah). Bila belum diunggah, paraf dicetak inisial nama.</p>
       ${riw.length ? `<div class="lb-h">Laporan tersimpan</div><div class="lb-riw">${riw.map(r => `<button class="chip${r.tahun === W.th && r.bulan === W.bl ? ' on' : ''}" data-act="lbBuka" data-th="${r.tahun}" data-bl="${r.bulan}">${esc(BLN[r.bulan - 1])} ${r.tahun}</button>`).join('')}</div>` : ''}</div></div>`;
 }
 async function lbPindah(th, bl) {
@@ -7073,7 +7383,13 @@ function lbJ(W) {
     sekolah: { nama: s.nama_sekolah || '', alamat: s.alamat || '', desa: s.kelurahan || '', kecamatan: lbKec(), kabupaten: lbKab() },
     nss: String(s.nss || '').replace(/\D/g, '').length === 12 ? String(s.nss).replace(/\D/g, '') : '',
     ttd: { kepala: t.kepala, nip_kepala: t.nip_kepala, pengawas: t.pengawas, nip_pengawas: t.nip_pengawas },
-    pegawai: d.pegawai.map(p => ({ nama: p.nama, nip: p.nip, jk: p.jk, jabatan: p.jabatan, status: p.status, mapel: p.mapel || '-', agama: p.agama || '-', kawin: p.kawin || '-', ttl: p.ttl || '-', ijazah: p.ijazah || '-', golongan: p.golongan || '-', absen: p.absen })),
+    pegawai: d.pegawai.map(p => {
+      const o = { nama: p.nama, nip: p.nip, jk: p.jk, jabatan: p.jabatan, status: p.status, mapel: p.mapel || '-', agama: p.agama || '-', kawin: p.kawin || '-', ttl: p.ttl || '-', ijazah: p.ijazah || '-', golongan: p.golongan || '-' };
+      const a = lbAkun(p); if (!a) return { ...o, digital: false, absen: p.absen };
+      const m = (W.abs && W.abs.get(a.id)) || {}, absen = {}, hadir = {};
+      Object.entries(m).forEach(([dd, r]) => { if (lbMerah(W, Number(dd))) return; if (r.status !== 'H') absen[dd] = r.status; else if (r.jam_datang) hadir[dd] = { datang: abJam(r.jam_datang), pulang: abJam(r.jam_pulang) }; });
+      return { ...o, digital: true, absen, hadir, inisial: lbInisial(p.nama), akun: a.id, peran: a.peran };
+    }),
     siswa: { lalu: d.siswa.lalu, masuk: d.siswa.masuk, keluar: d.siswa.keluar, rombel: d.siswa.rombel, baris: d.siswa.baris, usia: d.siswa.usia, baru_usia: d.siswa.baru_usia, baru_asal: d.siswa.baru_asal },
     ruang: d.ruang.map(r => (r[0] || r[1] || r[2]) ? r : null), kip: d.kip, kks: d.kks, prestasi: d.prestasi, nama_prestasi: d.nama_prestasi.trim(), inventaris: inv,
     uptd: { jabatan: d.uptd.jabatan.trim() || `Kepala UPTD Disdikpora Kec. ${lbKec()}`, nama: d.uptd.nama.trim(), nip: d.uptd.nip.trim() }
@@ -7089,6 +7405,33 @@ function loadExcelJS() {
   });
 }
 const lbTpl = () => Uint8Array.from(atob(LB_TPL), c => c.charCodeAt(0)).buffer;
+/* Paraf digital = tanda tangan dari profil akun (guru: ttd_guru_<id>; Kepala Sekolah: ttd_kepsek sekolah), dipangkas ke coretan
+   tintanya lalu diperkecil (PNG) agar terbaca di kotak Daftar Hadir. Mengembalikan nama pegawai yang dicetak inisial. */
+function lbParafGambar(src) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const w0 = im.naturalWidth, h0 = im.naturalHeight, c = document.createElement('canvas'); c.width = w0; c.height = h0;
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0); const px = g.getImageData(0, 0, w0, h0).data;
+        let x0 = w0, y0 = h0, x1 = -1, y1 = -1;
+        for (let y = 0; y < h0; y++) for (let x = 0; x < w0; x++) { const i = (y * w0 + x) * 4; if (px[i + 3] > 40 && px[i] + px[i + 1] + px[i + 2] < 600) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+        if (x1 < 0) { res(null); return; }
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1, k = Math.min(1, 180 / bw, 70 / bh), o = document.createElement('canvas');
+        o.width = Math.max(1, Math.round(bw * k)); o.height = Math.max(1, Math.round(bh * k)); o.getContext('2d').drawImage(c, x0, y0, bw, bh, 0, 0, o.width, o.height);
+        res({ b64: o.toDataURL('image/png'), w: o.width, h: o.height });
+      } catch (e) { res(null); }
+    };
+    im.onerror = () => res(null); im.src = src;
+  });
+}
+async function lbParafMuat(J) {
+  const P = J.pegawai.filter(p => p.digital), kunci = p => p.peran === 'kepsek' ? 'ttd_kepsek' : 'ttd_guru_' + p.akun;
+  let img = {}; try { img = P.length ? await berkasLoad(P.map(kunci)) : {}; } catch (e) { console.warn('tanda tangan:', e); }
+  const tanpa = [];
+  for (const p of P) { const src = img[kunci(p)]; p.paraf = src ? await lbParafGambar(src) : null; if (!p.paraf && (Object.keys(p.hadir || {}).length)) tanpa.push(String(p.nama).split(',')[0]); }
+  return tanpa;
+}
 ACT.lbUnduh = async el => {
   const W = S._lb; if (!W) return;
   const C = lbCek(W);
@@ -7096,9 +7439,10 @@ ACT.lbUnduh = async el => {
   const btns = $$('[data-act=lbUnduh]'); btns.forEach(b => { b.disabled = true; });
   try {
     if (W.dirty || !W.id) await lbSimpan();
-    const X = await loadExcelJS(), wb = await lbIsi(X, lbTpl(), lbJ(W)), buf = await wb.xlsx.writeBuffer();
+    const J = lbJ(W), tanpa = await lbParafMuat(J);
+    const X = await loadExcelJS(), wb = await lbIsi(X, lbTpl(), J), buf = await wb.xlsx.writeBuffer();
     download(`Laporan_Bulanan_${BLN[W.bl - 1]}_${W.th}.xlsx`, buf, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    toast('Laporan tersimpan & diunduh'); await renderView(true);
+    toast(tanpa.length ? `Laporan diunduh. Paraf dicetak inisial untuk ${tanpa.join(', ')} (belum mengunggah tanda tangan)` : 'Laporan tersimpan & diunduh'); await renderView(true);
   } catch (e) { toastErr(e); }
   btns.forEach(b => { if (b.isConnected) b.disabled = false; });
 };
@@ -7111,7 +7455,9 @@ const LB_TPL = 'UEsDBBQAAAAIABE3Il5Gx01IlQAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE3P
    benar bila ada siswa non-WNI / non-Islam; (2) NIP di sheet Data PTK/Tendik memakai NIP pegawai (skrip asli menulis "NIP. -");
    (3) kolom tanggal 29–31 pada bulan pendek dikosongkan, tidak disembunyikan (kotak NSS ada di atasnya); (4) opsional J.uptd mengganti
    nama/NIP Kepala UPTD di blok "Mengetahui"; (5) hasil rumus ikut disimpan (lbHitung); (6) opsional J.nss (12 angka) mengisi kotak
-   Nomor Statistik Sekolah di Daftar Hadir. */
+   Nomor Statistik Sekolah di Daftar Hadir; (7) tanpa tanda centang: baris Hadir/Pulang berisi jam absen digital (J.pegawai[].hadir)
+   atau S/I/A, baris Paraf berisi paraf digital (gambar tanda tangan J.pegawai[].paraf atau inisial); pegawai tanpa akun (digital
+   false) kosong untuk paraf di kertas dan jumlah hadirnya = hari kerja − S − I − A; (8) angka 0 di semua sheet tampil "-". */
 async function lbIsi(ExcelJS, tpl, J) {
   const wb = new ExcelJS.Workbook(); await wb.xlsx.load(tpl);
   const [H, B, BL, R, I, DV] = wb.worksheets;
@@ -7156,22 +7502,29 @@ async function lbIsi(ExcelJS, tpl, J) {
   const hari = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Mgg'];
   for (let d = 1; d <= NH; d++) { const c = 6 + d, x = H.getCell(11, c); x.value = new Date(Date.UTC(TH, BN - 1, d)); gaya(x, { numFmt: 'd' }); H.getCell(12, c).value = hari[wd(d)]; }
   for (let d = NH + 1; d <= 31; d++) { H.getCell(11, 6 + d).value = null; H.getCell(12, 6 + d).value = null; }   // kolom dibiarkan tampil kosong: kolom AI–AK juga memuat kotak NSS (AE–AP)
+  const HK = Array.from({ length: NH }, (_, i) => i + 1).filter(d => !merah(d)).length;      // hari kerja (bukan Minggu / libur)
+  const PARAF = [];                                                                         // [baris, kolom, pegawai]: paraf digital
   S.forEach((s, n) => {
-    const top = 13 + 4 * n;
+    const top = 13 + 4 * n, hd = P[n].hadir || {};
     for (let k = 0; k < 4; k++) {
       const r = top + k; H.getRow(r).height = tinggi[k];
       for (let c = 1; c <= 43; c++) { const x = H.getCell(r, c); x.style = klon(blk[k][c - 1]); x.value = null; }
       H.getCell(r, 6).value = ['Hadir', 'Paraf', 'Pulang', 'Paraf'][k];
       for (let d = 1; d <= NH; d++) {
         const x = H.getCell(r, 6 + d), sun = merah(d); x.style.fill = klon(sun ? MERAH : POLOS);
-        if (!sun && (k === 0 || k === 2)) { x.value = absen[n][d] || '\u2713'; x.style.alignment = { horizontal: 'center', vertical: 'middle' }; }
+        if (sun) continue;
+        const a = absen[n][d], h = hd[d] || {};
+        // tanpa tanda centang: baris Hadir / Pulang = S/I/A atau jam absen digital; baris Paraf = paraf digital (pegawai tanpa akun: kosong, diparaf di kertas)
+        const v = k === 0 ? a || h.datang : k === 2 ? a || h.pulang : null;
+        if (v) { x.value = v; x.style.alignment = { horizontal: 'center', vertical: 'middle', shrinkToFit: true }; if (String(v).length > 1) x.style.font = { ...klon(x.style.font), size: 7 }; }
+        if (!a && ((k === 1 && h.datang) || (k === 3 && h.pulang))) PARAF.push([r, 6 + d, n]);
       }
     }
     H.getCell(top, 1).value = n + 1; const nm = H.getCell(top, 2); nm.value = `${s[0]}\nNIP. ${P[n].nip || '-'}`; nm.style.alignment = { vertical: 'middle', wrapText: true };
     H.getCell(top, 43).value = s[4];
     gabung(H, `A${top}:A${top + 3}`); gabung(H, `B${top}:E${top + 3}`); gabung(H, `AQ${top}:AQ${top + 3}`);
     const rng = `G${top}:${L(6 + NH)}${top}`;
-    [['AL', `COUNTIF(${rng},"\u2713")`], ['AM', `COUNTIF(${rng},"S")`], ['AN', `COUNTIF(${rng},"I")`], ['AO', `COUNTIF(${rng},"A")`], ['AP', `SUM(AL${top}:AO${top})`]].forEach(([col, f]) => {
+    [['AL', P[n].digital ? `COUNTIF(${rng},"??.??")` : `${HK}-SUM(AM${top}:AO${top})`], ['AM', `COUNTIF(${rng},"S")`], ['AN', `COUNTIF(${rng},"I")`], ['AO', `COUNTIF(${rng},"A")`], ['AP', `SUM(AL${top}:AO${top})`]].forEach(([col, f]) => {
       const x = H.getCell(`${col}${top}`); x.value = fx(f); gabung(H, `${col}${top}:${col}${top + 3}`); x.style.alignment = { horizontal: 'center', vertical: 'middle' };
     });
   });
@@ -7180,6 +7533,18 @@ async function lbIsi(ExcelJS, tpl, J) {
   const T = J.ttd;
   [['AK', 22, SEK.kabupaten + ','], ['AN', 22, J.tanggal_ttd || AKHIR], ['B', 28, T.pengawas || ''], ['B', 29, 'NIP. ' + (T.nip_pengawas || '')], ['AK', 28, KS], ['AK', 29, NIPKS]]
     .forEach(([c, r, v]) => put(H, `${c}${r + f}`, v));
+  const imgId = new Map();
+  PARAF.forEach(([r, c, n]) => {
+    const p = P[n], x = H.getCell(r, c);
+    if (p.paraf && p.paraf.b64) {
+      if (!imgId.has(n)) imgId.set(n, wb.addImage({ base64: p.paraf.b64, extension: 'png' }));
+      const cw = Math.floor(((H.getColumn(c).width || 3.29) * 7 + 5)), rh = (H.getRow(r).height || 14.1) * 4 / 3;
+      const k = Math.min((cw - 4) / (p.paraf.w || 1), (rh - 3) / (p.paraf.h || 1)), w = Math.max(4, (p.paraf.w || 1) * k), h = Math.max(3, (p.paraf.h || 1) * k);
+      H.addImage(imgId.get(n), { tl: { col: c - 1 + (cw - w) / 2 / cw, row: r - 1 + (rh - h) / 2 / rh }, ext: { width: w, height: h }, editAs: 'oneCell' });
+    } else if (p.inisial) {
+      x.value = p.inisial; x.style.alignment = { horizontal: 'center', vertical: 'middle', shrinkToFit: true }; x.style.font = { ...klon(x.style.font), size: 7, italic: true };
+    }
+  });
   const PR = `A$1:AQ$${29 + f}`;   // ExcelJS menambah "$" di depan tiap komponen → $A$1:$AQ$n (baris absolut, terbaca benar oleh Excel & LibreOffice)
   // ---- LAPORAN BULANAN
   put(B, 'A1', 'LAPORAN BULANAN ' + SK); put(B, 'A2', `UNTUK BULAN ${BLN.toUpperCase()} ${TH}`);
@@ -7278,6 +7643,7 @@ async function lbIsi(ExcelJS, tpl, J) {
     if (J.dummy) ws.headerFooter = { ...(ws.headerFooter || {}), oddHeader: '&RCONTOH - DATA DUMMY' };
   });
   H.pageSetup.printArea = PR; H.pageSetup.printTitlesRow = '10:12'; I.pageSetup.printArea = 'A$1:R$56';
+  R.pageSetup.printArea = 'A$1:AI$28';                                           // tepi ganda AJ18 templat tidak lagi tercetak sebagai halaman kosong
   [BL, R].forEach(ws => { ws.pageSetup.orientation = 'landscape'; });
   put(B, 'R64', '=P64+Q64');
   lbHitung(wb);                                                                  // hasil rumus ikut disimpan (Tampilan Terproteksi / pratinjau HP tidak menghitung ulang)
@@ -7333,7 +7699,12 @@ function lbHitung(wb) {
         const arg = []; if (lihat().k !== ')') { arg.push(ekspr()); while (lihat().k === ',') { p++; arg.push(ekspr()); } } ambil(')');
         const rata = arg.flatMap(v => Array.isArray(v) ? v : [v]);
         if (x.v === 'SUM') return rata.reduce((s, v) => s + (typeof v === 'number' ? v : 0), 0);
-        if (x.v === 'COUNTIF') { const kr = String(arg[1] ?? '').toLowerCase(); return (Array.isArray(arg[0]) ? arg[0] : [arg[0]]).filter(v => v != null && String(v).toLowerCase() === kr).length; }
+        if (x.v === 'COUNTIF') {
+          const kr = String(arg[1] ?? ''), wild = /[?*]/.test(kr), a = Array.isArray(arg[0]) ? arg[0] : [arg[0]];
+          if (!wild) return a.filter(v => v != null && String(v).toLowerCase() === kr.toLowerCase()).length;
+          const re = new RegExp('^' + kr.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\?/g, '.').replace(/\*/g, '.*') + '$', 'i');   // ? = satu huruf, * = apa saja (hanya sel teks)
+          return a.filter(v => typeof v === 'string' && re.test(v)).length;
+        }
         throw new Error('Fungsi belum didukung: ' + x.v);
       }
       throw new Error('Rumus tidak dikenali: ' + f);
@@ -7348,7 +7719,17 @@ function lbHitung(wb) {
     const f = rumus(c); if (!f) return;
     let v = nilai(ws, c.row, c.col); if (v == null) v = 0;
     c.value = { formula: f, result: v };
+    nol(c, v);
   })));
+  wb.worksheets.forEach(ws => ws.eachRow({ includeEmpty: false }, row => row.eachCell({ includeEmpty: false }, c => {
+    if (!(c.isMerged && c.master !== c) && typeof c.value === 'number') nol(c, c.value);
+  })));
+}
+/* Angka 0 di semua sheet tampil "-": format angka 0;-0;"-" (nilainya tetap 0 sehingga rumus tetap benar). Hanya bilangan bulat
+   berformat umum; tanggal & format khusus templat tidak diubah. */
+function nol(c, v) {
+  if (typeof v !== 'number' || !Number.isInteger(v) || (c.numFmt && !/^(General|0|#,##0)$/i.test(c.numFmt))) return;
+  c.style = { ...JSON.parse(JSON.stringify(c.style || {})), numFmt: '0;-0;"-"' };
 }
 
 /* ===================== WILAYAH (Admin Dinas: semua sekolah • Pengawas: sekolah binaan) =====================
